@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Train Catfish's learned evaluation.
+
+Reads the position files written by `catfish datagen`, fits a 768 -> H -> K -> 1
+network to the search scores, and writes quantised integer weights that the
+engine loads directly.
+
+Input lines look like:
+    RNBQKBNR/board as 64 squares, a1 first   w|b   score_in_centipawns
+"""
+
+import argparse
+import glob
+import struct
+
+import numpy as np
+
+PIECES = b"PNBRQKpnbrqk"
+HIDDEN = 128
+OUT = 16
+OUTPUT_SCALE = 600.0  # network output unit -> centipawns
+# Integer inference divides the raw output by this to get centipawns.
+OUT_DIV = int(round(1024 * 255 / OUTPUT_SCALE))
+
+PMAP = np.full(256, 255, dtype=np.uint8)
+for i, ch in enumerate(PIECES):
+    PMAP[ch] = i
+
+
+def load(paths, limit=None):
+    lines = []
+    for p in paths:
+        with open(p, "rb") as f:
+            blob = f.read()
+        lines.extend([l for l in blob.split(b"\n") if len(l) >= 68])
+    if limit and len(lines) > limit:
+        rng = np.random.default_rng(1)
+        idx = rng.choice(len(lines), limit, replace=False)
+        lines = [lines[i] for i in idx]
+    n = len(lines)
+
+    boards = np.frombuffer(b"".join(l[:64] for l in lines), dtype=np.uint8)
+    boards = boards.reshape(n, 64)
+    stm = np.frombuffer(b"".join(l[65:66] for l in lines), dtype=np.uint8)
+    score = np.array([int(l[67:]) for l in lines], dtype=np.int32)
+
+    pidx = PMAP[boards]  # (n, 64) piece index or 255
+    sq = np.arange(64, dtype=np.uint32)
+    feats = np.full((n, 64), 0xFFFF, dtype=np.uint16)
+
+    black = stm == ord("b")
+    for is_black, sel in ((False, ~black), (True, black)):
+        pi = pidx[sel]
+        s = (sq ^ 56) if is_black else sq
+        f = pi.astype(np.uint32) * 64 + s
+        f[pi == 255] = 0xFFFF
+        feats[sel] = f.astype(np.uint16)
+
+    # Mirror for black already done, so the target stays side-to-move relative.
+    return feats, score.astype(np.float32)
+
+
+def batches(feats, target, bs, rng):
+    n = feats.shape[0]
+    order = rng.permutation(n)
+    for i in range(0, n, bs):
+        sel = order[i : i + bs]
+        f = feats[sel]
+        x = np.zeros((f.shape[0], 768), dtype=np.float32)
+        rows = np.repeat(np.arange(f.shape[0]), 64)
+        cols = f.ravel()
+        ok = cols != 0xFFFF
+        x[rows[ok], cols[ok]] = 1.0
+        yield x, target[sel]
+
+
+class Net:
+    def __init__(self, seed=0):
+        rng = np.random.default_rng(seed)
+        self.w1 = (rng.standard_normal((768, HIDDEN)) * (1.0 / np.sqrt(768))).astype(np.float32)
+        self.b1 = np.zeros(HIDDEN, np.float32)
+        self.w2 = (rng.standard_normal((HIDDEN, OUT)) * (1.0 / np.sqrt(HIDDEN))).astype(np.float32)
+        self.b2 = np.zeros(OUT, np.float32)
+        self.w3 = (rng.standard_normal(OUT) * (1.0 / np.sqrt(OUT))).astype(np.float32)
+        self.b3 = np.float32(0.0)
+        self.params = ["w1", "b1", "w2", "b2", "w3", "b3"]
+        self.m = {p: np.zeros_like(getattr(self, p)) for p in self.params}
+        self.v = {p: np.zeros_like(getattr(self, p)) for p in self.params}
+        self.t = 0
+
+    def forward(self, x):
+        h = np.clip(x @ self.w1 + self.b1, 0.0, 1.0)
+        y = np.clip(h @ self.w2 + self.b2, 0.0, 1.0)
+        o = y @ self.w3 + self.b3
+        return h, y, o
+
+    def predict(self, x):
+        return self.forward(x)[2] * OUTPUT_SCALE
+
+    def step(self, grads, lr, b1=0.9, b2=0.999, eps=1e-8):
+        self.t += 1
+        for p, g in grads.items():
+            self.m[p] = b1 * self.m[p] + (1 - b1) * g
+            self.v[p] = b2 * self.v[p] + (1 - b2) * g * g
+            mhat = self.m[p] / (1 - b1**self.t)
+            vhat = self.v[p] / (1 - b2**self.t)
+            setattr(self, p, getattr(self, p) - lr * mhat / (np.sqrt(vhat) + eps))
+
+
+def train(net, feats, target, epochs, lr, bs, seed=0, wd=1e-6):
+    rng = np.random.default_rng(seed)
+    t = np.clip(target / OUTPUT_SCALE, -1.0, 1.0)
+    n = feats.shape[0]
+    steps_per_epoch = max(1, (n + bs - 1) // bs)
+    total_steps = steps_per_epoch * epochs
+    step = 0
+    for ep in range(epochs):
+        total = 0.0
+        seen = 0
+        for x, tb in batches(feats, target, bs, rng):
+            tt = np.clip(tb / OUTPUT_SCALE, -1.0, 1.0)
+            h, y, o = net.forward(x)
+            oc = np.clip(o, -1.0, 1.0)
+            diff = oc - tt
+            total += float((diff * diff).sum())
+            seen += x.shape[0]
+            d_o = 2.0 * diff / x.shape[0]
+            d_o[(o < -1.0) | (o > 1.0)] = 0.0
+            g = {}
+            g["w3"] = y.T @ d_o
+            g["b3"] = np.float32(d_o.sum())
+            d_y = np.outer(d_o, net.w3) * ((y > 0.0) & (y < 1.0))
+            g["w2"] = h.T @ d_y
+            g["b2"] = d_y.sum(axis=0)
+            d_h = (d_y @ net.w2.T) * ((h > 0.0) & (h < 1.0))
+            g["w1"] = x.T @ d_h
+            g["b1"] = d_h.sum(axis=0)
+            for k in ("w1", "w2", "w3"):
+                g[k] = g[k] + wd * getattr(net, k)
+            # cosine decay to 10% of the starting rate
+            cur_lr = lr * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * step / total_steps)))
+            net.step(g, cur_lr)
+            step += 1
+        mse = total / max(seen, 1)
+        print(f"epoch {ep+1:3d}  mse={mse:.6f}  rms_cp={np.sqrt(mse)*OUTPUT_SCALE:6.1f}  lr={cur_lr:.2e}", flush=True)
+        yield ep
+
+
+def quantise(net):
+    w1 = np.clip(net.w1, -16.0, 16.0)
+    w1i = np.round(w1 * 1024).astype(np.int32).clip(-32768, 32767).astype(np.int16)
+    b1i = np.round(net.b1 * 1024).astype(np.int32)
+    w2i = np.round(np.ascontiguousarray(net.w2.T) * 1024).astype(np.int32).clip(-32768, 32767).astype(np.int16)
+    b2i = np.round(net.b2 * 1024 * 255).astype(np.int32)
+    w3i = np.round(np.clip(net.w3, -16.0, 16.0) * 1024).astype(np.int32).clip(-32768, 32767).astype(np.int16)
+    b3i = int(round(float(net.b3) * 1024 * 255))
+    return w1i, b1i, w2i, b2i, w3i, b3i
+
+
+def save(path, net):
+    w1i, b1i, w2i, b2i, w3i, b3i = quantise(net)
+    with open(path, "wb") as f:
+        f.write(b"CFNN")
+        f.write(struct.pack("<IIII", 1, HIDDEN, OUT, OUT_DIV))
+        f.write(w1i.astype("<i2").tobytes())
+        f.write(b1i.astype("<i4").tobytes())
+        f.write(w2i.astype("<i2").tobytes())
+        f.write(b2i.astype("<i4").tobytes())
+        f.write(w3i.astype("<i2").tobytes())
+        f.write(np.array([b3i], "<i4").tobytes())
+    print(f"wrote {path}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default="data/pos.*.txt")
+    ap.add_argument("--limit", type=int, default=1_200_000)
+    ap.add_argument("--epochs", type=int, default=12)
+    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--batch", type=int, default=4096)
+    ap.add_argument("--out", default="nets/catfish.bin")
+    ap.add_argument("--save", default="nets/catfish.npz")
+    args = ap.parse_args()
+
+    paths = sorted(glob.glob(args.data))
+    if not paths:
+        raise SystemExit(f"no data files match {args.data}")
+    print("files:", paths)
+    feats, target = load(paths, args.limit)
+    print(f"positions: {feats.shape[0]}")
+
+    n = feats.shape[0]
+    cut = int(n * 0.97)
+    split = np.random.default_rng(7).permutation(n)
+    tr, va = split[:cut], split[cut:]
+
+    net = Net()
+    for ep in train(net, feats[tr], target[tr], args.epochs, args.lr, args.batch):
+        if ep % 3 == 2:
+            pred = net.predict(_dense(feats[va])) * 1.0
+            err = pred - target[va]
+            print(f"          val rmse {np.sqrt((err**2).mean()):6.1f} cp  "
+                  f"sign {int((np.sign(pred)==np.sign(target[va])).mean()*100)}%", flush=True)
+            _save_npz(net, args.save)
+    save(args.out, net)
+
+
+def _dense(f):
+    x = np.zeros((f.shape[0], 768), np.float32)
+    rows = np.repeat(np.arange(f.shape[0]), 64)
+    cols = f.ravel()
+    ok = cols != 0xFFFF
+    x[rows[ok], cols[ok]] = 1.0
+    return x
+
+
+def _save_npz(net, path):
+    import os
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    np.savez(path, w1=net.w1, b1=net.b1, w2=net.w2, b2=net.b2, w3=net.w3, b3=net.b3)
+
+
+if __name__ == "__main__":
+    main()

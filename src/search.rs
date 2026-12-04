@@ -1,5 +1,4 @@
 use crate::board::*;
-use crate::eval::evaluate;
 use crate::movegen::*;
 use crate::tt::*;
 use crate::types::*;
@@ -41,6 +40,10 @@ pub struct Searcher {
     /// side to move is improving (eval up relative to its own previous turn).
     static_stack: [i32; MAX_PLY + 2],
     lmr: [[i32; 64]; 64],
+    /// Learned evaluation: on/off, per-ply accumulators, per-ply board copies.
+    nnue_on: bool,
+    acc: Vec<i32>,
+    snap: Vec<[u8; 64]>,
     pv_table: [[Move; MAX_PLY]; MAX_PLY],
     pv_len: [usize; MAX_PLY],
     root_pv: [Move; MAX_PLY],
@@ -85,6 +88,11 @@ impl Searcher {
             cont_hist: Box::new([0; 6 * 64 * 6 * 64]),
             static_stack: [0; MAX_PLY + 2],
             lmr,
+            // The learned evaluation is opt-in: it is only enabled when a net
+            // has been shown to beat the hand-written one in a match.
+            nnue_on: false,
+            acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
+            snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
             pv_len: [0; MAX_PLY],
             root_pv: [Move::NULL; MAX_PLY],
@@ -229,14 +237,14 @@ impl Searcher {
         }
         self.pv_len[ply] = 0;
         if ply >= MAX_PLY - 1 {
-            return evaluate(pos);
+            return self.eval_pos(pos, ply);
         }
 
         let in_check = pos.in_check();
         let mut best = -INF;
 
         if !in_check {
-            let stand = evaluate(pos);
+            let stand = self.eval_pos(pos, ply);
             if stand >= beta {
                 return stand;
             }
@@ -297,6 +305,7 @@ impl Searcher {
                 continue;
             }
             tried += 1;
+            self.acc_push(ply, pos);
             let score = if best == -INF {
                 -self.qsearch(pos, -beta, -alpha, ply + 1)
             } else {
@@ -347,7 +356,7 @@ impl Searcher {
         self.pv_len[ply] = 0;
 
         if ply >= MAX_PLY - 1 {
-            return evaluate(pos);
+            return self.eval_pos(pos, ply);
         }
 
         let root = ply == 0;
@@ -398,7 +407,7 @@ impl Searcher {
             }
         }
 
-        let static_eval = if in_check { -INF } else { evaluate(pos) };
+        let static_eval = if in_check { -INF } else { self.eval_pos(pos, ply) };
         let in_check_now = in_check;
         self.static_stack[ply] = static_eval;
         // "Improving": the side to move is better off than on its previous turn.
@@ -482,6 +491,7 @@ impl Searcher {
             }
             gives_check = pos.in_check();
             moves_searched += 1;
+            self.acc_push(ply, pos);
             if ply + 1 < MAX_PLY {
                 self.prev_moves[ply + 1] = mv;
                 self.prev_pieces[ply + 1] = moving_piece as u8;
@@ -663,6 +673,9 @@ impl Searcher {
             cont_hist: Box::new([0; 6 * 64 * 6 * 64]),
             static_stack: [0; MAX_PLY + 2],
             lmr: self.lmr,
+            nnue_on: self.nnue_on,
+            acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
+            snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
             pv_len: [0; MAX_PLY],
             root_pv: [Move::NULL; MAX_PLY],
@@ -684,6 +697,63 @@ impl Searcher {
 
     pub fn set_threads(&mut self, n: usize) {
         self.threads = n.clamp(1, 32);
+    }
+    /// Stop printing `info` lines (used by the data generator).
+    pub fn set_silent(&mut self) {
+        self.verbose = false;
+    }
+
+    /// Use the learned evaluation when a network file was found.
+    pub fn set_nnue(&mut self, on: bool) {
+        self.nnue_on = on && crate::nnue::net().is_some();
+    }
+
+    fn acc_refresh(&mut self, pos: &Position) {
+        if !self.nnue_on {
+            return;
+        }
+        let net = match crate::nnue::net() {
+            Some(n) => n,
+            None => return,
+        };
+        let h = crate::nnue::HIDDEN;
+        for p in 0..2 {
+            net.refresh(&mut self.acc[p * h..p * h + h], p, &pos.board);
+        }
+        self.snap[0] = pos.board;
+    }
+
+    #[inline]
+    fn acc_push(&mut self, ply: usize, pos: &Position) {
+        if !self.nnue_on || ply + 2 >= MAX_PLY + 2 {
+            return;
+        }
+        let net = match crate::nnue::net() {
+            Some(n) => n,
+            None => return,
+        };
+        let h = crate::nnue::HIDDEN;
+        let stride = 2 * h;
+        let before = self.snap[ply];
+        let after = pos.board;
+        {
+            let (lo, hi) = self.acc.split_at_mut((ply + 1) * stride);
+            let prev = &lo[ply * stride..ply * stride + stride];
+            net.push(prev, &mut hi[..stride], &before, &after);
+        }
+        self.snap[ply + 1] = after;
+    }
+
+    #[inline]
+    fn eval_pos(&self, pos: &Position, ply: usize) -> i32 {
+        if self.nnue_on {
+            if let Some(net) = crate::nnue::net() {
+                let h = crate::nnue::HIDDEN;
+                let off = (ply * 2 + pos.side as usize) * h;
+                return net.eval(&self.acc[off..off + h]);
+            }
+        }
+        crate::eval::evaluate(pos)
     }
     pub fn set_hash(&mut self, mb: usize) {
         self.tt = Arc::new(TT::new(mb));
@@ -756,6 +826,7 @@ impl Searcher {
         if root_moves.is_empty() {
             return (Move::NULL, 0, 0);
         }
+        self.acc_refresh(pos);
 
         for depth in 1..=self.max_depth {
             let asp = depth >= 4 && !self.stop.load(Ordering::Relaxed);
@@ -782,6 +853,7 @@ impl Searcher {
                         pos.unmake(u);
                         continue;
                     }
+                    self.acc_push(0, pos);
                     let score = if !search_started {
                         search_started = true;
                         -self.negamax(pos, depth - 1, -beta, -alpha, 1, false, true)

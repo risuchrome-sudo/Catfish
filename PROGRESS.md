@@ -102,6 +102,50 @@ Conclusions this run:
 - Further hand-added search terms are not finding Elo. The next real step is a learned
   evaluation (NNUE-style), which needs training data and a trainer, not more heuristics.
 
+## Run 6 — learned evaluation pipeline (NNUE)
+
+Built the full path to a learned evaluation, since hand-tuned search had stopped
+producing measurable Elo (+6 over 300 games, inside the error bars).
+
+New files:
+
+- `src/datagen.rs` — self-play generator. Writes one line per quiet position:
+  64 board bytes, side to move, the score the search returned. Random 2–5 ply
+  opening, 4% random-move spill for diversity, repetition and material checks so
+  games terminate. `catfish datagen <games> <depth> <prefix> <threads>`.
+- `src/nnue.rs` — 768→128→16→1 integer network, one perspective, incremental
+  accumulator updated by diffing the board before/after a move. Loaded from
+  `nets/catfish.nnue` (or the manifest dir), silently absent otherwise.
+- `tools/train.py` — numpy trainer with Adam, cosine LR decay, weight decay, a
+  97/3 split, and quantised export at the offsets the Rust loader reads.
+- `tools/check_nnue.py` + `tests/nnue.rs` — the Rust inference path must reproduce a
+  Python reference bit for bit from the same file bytes.
+- `EvalType` UCI option (`Hand` default, `NNUE` opt-in).
+
+Three real bugs, each caught by the cross-check test rather than by playing:
+
+1. `piece ^ 6` does not mirror colours for bishops/rooks/queen/king (2^6 = 4).
+2. `w2` was written hidden-major and read output-major.
+3. The parser added 1 to piece codes, but codes are already 0–11, so black king
+   (11) collided with `EMPTY` (12) and 31 pieces became 30.
+
+Speed: moving layer-2 activations to `i16` took evaluated nps from ~1.9M to ~2.5M
+(hand eval is ~3.7M).
+
+Measured, NNUE vs Hand, same binary, 0.06 s/move, paired openings:
+
+```
+first net (85k positions, 10 epochs, val rmse 353 cp)
+100 games  +36 -47 =17   44.5%   -38 Elo [-93, +14]   LOS 7.7%
+```
+
+Reading: the net is worse, and the margin is not fully resolved. That is the expected
+result for 85k positions — a learned eval needs millions. It stays opt-in; `Hand` is
+the default, and the switch only flips after a net wins a resolved match.
+
+Earlier 37/40 match errors were not a code fault: datagen was saturating all 16 cores
+and the engines hit move timeouts. Recorded as a rule in ROADMAP.md.
+
 ## Decisions
 
 - Strength is measured only by local matches against real Stockfish, with error bars.
