@@ -1,4 +1,6 @@
 /target
 *.pgn
-*.nnue
 /data
+*.nnue
+!nets/test.nnue
+nets/catfish.npz

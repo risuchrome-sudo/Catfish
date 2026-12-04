@@ -34,14 +34,24 @@ Each milestone is a vertical slice that runs end to end and can be checked by a 
 - **M5 — Handicap ladder.** Measured ladder: vs SF skill 0 → 5 → 10, then SF at node
   limits. Done when each rung is a positive-score match with error bars, and the highest
   rung won is recorded in PROGRESS.md.
-- **M6 (stretch) — Small NNUE.** HalfKP net trained on self-play data, plugged into the
-  same search. Only if M5 has headroom.
+- **M6 — Learned evaluation.** A 768→128→16→1 net (`src/nnue.rs`) with integer
+  inference and incremental accumulators, trained by `tools/train.py` on self-play
+  data from `catfish datagen`. Located and wired behind the `EvalType` UCI option,
+  default `Hand` until a net wins a resolved match.
+  Status: pipeline complete and cross-checked against a Python reference
+  (`tests/nnue.rs`). First net trained on 85k positions measured **-38 Elo**
+  (100 games, LOS 7.7%) against the hand eval at 0.06 s/move. That is the expected
+  result for a starved data set, not a verdict on the approach: the net needs
+  millions of positions, and the target is for it to beat `Hand` by a resolved
+  margin before it becomes the default.
 
 ## Decisions locked
 
 - From scratch in Rust. No Stockfish source is copied; Stockfish is only the opponent.
-- 4 threads available, 8 GB RAM. TT defaults to 64 MB.
+- 16 cores, 8 GB RAM. TT defaults to 64 MB.
 - Matches are run locally with `tools/arena.py` (python-chess, real engine processes).
+- Datagen and matches must not run at the same time: sharing the cores caused move
+  timeouts that showed up as match errors.
 
 ## Needs a person
 

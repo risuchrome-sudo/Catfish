@@ -21,8 +21,29 @@ The binary is `target/release/catfish` and speaks UCI.
 printf 'uci\nposition startpos\ngo movetime 1000\nquit\n' | ./target/release/catfish
 ```
 
-UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP) and
+UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
+`EvalType` (`Hand` by default, or `NNUE` when `nets/catfish.nnue` is present) and
 `Clear Hash`.
+
+The learned evaluation is opt-in on purpose: the current network is trained on a small
+data set and has not yet beaten the hand eval in a match, so it is not the default.
+
+## Training a new evaluation
+
+```
+# 1. generate self-play positions (board, side, search score)
+./target/release/catfish datagen 40000 8 data/pos 14
+
+# 2. fit the network and write nets/catfish.nnue
+python3 tools/train.py --data 'data/pos.*.txt' --epochs 10 --out nets/catfish.nnue
+
+# 3. prove it or leave it off
+python3 tools/arena.py --a ./target/release/catfish --b ./target/release/catfish \
+    --a-opt EvalType=Hand --b-opt EvalType=NNUE --games 300 --movetime 0.06
+```
+
+Do not run datagen and a match at the same time: they fight for the same cores and the
+match reports move timeouts as errors.
 
 Inside the engine, `d`, `eval`, `perft N`, `divide N` are handy for debugging.
 
