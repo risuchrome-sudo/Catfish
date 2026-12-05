@@ -13,6 +13,8 @@ Examples:
 
 import argparse
 import concurrent.futures
+import datetime
+import json
 import math
 import os
 import random
@@ -188,6 +190,60 @@ def play_game(spec_a, spec_b, opening, a_is_white, default_tc, default_nodes, de
     return res, str(game), board.ply()
 
 
+def summarise_spec(spec, default_nodes, default_movetime, default_tc):
+    return {
+        "engine": spec.path,
+        "label": spec.label,
+        "options": spec.options,
+        "nodes": spec.nodes if spec.nodes is not None else default_nodes,
+        "movetime": spec.movetime if spec.movetime is not None else default_movetime,
+        "tc": spec.tc or default_tc,
+    }
+
+
+def tag_pgn(pgn, headers):
+    """Insert extra PGN headers, replacing any existing header of the same name."""
+    lines = [
+        line
+        for line in pgn.split("\n")
+        if not any(line.startswith(f'[{key} "') for key in headers)
+    ]
+    block = "".join(f'[{k} "{v}"]\n' for k, v in headers.items())
+    for i, line in enumerate(lines):
+        if not line.startswith("["):
+            return "\n".join(lines[:i]) + "\n" + block + "\n".join(lines[i:])
+    return pgn + block
+
+
+def catfish_commit():
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
+def archive_match(match_id, games_pgn, record, archive_dir, results_file):
+    """Write the games to <archive_dir>/<match_id>.pgn and append to history."""
+    os.makedirs(archive_dir, exist_ok=True)
+    pgn_path = os.path.join(archive_dir, f"{match_id}.pgn")
+    with open(pgn_path, "w") as fh:
+        for pgn in games_pgn:
+            fh.write(pgn)
+            fh.write("\n\n")
+    record["pgn"] = pgn_path
+    parent = os.path.dirname(results_file)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(results_file, "a") as fh:
+        fh.write(json.dumps(record, sort_keys=True) + "\n")
+    return pgn_path
+
+
 def elo_diff(score):
     if score <= 0.0:
         return -math.inf
@@ -240,7 +296,12 @@ def main():
     ap.add_argument("--a-tc", default=None, help="time control for A only")
     ap.add_argument("--b-tc", default=None, help="time control for B only")
     ap.add_argument("--seed", type=int, default=1234)
-    ap.add_argument("--pgn", default=None)
+    ap.add_argument("--pgn", default=None, help="also copy the games to this file")
+    ap.add_argument("--tag", default="match", help="short label stored with the match")
+    ap.add_argument("--a-label", default=None, help="name used for A in PGN headers")
+    ap.add_argument("--b-label", default=None, help="name used for B in PGN headers")
+    ap.add_argument("--archive-dir", default="games", help="where match PGN files are kept")
+    ap.add_argument("--results-file", default="results/history.jsonl")
     ap.add_argument("--max-plies", type=int, default=MAX_PLIES)
     args = ap.parse_args()
 
@@ -254,7 +315,7 @@ def main():
     spec_a = EngineSpec(
         args.a,
         parse_opts(args.a_opt),
-        "A",
+        args.a_label or os.path.basename(args.a),
         nodes=args.a_nodes,
         movetime=args.a_movetime,
         tc=parse_tc(args.a_tc),
@@ -262,7 +323,7 @@ def main():
     spec_b = EngineSpec(
         args.b,
         parse_opts(args.b_opt),
-        "B",
+        args.b_label or os.path.basename(args.b),
         nodes=args.b_nodes,
         movetime=args.b_movetime,
         tc=parse_tc(args.b_tc),
@@ -334,12 +395,49 @@ def main():
         print(f"games {len(valid)}  +{wins} -{losses} ={draws}  errors {errors}")
         print(f"score {score*100:.1f}%   Elo {elo:+.0f} [{lo:+.0f}, {hi:+.0f}]   LOS {los*100:.1f}%")
         print(f"wall {time.time()-t_start:.0f}s")
+
+        now = datetime.datetime.now(datetime.timezone.utc)
+        match_id = f"{now.strftime('%Y%m%d-%H%M%S')}-{args.tag}"
+        commit = catfish_commit()
+        headers = {
+            "Date": now.strftime("%Y.%m.%d"),
+            "Event": "Catfish arena",
+            "Match": match_id,
+            "CatfishCommit": commit,
+        }
+        games_pgn = [tag_pgn(r[1], headers) for r in valid if r[1]]
+        record = {
+            "match": match_id,
+            "date": now.isoformat(timespec="seconds"),
+            "commit": commit,
+            "a": summarise_spec(spec_a, args.nodes, args.movetime, tc),
+            "b": summarise_spec(spec_b, args.nodes, args.movetime, tc),
+            "concurrency": args.concurrency,
+            "seed": args.seed,
+            "games": len(valid),
+            "wins": wins,
+            "losses": losses,
+            "draws": draws,
+            "errors": errors,
+            "score": round(score, 4),
+            "elo": round(max(-1000.0, min(1000.0, elo)), 1),
+            "elo_lo": round(max(-1000.0, min(1000.0, lo)), 1),
+            "elo_hi": round(max(-1000.0, min(1000.0, hi)), 1),
+            "los": round(los, 4),
+            "wall_s": round(time.time() - t_start, 1),
+        }
+        try:
+            path = archive_match(
+                match_id, games_pgn, record, args.archive_dir, args.results_file
+            )
+            print(f"archived {len(games_pgn)} games to {path}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"warning: could not archive match: {exc}", file=sys.stderr)
         if args.pgn:
             with open(args.pgn, "w") as fh:
-                for r in valid:
-                    if r[1]:
-                        fh.write(r[1])
-                        fh.write("\n\n")
+                for pgn in games_pgn:
+                    fh.write(pgn)
+                    fh.write("\n\n")
     else:
         print("no valid games")
         return 1

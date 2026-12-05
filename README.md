@@ -31,8 +31,9 @@ data set and has not yet beaten the hand eval in a match, so it is not the defau
 ## Training a new evaluation
 
 ```
-# 1. generate self-play positions (board, side, search score)
-./target/release/catfish datagen 40000 8 data/pos 14
+# 1. generate self-play positions (board, side, search score) — resumable:
+#    kill it and rerun the same command, it continues at the next game
+./target/release/catfish datagen 40000 6 data/pos 12
 
 # 2. fit the network and write nets/catfish.nnue
 python3 tools/train.py --data 'data/pos.*.txt' --epochs 10 --out nets/catfish.nnue
@@ -41,6 +42,9 @@ python3 tools/train.py --data 'data/pos.*.txt' --epochs 10 --out nets/catfish.nn
 python3 tools/arena.py --a ./target/release/catfish --b ./target/release/catfish \
     --a-opt EvalType=Hand --b-opt EvalType=NNUE --games 300 --movetime 0.06
 ```
+
+Depth dominates throughput: 8 threads at depth 6 produce ~55 positions/s, depth 8
+is roughly 4x slower and depth 14 finishes barely a game in ten minutes.
 
 Do not run datagen and a match at the same time: they fight for the same cores and the
 match reports move timeouts as errors.
@@ -69,7 +73,24 @@ python3 tools/arena.py --b /path/to/stockfish --b-nodes 400 --a-movetime 0.2 --g
 ```
 
 Per-engine limits: `--a-nodes`, `--b-nodes`, `--a-movetime`, `--b-movetime`,
-`--a-tc`, `--b-tc`, `--tc`. Write games out with `--pgn out.pgn`.
+`--a-tc`, `--b-tc`, `--tc`. Every match is archived: the games go to
+`games/<date>-<tag>.pgn` and a summary line to `results/history.jsonl`. Use
+`--tag` to label it and `--pgn out.pgn` to also copy the games somewhere else.
+
+## Analysing played games
+
+`tools/analyze.py` replays the archived games, asks Stockfish at a fixed node
+budget on every Catfish turn, and reports where the centipawns went:
+errors per phase, recurring motifs, and the worst positions as FENs.
+
+```
+python3 tools/analyze.py --games-dir games --engine catfish --nodes 120000
+# -> reports/analysis-<date>.md
+```
+
+`tools/get_stockfish.sh` builds the reference engine from the pinned commit
+(`96b1f64`) into `/tmp/sf`, so matches survive a workspace reset.
+
 
 ## Layout
 
@@ -81,4 +102,7 @@ Per-engine limits: `--a-nodes`, `--b-nodes`, `--a-movetime`, `--b-movetime`,
 - `src/search.rs` — iterative deepening PVS, TT, quiescence, null move, LMR, Lazy SMP
 - `src/tt.rs` — transposition table, shared between search threads with atomic entries
 - `src/uci.rs` — UCI protocol and the search worker thread
-- `tools/arena.py` — match harness
+- `tools/arena.py` — match harness, archives every match to `games/` and `results/`
+- `tools/analyze.py` — post-tournament analysis with Stockfish, writes `reports/`
+- `tools/train.py`, `tools/check_nnue.py` — NNUE trainer and Rust/Python cross-check
+- `tools/get_stockfish.sh` — rebuilds the pinned reference Stockfish
