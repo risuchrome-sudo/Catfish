@@ -155,3 +155,68 @@ and the engines hit move timeouts. Recorded as a rule in ROADMAP.md.
 ## Needs a person
 
 Nothing yet.
+
+## 2026-12-05 — the data and match pipeline now survives restarts
+
+The campaign was losing its work: `src/datagen.rs` opened its output with
+truncation, and every restart (session end, kill, crash) wiped the previous run —
+`data/` held 367 lines after ~14 hours of generation.
+
+**Datagen is resumable.** Each thread appends to `data/pos.<t>.txt` and records
+`<games> <bytes>` in `data/pos.<t>.txt.progress` after every completed game
+(atomic rename), truncating the data file back to the last complete line on start.
+Seeds are a pure function of `(thread, game)`, so a restart replays exactly the
+games it had not recorded.
+
+The first version got this wrong and the mistake is worth recording: after
+`set_len(offset)` the file cursor sits at 0, so a resumed run silently
+*overwrote* the front of the file instead of appending — the length stayed flat,
+the game counter advanced, and a kill test that only counted lines "passed".
+Fixed with an explicit `seek(SeekFrom::Start(offset))`. The check that actually
+proves it now compares bytes: run 3 games, run 5 games, and the first
+`<bytes kept>` bytes of the file must be identical afterwards.
+
+```
+datagen: thread 0 resuming at game 3 (18160 bytes kept)
+first 18160 bytes  md5 1ac96859a5569fda8b70e6fbead3ca81  (unchanged)
+254 -> 345 lines, progress "5 24624"
+```
+
+The 12 lines spliced by the buggy window were dropped by a format check
+(`<64 board chars> <w|b> <score>`); the corpus is clean again.
+
+**Throughput, measured with a kill after 45 s, 8 threads:**
+
+```
+depth 6   2490 positions   ~55 pos/s
+depth 8      39 positions   one game had not finished flushing
+depth 14    no completed game in 8 minutes
+```
+
+Depth 14 self-play is unusable for volume: ~1 position/s against ~55 at depth 6,
+i.e. ~4x per extra ply. The running job therefore uses **depth 6, 12 threads**
+(~80 pos/s, ~290k positions/hour, ~3.5M in a 12 h shift). Labels are weaker than
+depth 14 would give; that is the price of reaching a trainable corpus this week.
+
+**Every match is archived.** `tools/arena.py` now always writes
+`games/<date>-<tag>.pgn` (with `Date`, `Match`, `CatfishCommit` headers) and appends
+a JSON line to `results/history.jsonl` (engines, options, time control, W/L/D, Elo
+with error bars, LOS, wall time, commit). `--tag` labels the match; `--pgn` still
+copies to an arbitrary path. Engine labels in PGN headers default to the binary
+name, so analysis can find Catfish's moves.
+
+**`tools/analyze.py`** replays every archived game, asking Stockfish at a fixed node
+budget on each Catfish turn, and writes `reports/analysis-<date>.md`: errors per
+phase (opening/middlegame/endgame), recurring motifs (missed mate, hanging piece,
+endgame technique, …), and the worst positions as FENs for a regression suite.
+
+Smoke test, 2 real games and one analysed game (Stockfish 3000 nodes/move):
+
+```
+analysed 1 games, 25 losing moves -> reports/analysis-2026-12-05.md
+5 blunders, 8 mistakes, 12 inaccuracies; 12 of them in the endgame
+```
+
+`tools/get_stockfish.sh` rebuilds the reference engine from the pinned commit
+`96b1f64` (Stockfish `dev-20261130-96b1f64e`), so matches stay reproducible after
+`/tmp` is wiped.

@@ -1,5 +1,7 @@
 /target
+__pycache__/
 *.pgn
+!games/*.pgn
 /data
 *.nnue
 !nets/test.nnue

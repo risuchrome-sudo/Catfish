@@ -9,8 +9,8 @@ use crate::board::*;
 use crate::movegen::*;
 use crate::search::{Limits, Searcher};
 use crate::types::*;
-use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::fs::{File, OpenOptions};
+use std::io::{BufWriter, Seek, SeekFrom, Write};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::thread;
@@ -36,6 +36,54 @@ impl Rng {
         } else {
             (self.next() % n as u64) as usize
         }
+    }
+}
+
+/// Seed for one (thread, game) pair: a restarted run replays the same games a
+/// fresh run would, so progress recorded after each game is exact.
+fn game_seed(t: usize, g: usize) -> u64 {
+    let mut x = 0x9E37_79B9_7F4A_7C15u64 ^ (t as u64 + 1).wrapping_mul(0x1000_0001);
+    x ^= (g as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    x ^= x >> 33;
+    x = x.wrapping_mul(0xFF51_AFD7_ED55_8CCD);
+    x ^ (x >> 33) | 1
+}
+
+/// Offset just past the last complete line of `path` (0 if it does not exist
+/// or has no newline). Anything after it is a truncated write from a kill.
+fn complete_len(path: &str) -> u64 {
+    let blob = match std::fs::read(path) {
+        Ok(b) => b,
+        Err(_) => return 0,
+    };
+    match blob.iter().rposition(|b| *b == b'\n') {
+        Some(i) => i as u64 + 1,
+        None => 0,
+    }
+}
+
+/// Completed games and byte offset for one thread, from `<path>.progress`.
+/// Without a progress file, an existing position file is adopted as-is rather
+/// than thrown away: its complete lines stay, new games are appended.
+fn resume_state(path: &str) -> (usize, u64) {
+    let prog = format!("{}.progress", path);
+    match std::fs::read_to_string(&prog) {
+        Ok(text) => {
+            let mut it = text.split_whitespace();
+            let games = it.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+            let offset: u64 = it.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+            (games, offset.min(complete_len(path)))
+        }
+        Err(_) => (0, complete_len(path)),
+    }
+}
+
+/// Records progress after a completed game so a kill loses at most one game.
+fn save_state(path: &str, games: usize, len: u64) {
+    let prog = format!("{}.progress", path);
+    let tmp = format!("{}.progress.tmp", path);
+    if std::fs::write(&tmp, format!("{} {}\n", games, len)).is_ok() {
+        let _ = std::fs::rename(&tmp, &prog);
     }
 }
 
@@ -164,22 +212,37 @@ pub fn run(args: &[String]) {
         handles.push(thread::spawn(move || {
             let mut searcher = Searcher::new(16);
             searcher.set_silent();
-            let mut rng = Rng::new(0x9E37_79B9_7F4A_7C15 ^ ((t as u64 + 1) * 0x1000_0001));
             let path = format!("{}.{}.txt", prefix, t);
-            let file = match File::create(&path) {
+            let (start_game, mut len) = resume_state(&path);
+            let mut file = match OpenOptions::new().create(true).write(true).open(&path) {
                 Ok(f) => f,
                 Err(e) => {
-                    eprintln!("datagen: cannot create {}: {}", path, e);
+                    eprintln!("datagen: cannot open {}: {}", path, e);
                     return 0;
                 }
             };
+            // Drop any half-written game, then append from the resume offset.
+            if file.set_len(len).is_err() || file.seek(SeekFrom::Start(len)).is_err() {
+                eprintln!("datagen: cannot position {} at {}", path, len);
+                return 0;
+            }
+            if start_game > 0 || len > 0 {
+                eprintln!(
+                    "datagen: thread {} resuming at game {} ({} bytes kept)",
+                    t, start_game, len
+                );
+            }
             let mut out = BufWriter::with_capacity(1 << 20, file);
             let mut total = 0usize;
-            for g in 0..per_thread {
+            for g in start_game..per_thread {
                 if stop.load(Ordering::Relaxed) {
                     break;
                 }
+                let mut rng = Rng::new(game_seed(t, g));
                 total += play_game(&mut searcher, &mut rng, &mut out, depth);
+                let _ = out.flush();
+                len = out.get_ref().metadata().map(|m| m.len()).unwrap_or(len);
+                save_state(&path, g + 1, len);
                 if t == 0 && g % 50 == 49 {
                     eprintln!("datagen: thread 0 {} games", g + 1);
                 }

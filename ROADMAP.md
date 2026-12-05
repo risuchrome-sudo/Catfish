@@ -44,6 +44,11 @@ Each milestone is a vertical slice that runs end to end and can be checked by a 
   result for a starved data set, not a verdict on the approach: the net needs
   millions of positions, and the target is for it to beat `Hand` by a resolved
   margin before it becomes the default.
+  Data 2026-12-05: datagen is now resumable (progress file per thread, seeds fixed
+  per game), so a restart no longer wipes the corpus. Depth 6 at 12 threads runs at
+  ~80 positions/s; depth 8 is ~4x slower. Every match is archived with
+  `games/*.pgn` + `results/history.jsonl`, and `tools/analyze.py` turns the archive
+  into a weakness report.
 
 ## Decisions locked
 
