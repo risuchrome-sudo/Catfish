@@ -12,6 +12,7 @@ import struct
 import numpy as np
 
 PIECES = b"PNBRQKpnbrqk"
+BUCKETS = 16
 HIDDEN = 128
 N_OUT = 16
 OUT_DIV = 653
@@ -24,16 +25,28 @@ BOARDS = [
 SIDES = ["w", "b", "w"]
 
 
-def feature(persp_is_black, piece, sq):
+def bucket_for(board, persp_is_black):
+    """King bucket, matching nnue::bucket: mirror first, then 4x4 region."""
+    k = board.find("k" if persp_is_black else "K")
+    if k < 0:
+        k = 0
+    if persp_is_black:
+        k ^= 56
+    return (k & 7) // 2 + 4 * ((k >> 3) // 2)
+
+
+def feature(persp_is_black, piece, sq, bucket):
     if not persp_is_black:
-        return piece * 64 + sq
-    mirrored = piece + 6 if piece < 6 else piece - 6
-    return mirrored * 64 + (sq ^ 56)
+        base = piece * 64 + sq
+    else:
+        mirrored = piece + 6 if piece < 6 else piece - 6
+        base = mirrored * 64 + (sq ^ 56)
+    return bucket * 768 + base
 
 
 def main():
     rng = np.random.default_rng(12345)
-    w1 = (rng.standard_normal((768, HIDDEN)) * 3.0).astype(np.float32)
+    w1 = (rng.standard_normal((BUCKETS, 768, HIDDEN)) * 3.0).astype(np.float32)
     b1 = (rng.standard_normal(HIDDEN) * 0.5 + 0.5).astype(np.float32)
     w2 = (rng.standard_normal((HIDDEN, N_OUT)) * 3.0).astype(np.float32)
     b2 = (rng.standard_normal(N_OUT) * 0.5 + 0.5).astype(np.float32)
@@ -50,7 +63,7 @@ def main():
     os.makedirs("nets", exist_ok=True)
     with open("nets/test.nnue", "wb") as f:
         f.write(b"CFNN")
-        f.write(struct.pack("<IIII", 1, HIDDEN, N_OUT, OUT_DIV))
+        f.write(struct.pack("<IIII", 2, HIDDEN, N_OUT, OUT_DIV))
         f.write(w1i.astype("<i2").tobytes())
         f.write(b1i.astype("<i4").tobytes())
         f.write(w2i.astype("<i2").tobytes())
@@ -62,9 +75,9 @@ def main():
     # the same offsets the Rust loader uses, so the two paths compare fairly.
     blob = open("nets/test.nnue", "rb").read()
     o = 20
-    w1i = np.frombuffer(blob[o : o + 768 * HIDDEN * 2], dtype="<i2").astype(np.int64)
-    w1i = w1i.reshape(768, HIDDEN)
-    o += 768 * HIDDEN * 2
+    w1i = np.frombuffer(blob[o : o + BUCKETS * 768 * HIDDEN * 2], dtype="<i2").astype(np.int64)
+    w1i = w1i.reshape(BUCKETS * 768, HIDDEN)
+    o += BUCKETS * 768 * HIDDEN * 2
     b1i = np.frombuffer(blob[o : o + HIDDEN * 4], dtype="<i4")
     o += HIDDEN * 4
     w2i = np.frombuffer(blob[o : o + HIDDEN * N_OUT * 2], dtype="<i2").astype(np.int64)
@@ -80,13 +93,14 @@ def main():
     for board, side in zip(BOARDS, SIDES):
         assert len(board) == 64, (board, len(board))
         persp_black = side == "b"
+        bkt = bucket_for(board, persp_black)
         acc = b1i.astype(np.int64).copy()
         for sq in range(64):
             ch = board[sq]
             if ch == ".":
                 continue
             piece = PIECES.index(ch.encode())
-            acc += w1i[feature(persp_black, piece, sq)].astype(np.int64)
+            acc += w1i[feature(persp_black, piece, sq, bkt)].astype(np.int64)
         a1 = np.clip((acc * 255) >> 10, 0, 255)
         y_raw = b2i.astype(np.int64) + w2i.astype(np.int64) @ a1
         a2 = np.clip(y_raw >> 10, 0, 255)

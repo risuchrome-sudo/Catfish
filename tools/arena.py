@@ -69,7 +69,10 @@ class EngineSpec:
         self.tc = tc
 
     def open(self):
-        engine = chess.engine.SimpleEngine.popen_uci(self.path)
+        # Started under heavy load (many concurrent games), a process can take
+        # well over the default 10 s to answer `uciok`; that is a harness
+        # timeout, not an engine crash.
+        engine = chess.engine.SimpleEngine.popen_uci(self.path, timeout=60.0)
         for k, v in self.options.items():
             try:
                 opt = engine.options[k]

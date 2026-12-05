@@ -25,8 +25,9 @@ UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
 `EvalType` (`Hand` by default, or `NNUE` when `nets/catfish.nnue` is present) and
 `Clear Hash`.
 
-The learned evaluation is opt-in on purpose: the current network is trained on a small
-data set and has not yet beaten the hand eval in a match, so it is not the default.
+The learned evaluation is opt-in on purpose: `nets/catfish.nnue` is a small net
+(16 king buckets x 768 piece-square features -> 128 -> 16 -> 1, quantised) and
+does not yet beat the hand eval by a resolved margin, so `Hand` stays the default.
 
 ## Training a new evaluation
 

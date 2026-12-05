@@ -34,21 +34,17 @@ Each milestone is a vertical slice that runs end to end and can be checked by a 
 - **M5 — Handicap ladder.** Measured ladder: vs SF skill 0 → 5 → 10, then SF at node
   limits. Done when each rung is a positive-score match with error bars, and the highest
   rung won is recorded in PROGRESS.md.
-- **M6 — Learned evaluation.** A 768→128→16→1 net (`src/nnue.rs`) with integer
-  inference and incremental accumulators, trained by `tools/train.py` on self-play
-  data from `catfish datagen`. Located and wired behind the `EvalType` UCI option,
-  default `Hand` until a net wins a resolved match.
-  Status: pipeline complete and cross-checked against a Python reference
-  (`tests/nnue.rs`). First net trained on 85k positions measured **-38 Elo**
-  (100 games, LOS 7.7%) against the hand eval at 0.06 s/move. That is the expected
-  result for a starved data set, not a verdict on the approach: the net needs
-  millions of positions, and the target is for it to beat `Hand` by a resolved
-  margin before it becomes the default.
-  Data 2026-12-05: datagen is now resumable (progress file per thread, seeds fixed
-  per game), so a restart no longer wipes the corpus. Depth 6 at 12 threads runs at
-  ~80 positions/s; depth 8 is ~4x slower. Every match is archived with
-  `games/*.pgn` + `results/history.jsonl`, and `tools/analyze.py` turns the archive
-  into a weakness report.
+- **M6 — Learned evaluation.** A 16 king buckets x 768 -> 128 -> 16 -> 1 net
+  (`src/nnue.rs`) with integer inference and incremental accumulators (a king move
+  rebuilds its perspective), trained by `tools/train.py` on self-play data from
+  `catfish datagen`, behind the `EvalType` UCI option, default `Hand` until a net
+  wins a resolved match.
+  Status 2026-12-05: king-relative features are in and cross-checked bit for bit
+  against `tools/check_nnue.py` (`tests/nnue.rs`). First clean measurement:
+  400 games at 0.05 s/move gives 53.0%, +21 Elo [-12, +54], LOS 89.5% against the
+  hand eval, up from -38 for the flat 768-input net. LOS 89.5% is short of the 95%
+  bar, so `Hand` stays default. Next lever: train on Stockfish labels (distillation,
+  ~1 h per 600k positions) instead of noisy depth-6 self-play scores.
 
 ## Decisions locked
 
