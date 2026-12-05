@@ -220,3 +220,56 @@ analysed 1 games, 25 losing moves -> reports/analysis-2026-12-05.md
 `tools/get_stockfish.sh` rebuilds the reference engine from the pinned commit
 `96b1f64` (Stockfish `dev-20261130-96b1f64e`), so matches stay reproducible after
 `/tmp` is wiped.
+
+## 2026-12-05 — king-relative features: the net reaches parity with the hand eval
+
+The old net encoded piece x square only (`src/nnue.rs`), so a knight on f3 was
+worth the same with the king on g1 and on f7. That is a hard ceiling: no amount
+of data fixes it.
+
+**Now 16 king buckets.** `feature()` is `bucket * 768 + piece-square`, the bucket
+being the side-to-move king's 4x4 region (files paired, ranks paired) after the
+usual black mirroring. `BUCKETS = 16`, net file version 2 (`Nnue::load` still
+accepts version 1 and treats it as one bucket, so older nets stay loadable). The
+incremental accumulator still updates one column per piece move; a king move
+rebuilds that perspective's accumulator instead, which is correct because every
+feature of that perspective changes with the bucket.
+
+Three bugs were caught here, each by a check rather than by reading:
+
+- `tools/check_nnue.py` indexed `w1` as a 3-D array with a flat feature index
+  (`IndexError: index 1728 is out of bounds for axis 0 with size 16`); it is
+  reshaped to `(BUCKETS * 768, HIDDEN)` now.
+- `tools/train.py` used `np.clip(..., out=h[sel])`, a fancy-index copy, so the
+  hidden layer kept uninitialised memory (`h.max()` = 3.2e33, then NaN weights).
+- `BUCKETS` was referenced before it was defined in the trainer.
+
+`tests/nnue.rs` cross-checks the Rust path against the Python reference bit for
+bit, including a walk of real plies that compares `push` with `refresh`, so the
+king-move rebuild is covered.
+
+**Measured**, `EvalType=Hand` vs `EvalType=NNUE`, paired openings, 0.05-0.06 s/move:
+
+```
+king-bucket net v3   400 games  53.0%  +21 Elo [-12, +54]  LOS 89.5%   0 errors
+king-bucket net v3   139 games  48.9%   -7 Elo [-61, +45]  LOS 39%
+flat net (2026-12-04) 100 games 44.5%  -38 Elo [-93, +14]  LOS 7.7%
+```
+
+The 139-game run was played under CPU overload and lost 11 games to engine-startup
+timeouts, which is why it reads low; the 400-game run is the number to trust.
+LOS 89.5% is not the 95% the project requires, so the default stays `Hand`.
+
+That also exposed a harness bug: `SimpleEngine.popen_uci` gives up after 10 s for
+`uciok`, and 20 engine processes on 16 busy cores exceed that, producing phantom
+"ERROR:" games (empty message, because `EngineTerminatedError`/`TimeoutError` have
+no text). `EngineSpec.open` now passes `timeout=60`, and 400 games at concurrency 8
+produced zero errors.
+
+Both archives are in `games/` and `results/history.jsonl`. Parity reached, not
+beaten: training data was ~600k depth-6 positions, and val RMSE 311 cp is high
+because depth-6 self-play scores are noisy labels. The next lever is the target,
+not the architecture: label positions with Stockfish at a few thousand nodes and
+train on those (distillation), which costs roughly an hour per 600k positions at
+~1 Mnps and gives a far cleaner signal.
+

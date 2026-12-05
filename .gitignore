@@ -5,4 +5,5 @@ __pycache__/
 /data
 *.nnue
 !nets/test.nnue
-nets/catfish.npz
+nets/*.bin
+nets/*.npz

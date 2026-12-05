@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Train Catfish's learned evaluation.
 
-Reads the position files written by `catfish datagen`, fits a 768 -> H -> K -> 1
-network to the search scores, and writes quantised integer weights that the
+Reads the position files written by `catfish datagen`, fits a
+16 king buckets x 768 -> H -> K -> 1 network to the search scores, and writes quantised integer weights that the
 engine loads directly.
 
 Input lines look like:
@@ -16,6 +16,7 @@ import struct
 import numpy as np
 
 PIECES = b"PNBRQKpnbrqk"
+BUCKETS = 16
 HIDDEN = 128
 OUT = 16
 OUTPUT_SCALE = 600.0  # network output unit -> centipawns
@@ -56,11 +57,20 @@ def load(paths, limit=None):
         f[pi == 255] = 0xFFFF
         feats[sel] = f.astype(np.uint16)
 
+    # King bucket from the side-to-move king, mirrored like the features.
+    king_w = PIECES.index(ord("K"))
+    king_b = PIECES.index(ord("k"))
+    want = np.where(black, king_b, king_w)[:, None]
+    is_king = pidx == want
+    ks = np.where(is_king.any(axis=1), is_king.argmax(axis=1), 0).astype(np.uint32)
+    ks = np.where(black, ks ^ 56, ks)
+    bkt = ((ks & 7) // 2 + 4 * ((ks >> 3) // 2)).astype(np.uint8)
+
     # Mirror for black already done, so the target stays side-to-move relative.
-    return feats, score.astype(np.float32)
+    return feats, bkt, score.astype(np.float32)
 
 
-def batches(feats, target, bs, rng):
+def batches(feats, bkt, target, bs, rng):
     n = feats.shape[0]
     order = rng.permutation(n)
     for i in range(0, n, bs):
@@ -71,13 +81,13 @@ def batches(feats, target, bs, rng):
         cols = f.ravel()
         ok = cols != 0xFFFF
         x[rows[ok], cols[ok]] = 1.0
-        yield x, target[sel]
+        yield x, bkt[sel], target[sel]
 
 
 class Net:
     def __init__(self, seed=0):
         rng = np.random.default_rng(seed)
-        self.w1 = (rng.standard_normal((768, HIDDEN)) * (1.0 / np.sqrt(768))).astype(np.float32)
+        self.w1 = (rng.standard_normal((BUCKETS, 768, HIDDEN)) * (1.0 / np.sqrt(768))).astype(np.float32)
         self.b1 = np.zeros(HIDDEN, np.float32)
         self.w2 = (rng.standard_normal((HIDDEN, OUT)) * (1.0 / np.sqrt(HIDDEN))).astype(np.float32)
         self.b2 = np.zeros(OUT, np.float32)
@@ -88,14 +98,19 @@ class Net:
         self.v = {p: np.zeros_like(getattr(self, p)) for p in self.params}
         self.t = 0
 
-    def forward(self, x):
-        h = np.clip(x @ self.w1 + self.b1, 0.0, 1.0)
+    def forward(self, x, bkt):
+        h = np.empty((x.shape[0], HIDDEN), np.float32)
+        for b in range(BUCKETS):
+            sel = bkt == b
+            if not sel.any():
+                continue
+            h[sel] = np.clip(x[sel] @ self.w1[b] + self.b1, 0.0, 1.0)
         y = np.clip(h @ self.w2 + self.b2, 0.0, 1.0)
         o = y @ self.w3 + self.b3
         return h, y, o
 
-    def predict(self, x):
-        return self.forward(x)[2] * OUTPUT_SCALE
+    def predict(self, x, bkt):
+        return self.forward(x, bkt)[2] * OUTPUT_SCALE
 
     def step(self, grads, lr, b1=0.9, b2=0.999, eps=1e-8):
         self.t += 1
@@ -107,7 +122,7 @@ class Net:
             setattr(self, p, getattr(self, p) - lr * mhat / (np.sqrt(vhat) + eps))
 
 
-def train(net, feats, target, epochs, lr, bs, seed=0, wd=1e-6):
+def train(net, feats, bkt, target, epochs, lr, bs, seed=0, wd=1e-6):
     rng = np.random.default_rng(seed)
     t = np.clip(target / OUTPUT_SCALE, -1.0, 1.0)
     n = feats.shape[0]
@@ -117,9 +132,9 @@ def train(net, feats, target, epochs, lr, bs, seed=0, wd=1e-6):
     for ep in range(epochs):
         total = 0.0
         seen = 0
-        for x, tb in batches(feats, target, bs, rng):
+        for x, bb, tb in batches(feats, bkt, target, bs, rng):
             tt = np.clip(tb / OUTPUT_SCALE, -1.0, 1.0)
-            h, y, o = net.forward(x)
+            h, y, o = net.forward(x, bb)
             oc = np.clip(o, -1.0, 1.0)
             diff = oc - tt
             total += float((diff * diff).sum())
@@ -133,7 +148,11 @@ def train(net, feats, target, epochs, lr, bs, seed=0, wd=1e-6):
             g["w2"] = h.T @ d_y
             g["b2"] = d_y.sum(axis=0)
             d_h = (d_y @ net.w2.T) * ((h > 0.0) & (h < 1.0))
-            g["w1"] = x.T @ d_h
+            g["w1"] = np.zeros_like(net.w1)
+            for b in range(BUCKETS):
+                sel = bb == b
+                if sel.any():
+                    g["w1"][b] = x[sel].T @ d_h[sel]
             g["b1"] = d_h.sum(axis=0)
             for k in ("w1", "w2", "w3"):
                 g[k] = g[k] + wd * getattr(net, k)
@@ -161,7 +180,7 @@ def save(path, net):
     w1i, b1i, w2i, b2i, w3i, b3i = quantise(net)
     with open(path, "wb") as f:
         f.write(b"CFNN")
-        f.write(struct.pack("<IIII", 1, HIDDEN, OUT, OUT_DIV))
+        f.write(struct.pack("<IIII", 2, HIDDEN, OUT, OUT_DIV))
         f.write(w1i.astype("<i2").tobytes())
         f.write(b1i.astype("<i4").tobytes())
         f.write(w2i.astype("<i2").tobytes())
@@ -186,7 +205,7 @@ def main():
     if not paths:
         raise SystemExit(f"no data files match {args.data}")
     print("files:", paths)
-    feats, target = load(paths, args.limit)
+    feats, bkt, target = load(paths, args.limit)
     print(f"positions: {feats.shape[0]}")
 
     n = feats.shape[0]
@@ -195,9 +214,9 @@ def main():
     tr, va = split[:cut], split[cut:]
 
     net = Net()
-    for ep in train(net, feats[tr], target[tr], args.epochs, args.lr, args.batch):
+    for ep in train(net, feats[tr], bkt[tr], target[tr], args.epochs, args.lr, args.batch):
         if ep % 3 == 2:
-            pred = net.predict(_dense(feats[va])) * 1.0
+            pred = net.predict(_dense(feats[va]), bkt[va]) * 1.0
             err = pred - target[va]
             print(f"          val rmse {np.sqrt((err**2).mean()):6.1f} cp  "
                   f"sign {int((np.sign(pred)==np.sign(target[va])).mean()*100)}%", flush=True)
