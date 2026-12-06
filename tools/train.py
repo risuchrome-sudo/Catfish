@@ -19,7 +19,10 @@ PIECES = b"PNBRQKpnbrqk"
 BUCKETS = 16
 HIDDEN = 128
 OUT = 16
-OUTPUT_SCALE = 600.0  # network output unit -> centipawns
+OUTPUT_SCALE = 2000.0  # network output unit -> centipawns
+# The output is clamped to +/-1 unit, so the old 600 cp unit made the net
+# unable to tell a queen up (950) from a rook up (500): every score past 600
+# was flattened onto the same saturated output. 2000 cp keeps material honest.
 # Integer inference divides the raw output by this to get centipawns.
 OUT_DIV = int(round(1024 * 255 / OUTPUT_SCALE))
 

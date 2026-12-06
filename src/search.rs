@@ -498,17 +498,29 @@ impl Searcher {
             }
 
             let mut score;
-            // Late move pruning / futility for late quiet moves.
-            if !in_check
-                && !pv_node
-                && is_quiet
-                && depth <= 3
-                && moves_searched > 12 + depth * 3
-                && static_eval + 120 * depth < alpha
-                && !gives_check
-            {
-                pos.unmake(u);
-                continue;
+            // Prune moves that cannot help before searching them.
+            if !in_check && !pv_node && !gives_check {
+                if is_quiet {
+                    // Futility: far below alpha and too little depth left to recover.
+                    if depth <= 2 && static_eval + 100 * depth <= alpha {
+                        pos.unmake(u);
+                        continue;
+                    }
+                    // Late move pruning: the nth quiet move is rarely the best one.
+                    let limit = if improving {
+                        6 + depth * depth
+                    } else {
+                        4 + depth * depth / 2
+                    };
+                    if depth <= 5 && moves_searched as i32 > limit {
+                        pos.unmake(u);
+                        continue;
+                    }
+                } else if depth <= 3 && scores[i] < -1_000_000 {
+                    // A capture whose exchange sequence loses material.
+                    pos.unmake(u);
+                    continue;
+                }
             }
 
             if moves_searched == 1 {
@@ -527,6 +539,12 @@ impl Searcher {
                     }
                     if gives_check {
                         r -= 1;
+                    }
+                    if is_quiet {
+                        // Moves with a good history score are searched deeper.
+                        let hist = self.history[mover as usize][mv.from() as usize]
+                            [mv.to() as usize];
+                        r -= (hist / 8_000).clamp(-2, 2);
                     }
                     r = r.clamp(0, (depth - 1).max(0));
                 }

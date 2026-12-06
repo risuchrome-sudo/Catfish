@@ -28,6 +28,9 @@ UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
 The learned evaluation is opt-in on purpose: `nets/catfish.nnue` is a small net
 (16 king buckets x 768 piece-square features -> 128 -> 16 -> 1, quantised) and
 does not yet beat the hand eval by a resolved margin, so `Hand` stays the default.
+One output unit is 2000 cp; the trainer used to clamp targets at 600 cp, which
+saturated every score past a rook and made a queen-down position look like a
+rook-down one.
 
 ## Training a new evaluation
 

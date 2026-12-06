@@ -307,3 +307,34 @@ already has (mobility, king safety, pawn structure, rook files), so fitting it t
 Stockfish only adds noise. Distillation is parked until the net has more capacity
 (wider hidden layer, more buckets, or hand-eval feature injection); `Hand` stays
 the default, and `nets/catfish.nnue` is not committed because no net has earned it.
+## 2026-12-06 (later) — pruning measured against the real opponent, and an NNUE bug
+
+**Pruning.** Two variants of "prune before you search" were built and each was
+measured twice: against the previous build, and against the ladder.
+
+- Aggressive (futility at depth <= 4, late move pruning to depth 6, SEE capture
+  pruning, history-adjusted LMR): 84.5% vs the previous build at 50 ms
+  (400 games, +295 Elo, LOS 100%), but only 22.5% vs SF-1600 at 200 ms where the
+  previous build scored 28.5%. Self-play said +295, Stockfish said -65: rejected.
+- Mild (futility depth <= 2, LMP to depth 5, SEE pruning depth <= 3, same LMR):
+  88.2% vs the previous build at 200 ms (300 games, 253-24-23, +349 Elo, LOS 100%)
+  and 29.5% vs SF-1600 at 200 ms against 28.5% for the previous build. Kept: it is
+  level-to-slightly-positive against the real opponent and much faster internally.
+
+The lesson worth writing down: self-play Elo against your own previous binary is
+not evidence. Pruning that doubles depth wins those games by hundreds of points and
+buys nothing against a stronger evaluator. The ladder has to be the referee.
+
+**NNUE bug (real, fixed).** The trainer clamped its training target to one output
+unit, and one unit was 600 cp, so every Stockfish score past 600 cp was flattened
+onto the same saturated value: a queen-up position and a rook-up position both came
+out as 600. `tools/train.py` now uses a 2000 cp output unit.
+
+| Net | Queen up | Val RMSE | vs hand (300 games) |
+|---|---|---|---|
+| 600 cp unit | 600 cp | 335 | 45.7%, -30 Elo, LOS 6% |
+| 2000 cp unit | 1162 cp | 277 | 49.2%, -6 Elo, LOS 38% |
+| 2000 cp unit, both corpora | 1162 cp | 277 | 49.3%, -5 Elo, LOS 40% |
+
+The fix is worth ~25 Elo but the net still has not beaten the hand eval by a
+resolved margin, so `Hand` stays the default and no net is committed.
