@@ -273,3 +273,37 @@ not the architecture: label positions with Stockfish at a few thousand nodes and
 train on those (distillation), which costs roughly an hour per 600k positions at
 ~1 Mnps and gives a far cleaner signal.
 
+## 2026-12-06 — first ladder rung measured, distillation tried and rejected
+
+This run was on a 4-core, 8 GB box, so the numbers below come from 3 concurrent
+games at 0.05-0.2 s/move, not the 16-core setup the earlier entries used.
+
+**Ladder baseline** (Catfish 0.2 s/move, 60 games each, paired openings):
+
+| Opponent | W-L-D | Score | Elo | LOS |
+|---|---|---|---|---|
+| SF limited to 400 nodes | 27-9-26 | 66.7% | +120 | 99% |
+| SF limited to 1600 nodes | 5-23-32 | 35.0% | -107 | 0% |
+
+Break-even is between the two: the highest rung Catfish wins with error bars is
+SF at 400 nodes; SF at 1600 nodes still wins by a wide margin.
+
+**Distillation** (`tools/distill.py`, the lever M6 named). Positions from real
+games or quick Stockfish self-play, labelled by Stockfish at a fixed node budget,
+written in the `datagen` format so `tools/train.py` reads them unchanged.
+
+| Data | Labels | Games | Score | Elo | LOS |
+|---|---|---|---|---|---|
+| 35,465 positions from 659 archived games | 25k nodes | 200 | 47.5% | -17 | 20% |
+| 144,984 positions from 1600 SF self-play games | 8k nodes | 300 | 45.7% | -30 | 6% |
+
+Both lose to the hand eval, and the bigger corpus is worse, not better. The
+trainer agrees: train RMS falls to 43 cp while val RMSE sticks at 335 cp with
+85% sign accuracy, i.e. the net memorises positions instead of generalising.
+
+The honest reading is that the labels are no longer the bottleneck, the model is.
+768 -> 128 -> 16 -> 1 with 16 king buckets cannot express what the hand eval
+already has (mobility, king safety, pawn structure, rook files), so fitting it to
+Stockfish only adds noise. Distillation is parked until the net has more capacity
+(wider hidden layer, more buckets, or hand-eval feature injection); `Hand` stays
+the default, and `nets/catfish.nnue` is not committed because no net has earned it.

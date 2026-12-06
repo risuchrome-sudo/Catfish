@@ -45,6 +45,13 @@ Each milestone is a vertical slice that runs end to end and can be checked by a 
   hand eval, up from -38 for the flat 768-input net. LOS 89.5% is short of the 95%
   bar, so `Hand` stays default. Next lever: train on Stockfish labels (distillation,
   ~1 h per 600k positions) instead of noisy depth-6 self-play scores.
+  Status 2026-12-06: distillation tried (`tools/distill.py`) and rejected on
+  evidence — 35k game positions labelled at 25k nodes scored -17 Elo, 145k
+  Stockfish self-play positions labelled at 8k nodes scored -30 Elo against the
+  hand eval, with val RMSE stuck at 335 cp while train RMS fell to 43 cp. The
+  labels are no longer the bottleneck; the 128-wide net is. Next lever is capacity
+  (wider hidden layer, more king buckets, or hand-eval features as inputs), not
+  more Stockfish data.
 
 ## Decisions locked
 
@@ -56,4 +63,6 @@ Each milestone is a vertical slice that runs end to end and can be checked by a 
 
 ## Needs a person
 
-Nothing yet.
+- Repository default branch is still `msjsj`: GitHub only lets a repo admin change
+  it (Settings → Branches → default branch → `clean-main`). The Vault token can
+  push code but not edit repo settings.

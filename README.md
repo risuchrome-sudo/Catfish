@@ -44,6 +44,22 @@ python3 tools/arena.py --a ./target/release/catfish --b ./target/release/catfish
     --a-opt EvalType=Hand --b-opt EvalType=NNUE --games 300 --movetime 0.06
 ```
 
+Self-play at depth 6 only teaches the net to copy a weak searcher. `tools/distill.py`
+labels positions with Stockfish instead, either from the archived arena games or from
+quick Stockfish self-play games, and writes the same `board side score` files:
+
+```
+# ~150k positions from 1600 Stockfish self-play games, labelled at 8k nodes
+python3 tools/distill.py --selfplay 1600 --play-nodes 400 --nodes 8000 \
+    --out data/distill.0.txt
+
+# or from the games already archived in games/
+python3 tools/distill.py --pgn 'games/*.pgn' --nodes 25000 --out data/distill.1.txt
+```
+
+Labelling is the slow part (~250 positions/s with 4 workers at 8k nodes); the games
+themselves take a few minutes.
+
 Depth dominates throughput: 8 threads at depth 6 produce ~55 positions/s, depth 8
 is roughly 4x slower and depth 14 finishes barely a game in ten minutes.
 
@@ -106,4 +122,5 @@ python3 tools/analyze.py --games-dir games --engine catfish --nodes 120000
 - `tools/arena.py` — match harness, archives every match to `games/` and `results/`
 - `tools/analyze.py` — post-tournament analysis with Stockfish, writes `reports/`
 - `tools/train.py`, `tools/check_nnue.py` — NNUE trainer and Rust/Python cross-check
+- `tools/distill.py` — Stockfish-labelled training data from games or self-play
 - `tools/get_stockfish.sh` — rebuilds the pinned reference Stockfish

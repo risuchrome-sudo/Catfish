@@ -1,0 +1,2600 @@
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. Na3 a6 6. Be2 d5 7. exd5 Nxd5 8. Bc4 Bf5 9. Qe2 Nf4 10. Qd1 Qd6 11. d4 Bxa3 12. Bxf4 exf4 13. Re1+ Kf8 14. bxa3 Qxa3 15. Ne5 Qc3 16. Nxf7 b5 17. Nxh8 Qxc4 18. Qf3 Bxc2 19. d5 Nb4 20. d6 Rd8 21. d7 Nd3 22. Re2 Qd4 23. Rf1 Ba4 24. Qh5 Qxd7 25. Qxh7 Qd6 26. Ng6+ Kf7 27. Re7+ Qxe7 28. Nxe7 Kxe7 29. Qxg7+ Kd6 30. Qc3 Ke6 31. Qxc7 Rd6 32. Rb1 Ne5 33. Re1 Kd5 34. Qb7+ Nc6 35. Rc1 Kd4 36. Rxc6 Rxc6 37. Qxc6 a5 38. f3 Ke5 39. Qe4+ Kd6 40. Qxf4+ Kc6 41. Qb8 Kc5 42. Qc7+ Kb4 43. Qc1 Bb3 44. Qd2+ Ka3 45. axb3 Kxb3 46. Qxa5 b4 47. h4 Kc4 48. Qe5 b3 49. h5 Kd3 50. h6 Kc2 51. h7 b2 52. Qe2+ Kb3 53. Qd1+ Kb4 54. h8=Q Kc5 55. Qxb2 Kc6 56. Qc3+ Kb6 57. Qdb3+ Ka7 58. Qa1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nf6 5. Nc3 Nd4 6. Bd3 d6 7. Nxd4 Bxd4 8. Qe2 O-O 9. Nb5 Bg4 10. Qe1 Bb6 11. Bc4 Qd7 12. h4 Qc6 13. d3 Kh8 14. Bg5 a6 15. Nc3 Bd4 16. Bxf6 gxf6 17. a4 Rfd8 18. Bd5 Qb6 19. Bb3 Qb4 20. a5 c6 21. Ra4 Qc5 22. g3 Rf8 23. Ba2 Bh3 24. Bc4 Rg8 25. Qd1 Bxf2+ 26. Kh1 Bg4 27. Ne2 Bf3+ 28. Kh2 Bxg3+ 29. Kh3 Qe3 30. Rxf3 Qxf3 31. Qg1 Bf2+ 32. Ng3 Bxg1 33. Bxf7 Rxg3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 b6 6. Bb5 O-O 7. O-O Qe7 8. Bg5 Qe6 9. Qe2 h6 10. Bc4 Qe7 11. Rad1 hxg5 12. Nxg5 a5 13. Na4 Bb4 14. c3 d5 15. cxb4 dxc4 16. dxc4 axb4 17. b3 Bg4 18. f3 Be6 19. Nxe6 Qxe6 20. Qd2 Rfd8 21. Qe3 Ne7 22. Rxd8+ Rxd8 23. f4 exf4 24. Qxf4 Qxe4 25. Qxc7 Rd2 26. Qb8+ Kh7 27. Qg3 Qd4+ 28. Kh1 Rc2 29. Nxb6 Rxa2 30. Qe1 Qe4 31. Qxe4+ Nxe4 32. g4 Kg6 33. Nd7 f6 34. Re1 Nf2+ 35. Kg1 Nc6 36. Re6 Nd4 37. Rd6 Nf3+ 38. Kg2 Nh4+ 39. Kg3 Ne4+ 40. Kh3 Nf3 41. Ne5+ Nxe5 42. Rd1 Nf2+ 43. Kg3 Nxd1 44. Kf4 Rxh2 45. Ke4 Rh3 46. Kd5 Rxb3 47. g5 Kxg5 48. Kd6 Ne3 49. Kc7 N3xc4 50. Kd8 Rd3+ 51. Ke8 Kg6 52. Kf8 Rd8+ 53. Ke7 Nc6+ 54. Ke6 Rd6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 h6 5. Rb1 Rb8 6. Nd5 Nge7 7. O-O d6 8. Ne3 b5 9. Bb3 O-O 10. d3 Be6 11. Bxe6 fxe6 12. Bd2 Qd7 13. Qe2 b4 14. Nc4 Nd4 15. Nxd4 Bxd4 16. Qg4 Rf6 17. Be3 Qa4 18. Bxd4 exd4 19. Rbc1 e5 20. b3 Qc6 21. Qh5 Kh7 22. Ra1 g6 23. Qg4 g5 24. Rfe1 Rbf8 25. Rf1 a5 26. a3 bxa3 27. Rxa3 Qe8 28. Rxa5 Nc6 29. Ra4 Rf4 30. Qe2 Qe6 31. Re1 d5 32. exd5 Qxd5 33. Raa1 Nb4 34. Nxe5 Rxf2 35. Qxf2 Rxf2 36. Kxf2 Nxc2 37. Nc4 Nxa1 38. Rxa1 Qb7 39. Nd2 Qb5 40. Ra7 Qxd3 41. Rxc7+ Kg8 42. Nf3 Qe3+ 43. Kf1 g4 44. Rc8+ Kf7 45. Ne1 Qxb3 46. Rc7+ Kg6 47. Rc6+ Kg5 48. Rc5+ Kf4 49. Ke2 Qe3+ 50. Kf1 d3 51. g3+ Ke4 52. Rc7 Qe2+ 53. Kg1 Qxe1+ 54. Kg2 d2 55. Rd7 Qe2+ 56. Kg1 d1=R+ 57. Rxd1 Qxd1+ 58. Kf2 Qf3+ 59. Kg1 Ke5 60. h4 gxh3 61. Kh2 Qg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Nb4 5. a3 Na6 6. Nc3 Nc5 7. Be3 Ng4 8. Bd2 Rb8 9. Bc4 b5 10. Bg5 f6 11. Bxb5 fxg5 12. h3 Nf6 13. Nxe5 Ncxe4 14. Qe2 Nxc3 15. bxc3 Qe7 16. Rc1 Rxb5 17. Qxb5 Qxe5+ 18. Kf1 Kd8 19. Rd1 Qxc3 20. h4 Qxc2 21. Re1 Bc5 22. Re2 Qd1+ 23. Re1 Qxd5 24. hxg5 Qxg5 25. Rh3 Qd5 26. Rd3 Qf5 27. Rf3 Qh5 28. Rh3 Qg5 29. Qb2 d5 30. Rd3 Ba6 31. Rd1 Re8 32. a4 Bxd3+ 33. Rxd3 Qf4 34. Rc3 Qxa4 35. Qc1 Bb4 36. Re3 d4 37. Rxe8+ Qxe8 38. Qa1 Qe4 39. f3 Qd3+ 40. Kg1 Qe3+ 41. Kf1 Nh5 42. g3 Qxf3+ 43. Kg1 Qxg3+ 44. Kf1 Qd3+ 45. Kg1 Nf4 46. Qf1 Qxf1+ 47. Kxf1 g5 48. Kf2 d3 49. Kf3 d2 50. Kg4 d1=Q+ 51. Kxg5 Bd6 52. Kf5 Qd5+ 53. Kg4 Qg2+ 54. Kf5 Qg6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Nb4 5. a3 Na6 6. Nc3 Nc5 7. Be3 Nfxe4 8. Ba6 Nxc3 9. bxc3 bxa6 10. Nxe5 Qf6 11. Qh5 Ne4 12. g4 g6 13. Qh3 d6 14. f3 Ng5 15. Bxg5 Qxe5+ 16. Kd1 Qxg5 17. c4 Be7 18. Rb1 Qf4 19. Qf1 f5 20. h3 Kd8 21. Qd3 h6 22. Qc3 Qe5 23. Qxe5 dxe5 24. Re1 Bd6 25. Kd2 Ke7 26. Re3 Kf6 27. Reb3 g5 28. Re3 Bc5 29. Reb3 Bd7 30. Kd3 Rac8 31. Ke2 h5 32. f4 gxf4 33. gxf5 Bxf5 34. R1b2 Rcg8 35. Rf3 Rg2+ 36. Kd1 Be4 37. Rfb3 f3 38. Rb4 f2 39. Ke2 Bf3+ 40. Kd2 f1=Q+ 41. Kc3 Bxd5 42. Ra4 Qf3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 cxd4 5. Nxd4 Qc7 6. Bb5+ Nbd7 7. O-O a6 8. Ba4 Qa5 9. Qe2 Qb4 10. Rd1 e5 11. a3 Qb6 12. Nf5 g5 13. Bxg5 Ra7 14. Qd3 Ng4 15. Nxd6+ Bxd6 16. Qxd6 Qxd6 17. Rxd6 b5 18. Bb3 h6 19. Bh4 Bb7 20. Rad1 Ba8 21. h3 Rg8 22. f4 Ne3 23. Ba2 Rxg2+ 24. Kh1 Nxd1 25. Kxg2 Nxc3 26. bxc3 Bxe4+ 27. Kg3 Rc7 28. fxe5 Bxc2 29. Kf4 a5 30. Rxh6 Nf8 31. c4 bxc4 32. Rh8 Rd7 33. Bf2 Rc7 34. Bb6 Rc8 35. Bxa5 Kd7 36. Rxf8 Rxf8 37. Bxc4 Bg6 38. h4 Rc8 39. Be2 Rh8 40. Be1 Ke7 41. a4 Ke6 42. a5 Kd5 43. a6 Kc5 44. Bf2+ Kb4 45. a7 Rc8 46. Bf3 Bd3 47. Bd5 Bg6 48. a8=Q Rxa8 49. Bxa8 Bh5 50. Bd5 Bg6 51. Bf3 Bd3 52. h5 Kc3 53. h6 Bh7 54. Be4 Bg8 55. h7 Bxh7 56. Bxh7 Kc4 57. Bg8 Kd3 58. Bxf7 Ke2 59. Bc5 Kd3 60. e6 Kc4 61. Bf2 Kc3 62. e7 Kc2 63. e8=Q Kd3 64. Qe4+ Kc3 65. Bd4+ Kb4 66. Qb7+ Ka5 67. Bc3+ Ka4 68. Qb3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 cxd4 5. Nxd4 Qc7 6. Bb5+ Nbd7 7. Be3 a6 8. Bd3 e5 9. Nb3 Rg8 10. h3 Nb6 11. O-O Be6 12. Qf3 Nc4 13. Nd5 Bxd5 14. exd5 Nxb2 15. Bf5 g6 16. Be4 Be7 17. Nd2 Rc8 18. Qe2 Nxe4 19. Nxe4 Qxc2 20. Rac1 Qc7 21. Rxc7 Rxc7 22. Qxb2 f5 23. Bb6 Rc8 24. Ng3 Kd7 25. Qb4 Bf6 26. Re1 Bg5 27. f4 Bf6 28. Bf2 b5 29. Qb2 Bg7 30. fxe5 Bxe5 31. Qa3 Ra8 32. Qd3 f4 33. Qf3 Kc7 34. Ne2 Rgf8 35. Kh2 Rac8 36. Rc1+ Kb7 37. Rxc8 Rxc8 38. h4 Rc2 39. Ba7 Rxe2 40. Bd4 Rxa2 41. Bxe5 dxe5 42. d6+ Ka7 43. Qd5 Ra4 44. d7 Rd4 45. Qxd4+ exd4 46. d8=Q Kb7 47. Qd5+ Kc7 48. Qc5+ Kb7 49. Qxd4 Kc6 50. Qf6+ Kb7 51. Qf7+ Kc6 52. Qxh7 Kd5 53. Qf7+ Kc5 54. Qa7+ Kb4 55. Qxa6 f3 56. gxf3 Kc5 57. Qxg6 Kd4 58. Qd6+ Kc4 59. Qe6+ Kc3 60. Qc6+ Kd4 61. Qxb5 Ke3 62. Qb3+ Kf4 63. h5 Kf5 64. Qf7+ Ke5 65. h6 Kd6 66. h7 Kc6 67. h8=Q Kb6 68. Qd4+ Kb5 69. Qfc4+ Ka5 70. Qa4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 exd5 5. exd5 Nb4 6. a3 a5 7. axb4 cxb4 8. d6 Qf6 9. Qe2+ Qe6 10. Bf4 Nf6 11. Nbd2 Nd5 12. Qxe6+ fxe6 13. Be5 a4 14. Bd3 Nb6 15. O-O a3 16. Nc4 Nxc4 17. Bxc4 b5 18. Bxb5 Ra5 19. Nd4 Ba6 20. Bxa6 Rxe5 21. bxa3 bxa3 22. Rxa3 Bxd6 23. Rg3 Ra5 24. Rc3 O-O 25. Be2 Be5 26. Rd1 Rd5 27. Rcd3 Bxd4 28. Rxd4 Rxd4 29. Rxd4 Rd8 30. c4 e5 31. Rd6 Kf8 32. Bd3 g6 33. Rd5 d6 34. c5 Ke7 35. Bc4 dxc5 36. Rxe5+ Kf6 37. Rxc5 Rd1+ 38. Bf1 h5 39. g3 Ke6 40. f4 Ke7 41. Rc7+ Kf6 42. Kf2 Rd8 43. Rc6+ Kg7 44. h4 Rd1 45. Rb6 Kh7 46. Bc4 Rd7 47. Ke3 Re7+ 48. Kd4 Rd7+ 49. Bd5 Kg7 50. Ra6 Kh7 51. Rc6 Kg7 52. Rb6 Ra7 53. Be4 Ra4+ 54. Ke3 Ra3+ 55. Bd3 Kf7 56. Kd2 Ra2+ 57. Bc2 Ke7 58. Rxg6 Ra8 59. f5 Rb8 60. Rh6 Rd8+ 61. Bd3 Rc8 62. Rxh5 Rg8 63. Rg5 Ra8 64. h5 Ra2+ 65. Ke3 Rh2 66. g4 Kd6 67. f6 Rh3+ 68. Kd4 Ke6 69. Rg6 Kd7 70. h6 Rh1 71. f7 Ke7 72. Rf6 Kf8 73. g5 Rh4+ 74. Be4 Rh2 75. g6 Rd2+ 76. Ke5 Rg2 77. g7+ Rxg7 78. hxg7+ Ke7 79. f8=Q+ Kd7 80. Rf7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 exd5 5. exd5 Nb4 6. a3 Qa5 7. c3 Na6 8. Qb3 Nf6 9. Nbd2 Nc7 10. Nc4 Qa6 11. Ne3 b5 12. Bd3 c4 13. Nxc4 bxc4 14. Bxc4 Qb7 15. O-O Qxb3 16. Re1+ Be7 17. Bxb3 Ncxd5 18. Re5 Bb7 19. Bg5 d6 20. Re2 Ba6 21. Rd2 Nb6 22. Re1 Rd8 23. Rd4 h6 24. Bxf6 gxf6 25. Rf4 d5 26. Rxf6 Bd3 27. Re3 Nc4 28. Bxc4 dxc4 29. Ra6 Kf8 30. Rae6 fxe6 31. h3 h5 32. Ne5 Bc5 33. Rg3 Be4 34. Nxc4 Rd1+ 35. Kh2 Bxf2 36. Rg5 h4 37. Rg6 Bxg6 38. g4 hxg3+ 39. Kg2 Be4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. Nf3 d5 5. e5 d4 6. exf6 dxc3 7. fxg7 cxd2+ 8. Qxd2 Bxg7 9. Qg5 Nd4 10. Bb5+ Bd7 11. Nxd4 Bxd4 12. Bxd7+ Qxd7 13. O-O Qc6 14. Rd1 Qf3 15. Rd2 e6 16. c3 h6 17. Qh4 Be5 18. Qa4+ Kf8 19. Rd7 Kg7 20. Be3 Rad8 21. Rdd1 b5 22. Qc2 Qc6 23. Qe2 Bf6 24. Qg4+ Kf8 25. Rxd8+ Bxd8 26. Qh5 c4 27. Bxh6+ Ke8 28. Rd1 Be7 29. a4 bxa4 30. h4 Qb6 31. Rd4 e5 32. Rxc4 Rxh6 33. Qxe5 a5 34. h5 Rf6 35. Qd4 Qxd4 36. cxd4 Bb4 37. f4 Kd7 38. Rc2 Rd6 39. Kf2 Rxd4 40. Ke3 Rd1 41. g4 Bd6 42. Rc4 Rg1 43. g5 Rh1 44. g6 Rxh5 45. g7 Bxf4+ 46. Kxf4 Rh4+ 47. Kf5 Rxc4 48. g8=Q Ke7 49. Qg5+ Ke8 50. Qg2 Kf8 51. Qa8+ Kg7 52. Qxa5 Kf8 53. Qd8+ Kg7 54. Qd3 Rc5+ 55. Ke4 Rh5 56. Qg3+ Kf8 57. Ke3 Rh8 58. Qg4 Rh1 59. Qxa4 Rh3+ 60. Kf2 Rh2+ 61. Kg3 Re2 62. Kf3 Re1 63. b4 Rf1+ 64. Ke2 Rf6 65. b5 Re6+ 66. Kf3 Rb6 67. Qb4+ Ke8 68. Qc5 Rf6+ 69. Ke4 Re6+ 70. Kd3 Rh6 71. b6 Rh3+ 72. Kc4 Rh4+ 73. Kb5 Kd7 74. Qf5+ Ke7 75. Qg5+ Kd6 76. Qd8+ Ke6 77. Qxh4 Kd7 78. Qg4+ f5 79. Qxf5+ Kd6 80. b7 Ke7 81. Qc5+ Kf7 82. b8=Q Ke6 83. Qe8+ Kf6 84. Qce5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 a6 4. h3 Nf6 5. Nf3 Nd4 6. Bc4 e6 7. d3 Nxf3+ 8. Qxf3 e5 9. Nd5 Be7 10. Be3 d6 11. Nxe7 Qxe7 12. O-O-O Be6 13. Bg5 h6 14. Bxf6 Qxf6 15. Qxf6 gxf6 16. Bxe6 fxe6 17. Kd2 Ke7 18. c4 Rhg8 19. a4 f5 20. Ke3 a5 21. Rc1 Raf8 22. Rhg1 f4+ 23. gxf4 exf4+ 24. Kf3 e5 25. h4 Kf6 26. h5 Re8 27. Ra1 Rb8 28. Rae1 Rbd8 29. Ra1 b6 30. Rae1 Rdf8 31. Ke2 Rc8 32. Kf3 Rb8 33. Ra1 Ra8 34. Rac1 Rae8 35. Ra1 Rb8 36. Rac1 Rbe8 37. Ra1 Ra8 38. Rac1 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ Bd7 5. Qe2 Nf6 6. Nxe4 Nxe4 7. Bxd7+ Qxd7 8. Qxe4 Nc6 9. Be3 f5 10. Qd3 O-O-O 11. Bg5 Re8 12. Nf3 h6 13. Bf4 Bd6 14. Bxd6 Qxd6 15. O-O Qf4 16. g3 Qe4 17. Qc3 Qd5 18. Qb3 Nxd4 19. Nxd4 Qxd4 20. Rad1 Qb6 21. Qc3 g5 22. Rd3 Qa6 23. Re3 Qxa2 24. Re2 h5 25. Rfe1 Rh7 26. Re5 Qa4 27. Ra5 Qc6 28. Qxc6 bxc6 29. Rxa7 Rhe7 30. Kg2 e5 31. Ra4 Re6 32. h4 g4 33. Ra5 Kd7 34. Re3 Rb8 35. Raxe5 Rxe5 36. Rxe5 Rb5 37. Rxb5 cxb5 38. f3 Kd6 39. Kf2 c5 40. Ke3 Ke5 41. b3 b4 42. fxg4 fxg4 43. Kd3 Kd5 44. Ke3 Kc6 45. Kf4 Kd5 46. Ke3 c4 47. Kf4 Kd4 48. Kg5 cxb3 49. cxb3 Ke3 50. Kxh5 Kf3 51. Kg6 Kxg3 52. h5 Kf4 53. h6 g3 54. h7 g2 55. h8=Q g1=Q+ 56. Kf7 Qa7+ 57. Kg6 Qc5 58. Qh4+ Ke5 59. Qg5+ Kd6 60. Qf4+ Kc6 61. Qf3+ Qd5 62. Qe3 Kb5 63. Kf6 Qd8+ 64. Kf5 Qf8+ 65. Ke4 Qe7+ 66. Kd3 Qf7 67. Kd4 Qd7+ 68. Ke5 Qe7+ 69. Kd4 Qc5+ 70. Ke4 Kc6 71. Qxc5+ Kxc5 72. Ke5 Kc6 73. Kd4 Kb5 74. Kd5 Kb6 75. Kc4 Ka5 76. Kc5 Ka6 77. Kxb4 Kb6 78. Kc4 Kc6 79. b4 Kb6 80. b5 Kb7 81. Kb3 Ka7 82. Kc3 Kb7 83. Kc4 Kb6 84. Kb4 Kc7 85. Ka5 Kb7 86. b6 Kb8 87. Kb4 Kc8 88. Kc4 Kb8 89. Kd4 Kc8 90. Ke4 Kb7 91. Kd4 Kxb6 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ Bd7 5. Qe2 Nf6 6. Nxe4 Nxe4 7. Bxd7+ Qxd7 8. Qxe4 Nc6 9. Nf3 f5 10. Qd3 Bb4+ 11. c3 Bf8 12. Bg5 Be7 13. Kd2 Ne5 14. dxe5 Qxd3+ 15. Kxd3 Bxg5 16. Nxg5 Ke7 17. Rad1 Rad8+ 18. Ke3 h6 19. Nf3 g5 20. c4 g4 21. Nd4 c5 22. Nb3 b6 23. h4 gxh3 24. gxh3 a5 25. Rhg1 Rxd1 26. Rxd1 a4 27. Nc1 Rb8 28. Rg1 Kf7 29. f4 h5 30. h4 Ra8 31. a3 Rb8 32. Rg5 b5 33. cxb5 Rxb5 34. Nd3 Rb3 35. Kd2 c4 36. Nc5 Rxb2+ 37. Kc3 Rf2 38. Rxh5 Rxf4 39. Rh6 Rf3+ 40. Kxc4 Rxa3 41. Rf6+ Kg8 42. Nxe6 Rh3 43. Rf8+ Kh7 44. Ng5+ Kg7 45. Nxh3 Kxf8 46. Kb4 Ke7 47. Nf4 a3 48. Kxa3 Kf7 49. e6+ Kf6 50. h5 Kg7 51. h6+ Kxh6 52. e7 Kg5 53. Ne6+ Kf6 54. e8=Q Ke5 55. Ng7+ Kf6 56. Qf8+ Ke5 57. Qxf5+ Kd6 58. Ne8+ Kc6 59. Kb4 Kb7 60. Qa5 Kb8 61. Qb6+ Kc8 62. Qc7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Qc7 4. Nc3 a5 5. Qf3 f6 6. Qh5+ g6 7. Qe2 fxe5 8. Qxe5 Qxe5+ 9. dxe5 d4 10. Nce2 Bg7 11. Nxd4 Bxe5 12. Ngf3 Bd6 13. Bc4 Nd7 14. Bd2 Nb6 15. Bd3 Nf6 16. O-O-O O-O 17. Kb1 Ng4 18. Rdf1 e5 19. Nb3 a4 20. Na5 Bc7 21. h3 Nf6 22. Re1 Re8 23. Nc4 Nxc4 24. Bxc4+ Kg7 25. Bb4 e4 26. Nd4 Nd5 27. Bc5 Ra5 28. Ba3 Bd7 29. Rd1 e3 30. Rhf1 Nb6 31. Bd3 c5 32. Ne2 Bc6 33. b3 Bxg2 34. Bb2+ Be5 35. Rg1 axb3 36. Bxe5+ Rxe5 37. cxb3 Bxh3 38. fxe3 c4 39. bxc4 Rxe3 40. Nd4 Rc5 41. Nb3 Rxc4 42. Bxc4 Bf5+ 43. Bd3 Bxd3+ 44. Ka1 h5 45. Nc5 Bf5 46. Nxb7 h4 47. Nd6 Bd3 48. Rg2 h3 49. Rb2 Nd5 50. Rf2 Kg8 51. Rfd2 Nf4 52. Rb2 Re6 53. Rb8+ Kg7 54. Rb4 g5 55. Nc4 h2 56. Rb2 Rh6 57. Rh1 Bxc4 58. Rhxh2 Rxh2 59. Rxh2 Kf6 60. a4 g4 61. Rf2 Ke5 62. Rc2 Kd4 63. Rf2 Ke3 64. Rc2 Bd3 65. Rh2 g3 66. Rh4 Kf3 67. Rh1 g2 68. Rg1 Kf2 69. Rxg2+ Kxg2 70. a5 Ne2 71. Ka2 Nd4 72. Ka3 Kf3 73. Kb4 Nc6+ 74. Kc5 Nxa5 75. Kd4 Be4 76. Kc5 Nc6 77. Kd6 Ke3 78. Kc5 Nd8 79. Kd6 Nb7+ 80. Ke6 Nc5+ 81. Ke5 Kd3 82. Kf6 Kd4 83. Kg7 Kd5 84. Kf6 Ne6 85. Ke7 Ke5 86. Ke8 Bc6+ 87. Ke7 Ng5 88. Kd8 Kd6 89. Kc8 Ne6 90. Kb8 Be4 91. Ka7 Kc5 92. Ka6 Nc7+ 93. Ka5 Nd5 94. Ka4 Nb6+ 95. Kb3 Kd4 96. Kb4 Nc4 97. Ka4 Bd5 98. Kb3 Ne5+ 99. Kc2 Bf3 100. Kb2 Kd3 101. Ka3 Kc4 102. Ka4 Bd5 103. Ka5 Nd7 104. Ka4 Bc6+ 105. Ka3 Kc3 106. Ka2 Ne5 107. Kb1 Be4+ 108. Ka2 Bh1 109. Kb1 Bc6 110. Ka2 Bd5+ 111. Ka1 Bb3 112. Kb1 Nd3 113. Ka1 Be6 114. Kb1 Kb3 115. Ka1 Bd5 116. Kb1 Kc3 117. Ka1 Nf2 118. Kb1 Nd1 119. Kc1 Nb2 120. Kb1 Bf7 121. Kc1 Nc4 122. Kd1 Bg8 123. Ke2 Bd5 124. Kf2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Nd7 5. Nf3 e6 6. Bd3 Bb4 7. O-O Qa5 8. Bxf5 exf5 9. Ne2 Ne7 10. c3 O-O 11. cxb4 Qxb4 12. Qc2 Qc4 13. Nc3 Rfe8 14. b3 Qa6 15. Re1 Rac8 16. e6 fxe6 17. Rxe6 Nf8 18. Re1 c5 19. Bg5 Ne6 20. dxc5 Nxg5 21. Nxg5 d4 22. Rxe7 Qf6 23. Nd5 h6 24. Nxf6+ gxf6 25. Qc4+ Kh8 26. Rh7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nc6 5. Nf3 Nf6 6. O-O Qf5 7. Bb5 e6 8. Nd4 Qc5 9. Qg4 Nxg4 10. Nf3 a6 11. d4 Qb6 12. Bxc6+ Qxc6 13. h3 Nf6 14. Bg5 Be7 15. Rae1 Bb4 16. Ne5 Qb6 17. a3 Be7 18. Nd3 Qxd4 19. Be3 Qe5 20. Nxe5 Nd5 21. g4 Nxc3 22. bxc3 Bxa3 23. Rd1 h5 24. Bg5 Bd6 25. Nc4 Be7 26. Bxe7 Kxe7 27. g5 f6 28. f4 b5 29. Ne3 Bb7 30. c4 Rhd8 31. Rb1 Bc6 32. h4 Rd2 33. cxb5 axb5 34. Rfd1 Rxd1+ 35. Rxd1 fxg5 36. hxg5 h4 37. Kh2 Ra4 38. Rf1 Re4 39. Rf3 g6 40. Kh3 b4 41. Kxh4 e5 42. Ng2 Re2 43. Kg3 exf4+ 44. Nxf4 Bxf3 45. Kxf3 Rxc2 46. Nd5+ Kd6 47. Nxb4 Rc3+ 48. Ke2 Rg3 49. Nc2 c5 50. Ne3 Rxg5 51. Kd2 Rh5 52. Kd3 g5 53. Kc2 Rh3 54. Kd2 Ke5 55. Ke2 Ke4 56. Ng4 Kf4 57. Nf2 Rh2 58. Ke1 c4 59. Nd1 g4 60. Nc3 g3 61. Ne2+ Rxe2+ 62. Kxe2 c3 63. Kd3 g2 64. Kxc3 g1=Q 65. Kd3 Ke5 66. Kc4 Qd4+ 67. Kb3 Qd3+ 68. Ka4 Qc4+ 69. Ka5 Kd6 70. Kb6 Qb4+ 71. Ka6 Kc6 72. Ka7 Qb7# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nc6 5. Nf3 Nf6 6. O-O Qg4 7. Ne5 Qe6 8. Nxc6 Qxc6 9. Bb5 Bd7 10. Bxc6 Bxc6 11. d4 O-O-O 12. Bg5 e6 13. d5 exd5 14. Qd4 Rg8 15. Rad1 Bd6 16. Qxa7 Rde8 17. Bxf6 gxf6 18. Nxd5 Rg6 19. Qd4 Rg5 20. a4 Bxd5 21. g3 Bf3 22. Rfe1 Rgg8 23. Ra1 Rxe1+ 24. Rxe1 Rg6 25. Qc4 Bc6 26. Qxf7 Be5 27. Qxh7 Bc3 28. bxc3 Rxg3+ 29. fxg3 b6 30. Qf5+ Kb8 31. a5 b5 32. a6 b4 33. Qxf6 Bd7 34. Qd8+ Bc8 35. Re7 Ka7 36. Qxc7+ Kxa6 37. Qxc8+ Ka5 38. Ra7+ Kb5 39. c4+ Kb6 40. Ra6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 e6 4. Nd2 Nc6 5. Ngf3 Bb4 6. a3 Be7 7. Ne4 d6 8. Bb5 Bd7 9. exd6 cxd6 10. O-O Qb6 11. c4 Bc8 12. cxd5 exd5 13. Bxc6+ Qxc6 14. Nc3 O-O 15. Re1 Re8 16. Bg5 b5 17. Rxe7 Rxe7 18. Bxe7 Be6 19. Bf6 gxf6 20. Qb3 a6 21. Re1 Rc8 22. Nd2 Rc7 23. Re3 h5 24. h4 Rc8 25. Rg3+ Kf8 26. Qc2 a5 27. Qb3 Ke7 28. Qd1 b4 29. axb4 axb4 30. Qxh5 bxc3 31. Rxc3 Qa6 32. Rxc8 Qxc8 33. Qd1 Bg4 34. Qe1+ Kf8 35. f3 Bd7 36. Nb3 Ba4 37. Nc1 Qc4 38. Qe3 Qc2 39. b4 Qh7 40. Qf4 Ke7 41. Kf2 Qc2+ 42. Ne2 Qh7 43. Qe3+ Kf8 44. g3 Qf5 45. Qf4 Qe6 46. h5 Bc2 47. Qh6+ Ke7 48. Nf4 Qf5 49. g4 Qg5 50. Qxg5 fxg5 51. Nxd5+ Ke6 52. Nc3 f5 53. b5 Kd7 54. h6 fxg4 55. fxg4 Kc7 56. Nd5+ Kb7 57. Ke3 Bg6 58. Kd2 Be4 59. Kc3 Bb1 60. b6 Be4 61. Nf6 Bg6 62. Kc4 Kxb6 63. h7 Bxh7 64. Nxh7 Kc6 65. d5+ Kd7 66. Nxg5 Kd8 67. Ne4 Kc7 68. Ng3 Kd8 69. Nf5 Kc7 70. g5 Kd7 71. g6 Ke8 72. Nxd6+ Ke7 73. g7 Kd7 74. Ne4 Ke7 75. g8=Q Kd7 76. Qg7+ Kc8 77. Nc5 Kb8 78. Qb7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 Nc6 4. c4 Nb6 5. c5 Nd5 6. Bc4 e6 7. Bxd5 exd5 8. Nc3 d6 9. exd6 cxd6 10. Be3 dxc5 11. Qb3 cxd4 12. Nf3 dxe3 13. Nxd5 Be6 14. Qxb7 Bxd5 15. Nh4 exf2+ 16. Kxf2 Qxh4+ 17. g3 Qf6+ 18. Ke3 Qg5+ 19. Ke2 Nd4+ 20. Kd3 Bxb7 21. Rhe1+ Ne6 22. Rec1 Rc8 23. Rxc8+ Bxc8 24. Kc2 Qc5+ 25. Kd2 Qd4+ 26. Kc2 Qe4+ 27. Kc1 Qh1+ 28. Kc2 Qxh2+ 29. Kb1 Nd4 30. a4 Qc2+ 31. Ka2 Be6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nc6 4. cxd5 exd5 5. Nf3 Nf6 6. Qb3 h6 7. a3 a6 8. h3 Na5 9. Qc2 Bd6 10. e4 O-O 11. exd5 Re8+ 12. Be3 Bf4 13. Ne5 Bxe5 14. dxe5 Nxd5 15. O-O-O Rxe5 16. Nxd5 Bf5 17. Qc3 Rxd5 18. Be2 Nc6 19. Qb3 Nd4 20. Bxd4 Rxd4 21. Rh2 Qg5+ 22. Qe3 Rxd1+ 23. Bxd1 Re8 24. Qxg5 hxg5 25. Bf3 b5 26. Rh1 c5 27. g4 Bd3 28. Rd1 c4 29. Kd2 Re6 30. Kc3 Rf6 31. Bg2 Rxf2 32. Rd2 Rxd2 33. Kxd2 f5 34. Bb7 a5 35. Kc3 f4 36. Bc6 Bf1 37. Bxb5 f3 38. Kd4 c3 39. bxc3 Bxb5 40. Ke3 Be2 41. Kf2 Kf7 42. c4 Ke6 43. Ke3 Kd6 44. Kf2 Kc5 45. Ke3 Kxc4 46. Kf2 Kd4 47. a4 g6 48. h4 gxh4 49. g5 Ke4 50. Ke1 h3 51. Kd2 h2 52. Kc1 h1=Q+ 53. Kb2 f2 54. Ka2 f1=Q 55. Kb3 Bc4+ 56. Kc3 Qc1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nc6 5. Bf4 Be7 6. cxd5 Nxd5 7. Qd2 O-O 8. Rc1 Bb4 9. Bg5 Qd7 10. e3 Nxc3 11. bxc3 Ba3 12. Rb1 f6 13. Bf4 a5 14. Bd3 g5 15. Rb3 Bd6 16. Ng1 gxf4 17. exf4 a4 18. Rb5 b6 19. Ne2 Ba6 20. Rb1 Bxd3 21. Qxd3 Ba3 22. Rb5 Kh8 23. Kf1 Rg8 24. h4 Bd6 25. Qb1 Be7 26. Ng3 Ra5 27. Rxa5 Nxa5 28. f5 Nc6 29. Qc2 a3 30. Qe4 e5 31. d5 Nd8 32. Kg1 Nf7 33. h5 Nd6 34. Qd3 Qa4 35. Qd2 Qg4 36. Qd3 e4 37. Qe2 Qxe2 38. Nxe2 Nxf5 39. Rh3 Bc5 40. Nd4 Nxd4 41. cxd4 Bd6 42. h6 f5 43. Re3 Ra8 44. g3 Rg8 45. Kf1 Rg6 46. Ke2 Kg8 47. Rc3 Rxh6 48. Rc1 Rg6 49. Ke3 h5 50. Rb1 Rg5 51. Ra1 Kf7 52. Rh1 Kf6 53. Rh3 Kg6 54. Rh1 Bxg3 55. fxg3 Rxg3+ 56. Kf4 Rf3+ 57. Ke5 e3 58. Ke6 Rf2 59. Rg1+ Kh6 60. Rc1 Rxa2 61. Kxf5 h4 62. Rxc7 Rf2+ 63. Kg4 e2 64. Rc6+ Kg7 65. Rc7+ Rf7 66. Rc1 Rf1 67. Rc7+ Kf8 68. Rc8+ Ke7 69. d6+ Kd7 70. Ra8 e1=Q 71. Rxa3 Qe4+ 72. Kh5 Rf5+ 73. Kh6 Qf4+ 74. Kh7 Rh5+ 75. Kg6 Qg4+ 76. Kf7 Rf5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. e4 Nd7 6. Ng5 Ngf6 7. Nxe6 fxe6 8. Bxc4 e5 9. Be6 exd4 10. Qxd4 Qb6 11. Qxb6 axb6 12. Be3 Nd5 13. exd5 Nc5 14. Bxc5 bxc5 15. dxc6 bxc6 16. Ne4 g6 17. O-O-O Ra5 18. Bd7+ Kf7 19. Bxc6 Bh6+ 20. Kb1 Rb8 21. Rd7 Bf4 22. g3 Rb6 23. gxf4 Rxc6 24. Ng5+ Ke8 25. Rhd1 Rc8 26. b3 h6 27. Ne4 c4 28. b4 Rf5 29. a4 Rxf4 30. R7d4 c3 31. Nd6+ exd6 32. Re1+ Kd7 33. Rxf4 c2+ 34. Kc1 d5 35. Re2 g5 36. Rf7+ Kd6 37. Rf6+ Kd7 38. Rxc2 Ra8 39. a5 Rb8 40. Rb6 Rf8 41. Rc5 d4 42. Rxh6 Rxf2 43. Rxg5 Ke8 44. a6 Kf7 45. a7 Rf1+ 46. Kb2 Rf2+ 47. Kb3 Rf3+ 48. Kc4 Rc3+ 49. Kxd4 Rc8 50. b5 Rd8+ 51. Ke5 Re8+ 52. Kf5 Ra8 53. Rh7+ Kf8 54. Kf6 Re8 55. Rf7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. e4 Nd7 6. Ng5 b5 7. Nxe6 fxe6 8. Qe2 b4 9. Nd1 Nb6 10. Qg4 Qxd4 11. Qxe6 Nf6 12. Qxc6+ Kf7 13. Qb5 e6 14. e5 Ng4 15. Bd2 Qxe5+ 16. Qxe5 Nxe5 17. Be2 Nd3+ 18. Kf1 Rd8 19. Be3 h5 20. Bxb6 axb6 21. Ne3 c3 22. Bxd3 Rxd3 23. Nc4 Rd4 24. Ne5+ Kf6 25. Nf3 Rc4 26. b3 Rc7 27. Rc1 e5 28. Ke2 Be7 29. Rhd1 Ke6 30. Rc2 Rd8 31. Rxd8 Bxd8 32. Ke3 Rf7 33. Kd3 Rd7+ 34. Ke4 Bf6 35. Rc1 b5 36. h3 Ra7 37. Rc2 g5 38. Ne1 Rd7 39. Ke3 g4 40. hxg4 hxg4 41. Nd3 Bg5+ 42. Ke2 Be7 43. Ke3 Rd8 44. g3 Kf5 45. Nc1 Bc5+ 46. Ke2 Bxf2 47. Nd3 Rxd3 48. Kxd3 e4+ 49. Ke2 Bxg3 50. Kd1 e3 51. Rg2 Kf4 52. Rg1 Kf3 53. Rf1+ Bf2 54. Rh1 e2+ 55. Kc2 e1=Q 56. Rxe1 Bxe1 57. Kd1 g3 58. a3 g2 59. Kc2 g1=Q 60. Kb1 Bd2+ 61. Ka2 c2 62. axb4 Qb1+ 63. Ka3 c1=B# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. Nbd2 Qd7 5. h3 g6 6. Rg1 a6 7. a3 Ra7 8. g3 Bg7 9. Rh1 a5 10. e3 b5 11. Nh4 Nd5 12. a4 Nb4 13. Nb3 cxb3 14. Qxb3 Bb7 15. Bxb5 N8c6 16. Bd2 Nd5 17. e4 Nb6 18. d5 O-O 19. dxc6 Bxc6 20. Nf3 Rd8 21. Bg5 Bxb5 22. axb5 a4 23. Qb4 Qd6 24. Qxd6 Rxd6 25. e5 Rd5 26. Rd1 Ra5 27. Bxe7 Rxd1+ 28. Kxd1 Rxb5 29. Kc2 Bxe5 30. Ba3 Nc4 31. Nxe5 Nxa3+ 32. bxa3 Rxe5 33. Kd3 Rb5 34. Kd4 Rb3 35. Ra1 Kg7 36. h4 Kf6 37. Rc1 Rxa3 38. Rc6+ Kg7 39. Rxc7 Ra2 40. Ra7 a3 41. Ke4 h5 42. Kd4 Ra1 43. Kc3 Kf6 44. Kb3 Rf1 45. Rxa3 Rxf2 46. Kc4 Rd2 47. Ra1 Rg2 48. Ra3 Kf5 49. Kd4 Kg4 50. Ke5 Rxg3 51. Ra4+ Kh3 52. Kf6 Rg4 53. Ra1 Rf4+ 54. Kg7 Kxh4 55. Ra7 g5 56. Rxf7 Rxf7+ 57. Kxf7 g4 58. Ke6 g3 59. Kd5 g2 60. Ke4 g1=Q 61. Kd5 Kg4 62. Ke4 h4 63. Kd3 h3 64. Kc3 h2 65. Kd3 h1=Q 66. Kc3 Qe3+ 67. Kc4 Qc6+ 68. Kb4 Qec3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nc6 4. d5 Nb8 5. e4 c6 6. Qa4 Nf6 7. Nc3 b5 8. Nxb5 Be6 9. dxe6 cxb5 10. Qxb5+ Nbd7 11. exd7+ Qxd7 12. Bxc4 O-O-O 13. Qxd7+ Rxd7 14. Ne5 Rd4 15. Ba6+ Kc7 16. Be3 Ra4 17. Rc1+ Kd6 18. Nxf7+ Ke6 19. Ng5+ Kd6 20. Bb5 Rxe4 21. Nf7+ Kd5 22. Nxh8 Rb4 23. Rc5+ Ke6 24. O-O Ne4 25. Bc4+ Kf6 26. Rc8 Rxc4 27. Rxc4 Nd6 28. Rf4+ Nf5 29. g4 e6 30. gxf5 Bd6 31. Ra4 Be5 32. b4 exf5 33. Ra6+ Ke7 34. Rd1 Kf8 35. Bc5+ Bd6 36. Raxd6 Ke7 37. Rg6+ Ke8 38. Re6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 Bb4 5. Qd3 Qe7 6. Bf4 d5 7. h3 Ne4 8. a4 Nxc3 9. Ne5 Ne4+ 10. Bd2 Nxe5 11. Qxe4 Bxd2+ 12. Kxd2 Nxc4+ 13. Kc3 dxe4 14. Kxc4 a5 15. Kc3 Qb4+ 16. Kc2 Bd7 17. Rc1 Qxd4 18. Kb1 O-O-O 19. e3 Qd2 20. Bc4 Qxf2 21. Rhf1 Qxg2 22. Rxf7 Qxh3 23. Rc3 Qh1+ 24. Rf1 Qh6 25. Bb3 Rhf8 26. Rg1 Rf3 27. Rgc1 c6 28. Re1 Rdf8 29. Bd1 Rf2 30. Bc2 Rf1 31. Rxf1 Rxf1+ 32. Ka2 e5 33. Rd3 exd3 34. Bb3 d2 35. Bc2 Be6+ 36. b3 Qxe3 37. Bd3 Qxd3 38. Kb2 Qxb3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 Bb4 5. Qd3 Qe7 6. Bf4 d5 7. h3 Ne4 8. a4 Nxc3 9. bxc3 Bd6 10. Bg5 f6 11. Be3 dxc4 12. Qxc4 O-O 13. Rb1 f5 14. Bg5 Qf7 15. e3 h6 16. Rh2 Bxh2 17. Kd2 hxg5 18. Nxh2 f4 19. e4 Rb8 20. Qb3 a5 21. Qb5 Qh5 22. Nf3 Qh7 23. Bd3 Qg6 24. d5 g4 25. hxg4 exd5 26. exd5 Qxg4 27. dxc6 b6 28. Qe5 Be6 29. Nh2 Qxg2 30. Qxe6+ Rf7 31. Ng4 Rd8 32. Rb5 Rd6 33. Qd7 Rfxd7 34. cxd7 Qxg4 35. Kc2 Qxd7 36. Bc4+ Kh7 37. Kb3 c5 38. Kb2 Qb7 39. Ka2 Qe4 40. Kb3 Qb1+ 41. Ka3 Qa1+ 42. Kb3 Rd2 43. Bd3+ Rxd3 44. Rxc5 bxc5 45. Kc4 Qxc3+ 46. Kb5 Rd6 47. f3 Qb4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. cxd5 Nxd5 6. Nxd5 Qxd5 7. Qb3 Qxb3 8. axb3 Be6 9. e4 Nb4 10. Ra5 Nc2+ 11. Kd2 Nb4 12. Kc3 Nc6 13. Bb5 Bd7 14. Ra4 Bg7 15. Bg5 a6 16. Re1 a5 17. Rea1 h5 18. Rc4 h4 19. Bxh4 Rd8 20. Bxc6 Bxc6 21. Rxa5 Bxe4 22. Bg3 Bxf3 23. gxf3 c6 24. Rb4 f5 25. Bc7 b6 26. Ra7 c5 27. Rxb6 Rxd4 28. Kc2 g5 29. Rb5 Rd5 30. b4 Rh4 31. Rxc5 Rxc5+ 32. bxc5 Rc4+ 33. Kb1 Rxc5 34. Bd6 exd6 35. Rxg7 f4 36. b4 Rc3 37. Rxg5 Rxf3 38. b5 Ke7 39. h4 Ke6 40. Kc1 Rxf2 41. b6 Rf3 42. Rb5 Rc3+ 43. Kd2 Rc8 44. Kd3 Rb8 45. Rb2 Kd7 46. h5 Kc6 47. h6 Kb7 48. Rh2 Rh8 49. h7 Kxb6 50. Ke4 d5+ 51. Kxf4 Kb5 52. Ke3 Kc4 53. Rc2+ Kb5 54. Rc7 Kb6 55. Rg7 Kc5 56. Kd3 Kd6 57. Kd4 Ke6 58. Ra7 Kf5 59. Kxd5 Kg6 60. Ra2 Kxh7 61. Rg2 Rg8 62. Rf2 Kg6 63. Kc4 Rd8 64. Kc3 Rd7 65. Rf3 Rf7 66. Re3 Kf5 67. Rf3+ Kg6 68. Rxf7 Kxf7 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. cxd5 Nxd5 6. Nb1 Qd6 7. e4 Nf6 8. e5 Qb4+ 9. Nbd2 Ne4 10. a3 Qa5 11. b4 Nxb4 12. axb4 Qxa1 13. Nxe4 Qb1 14. Bd3 Qxb4+ 15. Bd2 Qb6 16. O-O Bg4 17. Bc4 Rd8 18. Qa4+ c6 19. Ba5 Qb2 20. Bxd8 Bxf3 21. gxf3 Kxd8 22. Qxa7 Kc7 23. Bxf7 Qb5 24. Nc3 Qb4 25. Rb1 Qxb1+ 26. Nxb1 Bh6 27. Qc5 Bg5 28. Nc3 Kb8 29. Ne4 Bh4 30. Qa5 Rf8 31. e6 h6 32. Nc5 h5 33. Nd7+ Kc8 34. Qa8+ Kc7 35. Qxf8 c5 36. Qb8+ Kc6 37. Qa7 Kc7 38. Qxc5+ Kd8 39. d5 Bxf2+ 40. Kxf2 g5 41. Qa5+ Kc8 42. Qa8+ Kc7 43. Qb8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Nc6 7. Nf3 d6 8. e4 Bg4 9. h3 Bxc3+ 10. Qxc3 Qxc3+ 11. bxc3 Bxf3 12. gxf3 Kd7 13. Rb1 b6 14. Rg1 Rhg8 15. Be3 g5 16. Ke2 a5 17. a4 Rgb8 18. Kd2 Rd8 19. Rg3 Ke7 20. Re1 Ne5 21. Be2 Ng6 22. Rb1 Re8 23. Rgg1 Ra7 24. Kd3 Raa8 25. Kc2 Rad8 26. Rb5 Ra8 27. Rd5 Ke6 28. Kb2 c6 29. Rf5 Ne7 30. Bxg5 hxg5 31. Rfxg5 Nf5 32. exf5+ Kf6 33. Bd3 Rh8 34. R5g3 Rae8 35. Kc2 Re5 36. Rb1 Rb8 37. h4 Rc5 38. f4 Rh8 39. Rg4 Rb8 40. h5 Rh8 41. Rh4 Rg8 42. h6 Rh8 43. Rxb6 Rc8 44. h7 Rh8 45. Rb7 Kg7 46. Rh1 Rf8 47. h8=Q+ Rxh8 48. f6+ Kxf6 49. Rxh8 Re5 50. Rh6+ Kg7 51. Rh7+ Kf8 52. Rhxf7+ Ke8 53. fxe5 dxe5 54. c5 e4 55. Bxe4 Kd8 56. Rb8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Bxc3+ 7. Qxc3 Qxc3+ 8. bxc3 Nc6 9. Nf3 d6 10. Rb1 O-O 11. e4 Re8 12. Bd3 f5 13. e5 Nxe5 14. Nxe5 Rxe5+ 15. Kf1 Ra5 16. a3 b6 17. Rb5 Rb8 18. h4 Bd7 19. Rd5 Kf7 20. Ke2 Re8+ 21. Be3 Rxd5 22. cxd5 f4 23. Rf1 Bg4+ 24. Kd2 fxe3+ 25. fxe3+ Ke7 26. Rf4 h5 27. Re4+ Kd8 28. Rxe8+ Kxe8 29. c4 Kf7 30. Kc3 Kf6 31. Kd4 a5 32. Be4 a4 33. g3 g5 34. hxg5+ Kxg5 35. Bd3 Bd1 36. e4 Kg4 37. e5 dxe5+ 38. Kxe5 Kxg3 39. d6 cxd6+ 40. Kxd6 h4 41. Bf5 h3 42. Bxh3 Kxh3 43. Kc7 Be2 44. Kxb6 Bxc4 45. Kc5 Bg8 46. Kd6 Kg4 47. Ke5 Kf3 48. Kd4 Bf7 49. Ke5 Ke3 50. Kf6 Bd5 51. Kf5 Kd4 52. Kf4 Bb7 53. Kf5 Kc3 54. Ke5 Kb3 55. Kd4 Kxa3 56. Kc3 Ka2 57. Kb4 a3 58. Kc5 Kb3 59. Kd4 a2 60. Kc5 a1=Q 61. Kb6 Qg7 62. Ka7 Be4+ 63. Ka6 Qb7+ 64. Ka5 Qc7+ 65. Kb5 Bd3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 e6 5. Nf3 d5 6. Ne5 Qd6 7. Nxc6 Qxc6 8. Qd3 Bd7 9. Bf4 Bb4 10. a3 Bd6 11. O-O Ke7 12. Bc1 Qb5 13. Nxb5 Rhe8 14. Nxd6 cxd6 15. Qb3 Rac8 16. Bf3 b6 17. Bg5 h6 18. Bf4 Ne4 19. Qd3 g5 20. Be3 Rc4 21. Rae1 Rec8 22. Rc1 Nf6 23. Rfe1 b5 24. Bd2 Ne4 25. b3 R4c7 26. Ba5 Rc6 27. Bb4 Rb6 28. Ra1 Rbc6 29. c3 Rb8 30. e3 g4 31. Bg2 a6 32. Ra2 Ng5 33. Rb2 Rbc8 34. a4 Nf3+ 35. Bxf3 gxf3 36. h3 Rb6 37. axb5 Rxb5 38. Ra1 Rb6 39. Rxa6 Rxa6 40. Qxa6 Rc6 41. Qd3 Be8 42. g4 Bg6 43. Ra2 Kf6 44. Qb5 Be8 45. Bxd6 fxg4 46. Be5+ Kg5 47. Qb7 Kh5 48. Qa8 Bd7 49. Qg8 gxh3 50. Qf7+ Kg5 51. Bf6+ Kf5 52. Bd8+ Ke4 53. Qg6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. d5 Nb4 5. Nc3 e5 6. a3 Na6 7. Nf3 d6 8. Be3 Be7 9. Qd3 O-O 10. Bh3 e4 11. Qc4 exf3 12. exf3 Bd7 13. O-O-O Re8 14. Kb1 Bf8 15. Qf4 Nh5 16. Qc4 Qe7 17. Rde1 Qe5 18. f4 Qe7 19. Bd2 Qf7 20. Nb5 Rxe1+ 21. Bxe1 Bxb5 22. Qxb5 Nc5 23. Qc4 b5 24. Qd4 Nf6 25. b4 Na6 26. Bxf5 Nxd5 27. Qe4 Re8 28. Bxh7+ Kh8 29. Qd3 Re6 30. Be4 Qe8 31. Bxd5 Rxe1+ 32. Rxe1 Qxe1+ 33. Ka2 Nxb4+ 34. axb4 c6 35. Bxc6 Qxb4 36. Qxb5 Qxb5 37. Bxb5 a5 38. Kb3 Be7 39. Kc4 Kg8 40. Kd5 Kf7 41. h4 Kf6 42. g4 g6 43. Ke4 Ke6 44. f5+ gxf5+ 45. gxf5+ Kf6 46. c4 Kg7 47. h5 Kh6 48. Be8 a4 49. Bxa4 Kxh5 50. Bd1+ Kg5 51. Bc2 Bf8 52. f4+ Kf6 53. Bd3 Ke7 54. Be2 Kf6 55. Bg4 Be7 56. Kd5 Bf8 57. Kd4 Bg7 58. Kd3 Ke7 59. Bf3 Bb2 60. Bd5 Ba3 61. Ke4 Bc5 62. Bc6 Kf6 63. Be8 Ke7 64. Bb5 Kf6 65. Bd7 Bb6 66. Ba4 Ba5 67. Bd1 Bb4 68. Bb3 Bc5 69. Bc2 Ke7 70. Bd1 Kf6 71. Bh5 Ke7 72. Be2 Bg1 73. Bd3 Kf6 74. Kf3 Bb6 75. Ke2 Bc5 76. Bb1 Bb6 77. Kf3 Bd4 78. Bc2 Bc5 79. Be4 Bg1 80. Kg3 Bc5 81. Kg4 Bd4 82. Bd5 Bb6 83. Be6 Ke7 84. Kf3 Kf6 85. Ke4 Bc5 86. Bc8 Bf2 87. Bb7 Ba7 88. Bd5 Bg1 89. Bg8 Bc5 90. Be6 Bf2 91. Bc8 Ba7 92. Kf3 Bc5 93. Bd7 Bg1 94. Kg4 Bb6 95. Bc6 Bf2 96. Bg2 Bd4 97. Bh3 Ke7 98. Kf3 Kf6 99. Ke4 Bc5 100. Bf1 Kg7 101. f6+ Kxf6 102. f5 Bb4 103. Bd3 Bc5 104. Be2 Bb4 105. Bh5 Bc5 106. Be8 Bb6 107. Bb5 Bc5 108. Bd7 Ba7 109. Kd5 Bc5 110. Be6 Bb4 111. Ke4 Bc5 112. Bd5 Ba7 113. Bc6 Bb6 114. Be8 Bf2 115. Ba4 Be1 116. Bc6 Ba5 117. Bb5 Bd2 118. Bd7 Bb4 119. Be8 Bc3 120. Bh5 Ba5 121. Bd1 Bb6 122. Bc2 Ke7 123. Kf4 Kf6 124. Bd3 Bd4 125. Be2 Bc3 126. Bd1 Bd4 127. Bh5 Bc3 128. Bg4 Bd2+ 129. Ke4 Ba5 130. Bf3 Bc7 131. Be2 Bb6 132. Bd1 Bc5 133. Bc2 Bb6 134. Bb1 Kf7 135. Kd5 Bc5 136. Bc2 Kf6 137. Be4 Ba3 138. Bd3 Bc5 139. Bc2 Bb4 140. Ke4 Bc5 141. Bd3 Ba3 142. Bb1 Bb4 143. Ba2 Be1 144. Kd5 Bb4 145. Bb1 Bc5 146. Kc6 Ke5 147. Bc2 Bb4 148. Kd7 Ba3 149. Kd8 Bb4 150. Ke8 Kf6 151. Kd7 Bc5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. d5 exf3 6. dxc6 fxg2 7. cxd7+ Qxd7 8. Qxd7+ Bxd7 9. Bxg2 O-O-O 10. Be3 Be6 11. Bxa7 Bxc4 12. Bh3+ Be6 13. Bxe6+ fxe6 14. Rg1 Rg8 15. Be3 Bb4 16. Rd1 Ne4 17. Rc1 h5 18. a3 Bxc3+ 19. bxc3 Rd5 20. f3 Nd6 21. c4 Ra5 22. c5 Nf5 23. Rc3 Nxe3 24. Rxe3 Rxc5 25. Rxe6 g5 26. Kf2 h4 27. Rd1 Ra5 28. Rd3 Rd8 29. Rxd8+ Kxd8 30. Rg6 Re5 31. e4 c5 32. Ke3 b5 33. Rg7 Kc8 34. f4 gxf4+ 35. Kxf4 Rh5 36. e5 Rh6 37. Rg1 Kc7 38. Kf5 Ra6 39. Rg7+ Kd8 40. Rb7 Rxa3 41. Rb8+ Kc7 42. Rxb5 Kc6 43. Rb2 c4 44. e6 Re3 45. Rb4 c3 46. Ra4 Re2 47. Rc4+ Kd5 48. Rxc3 Re5+ 49. Kg4 Re4+ 50. Kg5 Kxe6 51. Rh3 Re2 52. Rxh4 Ke5 53. h3 Re3 54. Rh5 Re2 55. Kg4+ Ke4 56. h4 Rg2+ 57. Kh3 Rg1 58. Rc5 Kf4 59. h5 Rb1 60. Kg2 Rb6 61. Kf2 Ke4 62. Rc4+ Kd3 63. Rf4 Rh6 64. Rh4 Rf6+ 65. Kg3 Rh6 66. Kf4 Rf6+ 67. Kg5 Rc6 68. h6 Rc5+ 69. Kf6 Rc6+ 70. Ke5 Rc5+ 71. Ke6 Rc8 72. h7 Rh8 73. Kf7 Ke3 74. Kg7 Rd8 75. h8=Q Rxh8 76. Rxh8 Kd4 77. Kf6 Ke4 78. Rd8 Kf4 79. Re8 Kg3 80. Kf5 Kf3 81. Re6 Kg2 82. Ke4 Kg3 83. Rb6 Kf2 84. Rg6 Ke2 85. Rg2+ Kd1 86. Ke3 Kc1 87. Kd3 Kb1 88. Kc3 Ka1 89. Kb3 Kb1 90. Rg1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Bc5 6. Be3 Ne5 7. Qb3 O-O 8. Nc6 Nxc6 9. Bxc5 d6 10. Rd1 Re8 11. e3 Bg4 12. Rd2 Re5 13. h3 Na5 14. Qb4 Rxc5 15. hxg4 Qc8 16. Nd5 Qxg4 17. Nxf6+ gxf6 18. Rh3 Nxc4 19. a3 Ne5 20. f4 a5 21. Qxb7 Re8 22. fxe5 fxe5 23. Bb5 Rd8 24. Qa6 Rb8 25. Bd3 e4 26. Bc4 Qg7 27. Kf2 h5 28. Rh4 Rf5+ 29. Rf4 Rxf4+ 30. exf4 Kh7 31. Qxa5 c5 32. b3 h4 33. Ke3 Re8 34. Rd5 Qg3+ 35. Kd2 Qxg2+ 36. Kc1 Re6 37. Rh5+ Rh6 38. Rg5 Qf3 39. Qd2 Rf6 40. Rd5 Qxf4 41. Qxf4 Rxf4 42. Kd2 f5 43. Rxd6 h3 44. Rd7+ Kg6 45. Rd6+ Kg5 46. Rd8 h2 47. Rg8+ Kf6 48. Rh8 Rf2+ 49. Ke3 Rg2 50. a4 Ke5 51. Re8+ Kd6 52. Rh8 Kd7 53. Rh7+ Kd6 54. Rh8 Ra2 55. Kf4 Rg2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Be3 Qb6 5. Qc1 d5 6. Nbd2 Ng4 7. Bf4 Nc6 8. h3 Nf6 9. cxd5 Nxd5 10. Nc4 Qd8 11. Bg5 Qc7 12. e4 Nf6 13. Bxf6 gxf6 14. d5 Nb4 15. Ne3 Rg8 16. a3 Na6 17. Qc3 Qf4 18. dxe6 Bxe6 19. Bb5+ Bd7 20. Bxd7+ Kxd7 21. Qc4 Be7 22. Rd1+ Ke8 23. Qb5+ Kf8 24. Qxb7 Rb8 25. Qxe7+ Kxe7 26. Nd5+ Ke8 27. Nxf4 Rxb2 28. O-O Rb3 29. Kh2 Rxa3 30. Ra1 Rxa1 31. Rxa1 Nc7 32. Rxa7 Ne6 33. Ra8+ Nd8 34. Nd5 Rg6 35. Rc8 f5 36. exf5 Rc6 37. Rb8 Rd6 38. Nb6 Rf6 39. Ne5 h5 40. g4 hxg4 41. hxg4 Rh6+ 42. Kg3 Rd6 43. Nbc4 Rd4 44. f6 Rd1 45. Rc8 Rd5 46. Rc7 Kf8 47. f4 Kg8 48. Ne3 Rd2 49. g5 Ra2 50. Re7 Kf8 51. g6 Ne6 52. Nd7+ Kg8 53. Re8+ Nf8 54. Rxf8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Nc3 Nc6 5. d5 exd5 6. cxd5 Ng8 7. dxc6 dxc6 8. Qxd8+ Kxd8 9. Bf4 Nf6 10. e4 Ke8 11. Bc4 b5 12. Bd3 c4 13. Bc2 b4 14. Ne2 Ba6 15. Ne5 Rc8 16. Nd4 c3 17. O-O-O Bd6 18. Nf5 Bc5 19. Nd6+ Bxd6 20. Rxd6 Bb5 21. Bg5 cxb2+ 22. Kxb2 h5 23. Nxc6 Rxc6 24. e5 Rxd6 25. exd6 Bc6 26. Bf5 Bxg2 27. Re1+ Kf8 28. d7 Nxd7 29. Bxd7 Kg8 30. Kb3 Bd5+ 31. Kxb4 Bxa2 32. Ra1 Be6 33. Bc6 f6 34. Be3 Kh7 35. Rxa7 Rb8+ 36. Kc5 h4 37. Kd6 Bf5 38. Bd4 Kh6 39. f4 h3 40. Re7 Bd3 41. Bb7 Rd8+ 42. Kc5 Rh8 43. Bc3 Rb8 44. Kd4 Bf5 45. Kc4 Be6+ 46. Kc5 Bf5 47. Kd4 Rd8+ 48. Bd5 Rc8 49. Re3 g5 50. fxg5+ fxg5 51. Re5 Kg6 52. Re7 Kf6 53. Rf7+ Kg6 54. Ra7 Kf6 55. Ra6+ Kg7 56. Rb6 Rc7 57. Bc4 g4 58. Kd5+ Kh7 59. Be5 Rd7+ 60. Kc6 Re7 61. Kd6 Rd7+ 62. Kc5 Rd1 63. Bd5 Rc1+ 64. Kd6 Rc2 65. Rb2 Kg6 66. Rb8 Rf2 67. Rb5 Kg5 68. Rb7 Rc2 69. Rg7+ Kh6 70. Rc7 Rxc7 71. Kxc7 Kg5 72. Kc6 Bd3 73. Kc5 Kf5 74. Kd4 Bc2 75. Bb7 Bb3 76. Bc8+ Be6 77. Bxe6+ Kxe6 78. Ke4 Kd7 79. Kf5 Kc6 80. Kxg4 Kd5 81. Bb8 Ke6 82. Bf4 Kf6 83. Kxh3 Kf5 84. Kg3 Kg6 85. Kg4 Kf7 86. h3 Kf6 87. h4 Ke6 88. Be3 Kd5 89. Kf5 Kd6 90. Bf2 Kd5 91. h5 Kc4 92. h6 Kd3 93. h7 Ke2 94. Bd4 Kd3 95. h8=Q Kc4 96. Ke4 Kb5 97. Qc8 Kb4 98. Qb7+ Kc4 99. Bf6 Kc5 100. Be7+ Kc4 101. Qb4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. Nf3 Bb4 5. Bd3 Bc5 6. Bc2 Nd4 7. e5 Ng8 8. Ne4 Bb6 9. c5 Nxc2+ 10. Qxc2 Ba5 11. O-O Ne7 12. d4 O-O 13. Bd2 Bxd2 14. Qxd2 Nd5 15. Rac1 f5 16. exf6 Nxf6 17. Rfe1 Nxe4 18. Rxe4 d5 19. cxd6 Qxd6 20. Qc2 Qd5 21. Ree1 Qxa2 22. Ne5 Rf6 23. Qd2 c6 24. h3 Qb3 25. Re3 Qd5 26. Ra3 Rf5 27. Nc4 Rf7 28. Nb6 axb6 29. Rxa8 Rf8 30. Qe3 h6 31. Qe5 c5 32. h4 c4 33. Qe2 b5 34. Qe5 b4 35. Ra5 Qc6 36. Rc5 Qa6 37. Rc7 Bd7 38. Rxd7 Rf6 39. Qc7 Rg6 40. Qc8+ Kh7 41. Rxb7 Qd6 42. Qxc4 Qf4 43. h5 Rg5 44. Qc2+ Kh8 45. Ra1 Qf8 46. Qc4 Qf3 47. Ra8+ Kh7 48. Qc2+ Qf5 49. Qxf5+ Rxf5 50. Re8 Rxh5 51. Rxe6 Rd5 52. Rxb4 Ra5 53. Re5 Ra1+ 54. Kh2 Rb1 55. d5 Rd1 56. Kg3 Rd3+ 57. Kf4 Rd2 58. Kf3 Kg8 59. Rb8+ Kf7 60. Rb7+ Kg8 61. b4 Rd3+ 62. Ke2 Rd4 63. b5 Kh7 64. b6 Ra4 65. Ra7 Rb4 66. b7 Rb2+ 67. Kd3 Rb5 68. Re8 Kg6 69. b8=Q Rxb8 70. Rxb8 h5 71. d6 h4 72. d7 Kf5 73. d8=Q h3 74. Qd5+ Kg6 75. Ra6+ Kh7 76. Qh5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. Nf3 Bb4 5. Bd3 O-O 6. e5 Ng4 7. Qc2 g6 8. a3 Bc5 9. Ne4 Qe7 10. Qc3 Nxh2 11. Rxh2 h5 12. Bc2 Kg7 13. Nxc5 Qxc5 14. d4 Qa5 15. b4 Qb6 16. b5 Ne7 17. Qb4 d6 18. Bg5 c5 19. dxc5 dxc5 20. Qb1 Re8 21. Bf6+ Kg8 22. a4 Qa5+ 23. Kf1 Qc3 24. Qa2 a6 25. b6 Qa5 26. Qb3 Rb8 27. g4 Bd7 28. gxh5 gxh5 29. Qd3 Kf8 30. Rxh5 Rbc8 31. Rh8+ Ng8 32. Qd6+ Re7 33. Qxe7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. Nf3 e6 7. Nc3 Bd6 8. Ng5 h6 9. Nf3 Ne4 10. Nxe4 dxe4 11. Ne5 Nxe5 12. dxe5 Bxe5 13. Qxd8+ Rxd8 14. Bxe4 c6 15. f4 Bd4 16. h3 Bf5 17. Bxf5 exf5 18. e3 Bf6 19. Bd2 O-O 20. O-O-O Rfe8 21. h4 Re7 22. h5 Rde8 23. Rhe1 b5 24. a3 a6 25. Rg1 Re4 26. Kb1 c5 27. g4 fxg4 28. Rxg4 Kh7 29. Bc1 c4 30. Rd7 Kg8 31. Ra7 R4e6 32. Rd7 R6e7 33. Rd6 Re6 34. Rd7 c3 35. bxc3 Bxc3 36. f5 Re5 37. f6 Rg5 38. Rxg5 hxg5 39. fxg7 Kxg7 40. e4 g4 41. h6+ Kg8 42. Rc7 Bd4 43. h7+ Kg7 44. Bb2 Bxb2 45. Kxb2 g3 46. Rc3 Rxe4 47. Rxg3+ Kxh7 48. Rd3 Kg7 49. Kb3 f6 50. Rd6 a5 51. Rd5 Re5 52. Rd4 Re3+ 53. c3 Kg6 54. Rb4 axb4 55. Kxb4 f5 56. c4 bxc4 57. Kxc4 Rxa3 58. Kb4 Rg3 59. Kc5 f4 60. Kc4 Re3 61. Kb4 f3 62. Kc4 Re4+ 63. Kc3 Kf5 64. Kd2 f2 65. Kd1 f1=Q+ 66. Kc2 Qc4+ 67. Kb2 Re2+ 68. Kb1 Qb3+ 69. Kc1 Qc2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. Nf3 e6 7. Nc3 Bd6 8. Ng5 h6 9. Nf3 Bf5 10. Be3 Nb4 11. Rc1 Ng4 12. Bf4 O-O 13. Qd2 Bxf4 14. gxf4 Qf6 15. h3 Rab8 16. hxg4 Nxc2+ 17. Kf1 Bg6 18. g5 Qe7 19. Rxc2 Bxc2 20. Qxc2 Qd6 21. gxh6 gxh6 22. Rxh6 f5 23. Ne5 a6 24. Nxd5 c6 25. Qd3 Qxe5 26. fxe5 Kg7 27. Rxe6 Rf7 28. Nf4 a5 29. Rg6+ Kh8 30. Rh6+ Rh7 31. Rxh7+ Kxh7 32. Qxf5+ Kg8 33. Ne6 Re8 34. Qg6+ Kh8 35. Qg7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d5 5. cxd5 Nxd5 6. Nxd5 Qxd5 7. Bf4 e5 8. dxe5 Qe4 9. Bd2 Nxe5 10. Nxe5 Bg7 11. Nd3 Bf5 12. Qb3 Rg8 13. Nc5 Qc6 14. Rc1 O-O-O 15. Rc3 Bxc3 16. Qxc3 Rd5 17. Nb3 Qb6 18. Bf4 Rgd8 19. Nd2 Be6 20. Be3 Qa6 21. a3 Kb8 22. b4 R5d6 23. Bg5 Qc6 24. Qxc6 Rxc6 25. e4 Rc1+ 26. Ke2 Rd7 27. Be3 Ra1 28. g3 Rxa3 29. Bg2 a5 30. b5 a4 31. e5 Rc3 32. Be4 a3 33. Rd1 a2 34. Ra1 Rd8 35. Bg5 Rd4 36. Be3 Rb4 37. Bd3 c5 38. bxc6 Rxc6 39. Be4 Rc3 40. h4 b5 41. f4 Rc8 42. Kf3 Ra4 43. g4 b4 44. f5 Bd7 45. e6 fxe6 46. fxg6 hxg6 47. Bf4+ Ka7 48. Bxg6 Bc6+ 49. Ke3 Bd5 50. Bd3 b3 51. Nxb3 Bxb3 52. h5 Bc2 53. Bb5 Re4+ 54. Kd2 Kb6 55. Rxa2 Rxf4 56. Rb2 Ka5 57. Be2 Rd4+ 58. Ke3 Rd7 59. Rb5+ Ka4 60. h6 Rc3+ 61. Kf2 Be4 62. Re5 Rf7+ 63. Ke1 Bd5 64. Rh5 Rcc7 65. g5 Kb3 66. g6 Rc1+ 67. Bd1+ Rxd1+ 68. Kxd1 Bf3+ 69. Ke1 Rf4 70. Rb5+ Kc4 71. g7 Bc6 72. g8=Q Re4+ 73. Kf2 Rf4+ 74. Kg1 Rh4 75. Rh5 Rxh5 76. Qg4+ Be4 77. Qxe4+ Kc5 78. Qxe6 Rg5+ 79. Kf2 Rh5 80. Qe7+ Kb6 81. h7 Rxh7 82. Qxh7 Kc5 83. Qd7 Kc4 84. Ke3 Kc5 85. Kd3 Kb4 86. Qd6+ Kb5 87. Kc3 Ka5 88. Kc4 Ka4 89. Qb4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 e6 4. d4 Nc6 5. e4 d5 6. exd5 exd5 7. c5 Ne4 8. Qc2 Nxc3 9. Qxc3 Qe7+ 10. Be2 Rb8 11. Be3 h6 12. Bb5 Bg4 13. Ne5 Qe6 14. O-O Bg7 15. Nxg4 Qxg4 16. Qb3 Qe6 17. Qa4 a6 18. Qc4 dxc4 19. Bxc6+ bxc6 20. Rae1 Rxb2 21. Bxh6 Rxh6 22. Rxe6+ fxe6 23. Rc1 Bxd4 24. h3 c3 25. Kh2 Rxf2 26. Re1 Ke7 27. a4 c2 28. Kg3 Rh5 29. a5 Rxc5 30. h4 c1=Q 31. Rxc1 Rxc1 32. Kg4 Rxg2+ 33. Kf3 Rf2+ 34. Ke4 c5 35. h5 Re1+ 36. Kd3 Re3+ 37. Kc4 Rc2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Nge2 Qh4+ 5. g3 fxg3 6. Nxg3 Nf6 7. d4 Bd6 8. e5 Nxe5 9. dxe5 Bxe5 10. Qe2 d6 11. Bg2 Qb4 12. a3 Qb6 13. Qe3 Qa6 14. Qe2 Qb6 15. Qe3 O-O 16. O-O Bd4 17. Qxd4 Qxd4+ 18. Kh1 Qb6 19. Na4 Qa5 20. Nc3 Re8 21. Nge4 Nxe4 22. Bxe4 Bh3 23. Rf4 Qc5 24. Bd2 Qb6 25. b4 Be6 26. Nd5 Bxd5 27. Bxd5 Re2 28. Bc3 Rf8 29. Rg1 g6 30. Bd4 c5 31. Rg3 cxd4 32. c3 Re1+ 33. Kg2 dxc3 34. Rc4 Qg1+ 35. Kh3 Qf1+ 36. Kh4 Qf2 37. Bg2 c2 38. b5 Rfe8 39. Bf1 R1e4+ 40. Kh3 Qxf1+ 41. Rg2 Qf5+ 42. Kg3 Re3+ 43. Kh4 Rh3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 d5 5. Qxf4 Bd6 6. Qf2 Qe7 7. d3 Nf6 8. Nb5 Be5 9. Be2 Qb4+ 10. Kf1 Bg4 11. exd5 h6 12. dxc6 Qxb5 13. d4 Bxe2+ 14. Qxe2 Qxc6 15. dxe5 Nd5 16. c4 Nb6 17. c5 Qxc5 18. Nf3 Nd5 19. Qf2 Qc4+ 20. Kg1 O-O 21. Be3 Nxe3 22. Qxe3 Rfd8 23. b3 Qa6 24. Nd4 Rd7 25. Qc3 b6 26. e6 fxe6 27. Nxe6 b5 28. Nc5 Qb6 29. Re1 Rad8 30. b4 Rd2 31. a3 R8d3 32. Qc1 Qg6 33. g3 Rxg3+ 34. hxg3 Qxg3+ 35. Kf1 Rf2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. b3 Bc5 5. d3 O-O 6. a4 Re8 7. Nf3 h6 8. Kf1 d6 9. Kg1 a5 10. Qe2 Ng4 11. Nd2 Bxf2+ 12. Qxf2 Nxf2 13. Kxf2 Nb4 14. Nf3 Nxc2 15. Ra2 Nb4 16. Ra1 Be6 17. Be3 Nc2 18. Ra2 Nxe3 19. Kxe3 c6 20. Rf2 d5 21. exd5 cxd5 22. Bb5 d4+ 23. Ke2 dxc3 24. Bxe8 Qxe8 25. Re1 f6 26. Rc1 Qc6 27. Nd2 c2 28. Rf3 Qc3 29. Ne4 Qxb3 30. Kd2 Rc8 31. Rg3 Kh8 32. Rf3 Qxa4 33. Ke3 Bd5 34. Kd2 Bxe4 35. dxe4 Qd4+ 36. Ke2 Rd8 37. Rff1 Qd2+ 38. Kf3 Rd3+ 39. Kg4 Qg5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. h4 h6 5. Kf1 Na5 6. Be2 d5 7. exd5 e4 8. d4 c6 9. Bh5 cxd5 10. Be2 Bd6 11. b3 Nc6 12. Nh3 Bb4 13. Na4 O-O 14. a3 Bd6 15. Be3 Bf5 16. g4 Be6 17. b4 a5 18. b5 Ne7 19. g5 Qd7 20. Nf4 Ng4 21. Bd2 Bxf4 22. Bxf4 Ng6 23. Nc5 Qe7 24. Bd2 Ra6 25. bxa6 bxa6 26. h5 N6e5 27. gxh6 Qf6 28. Bxg4 Nxg4 29. Qe1 Qe5 30. dxe5 Rc8 31. Nxe6 fxe6 32. hxg7 Nxe5 33. h6 Nf3 34. Qe2 a4 35. Bf4 Ra8 36. Kg2 e5 37. Be3 Kf7 38. Rad1 a5 39. Qb5 Ne1+ 40. Rdxe1 Rd8 41. Qb7+ Ke6 42. Qc6+ Kf7 43. Qc7+ Kf6 44. Qxd8+ Kf5 45. Rh5+ Kg6 46. Qg5+ Kf7 47. g8=Q# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bc4 Nf6 5. Qe2 b6 6. Bb3 Bc5 7. Ng5 O-O 8. Kd1 h6 9. Nf3 Ng4 10. Rf1 b5 11. Na3 Qe7 12. d3 Bb7 13. Nb1 Na5 14. Bd5 Nf6 15. Nc3 c6 16. Bb3 b4 17. Na4 Nxb3 18. axb3 Ba7 19. Be3 d5 20. exd5 c5 21. Nxc5 Bxc5 22. c4 bxc3 23. bxc3 Nxd5 24. Bd2 f6 25. c4 Ba7 26. cxd5 Bxd5 27. Kc2 Qb7 28. Bc3 Qxb3+ 29. Kd2 Rac8 30. Rfc1 Rxc3 31. Nh4 Qb2+ 32. Ke1 Rxc1+ 33. Rxc1 Qxc1+ 34. Qd1 Bxf2+ 35. Ke2 Qb2+ 36. Qd2 Qxd2+ 37. Kxd2 Bxh4 38. g3 Bg5+ 39. Kc2 Rc8+ 40. Kb1 Rc3 41. h4 Be3 42. Kb2 Bd4 43. h5 Bf3 44. Ka2 a5 45. Kb1 Bxh5 46. Ka2 Rxd3 47. Kb1 a4 48. g4 Bxg4 49. Kc1 a3 50. Kc2 Rc3+ 51. Kd2 a2 52. Ke1 a1=Q+ 53. Kd2 Be3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Nd4 5. Bd3 Nc6 6. Bc4 Bb4 7. O-O O-O 8. Qe1 a6 9. a3 Be7 10. Ra2 b5 11. Bd3 g6 12. g3 Re8 13. Qd1 Nh5 14. Ra1 Ng7 15. Qe1 Rb8 16. a4 b4 17. Nd5 Ne6 18. Bc4 Ned4 19. Qd1 Nxf3+ 20. Qxf3 Nd4 21. Qd3 Bc5 22. Bxa6 Bxa6 23. Qxa6 c6 24. Ne3 d5 25. Ng4 Qg5 26. h3 dxe4 27. d3 Ne2+ 28. Kh2 Nxc1 29. Rfxc1 exd3 30. cxd3 Bd4 31. Rxc6 Bxb2 32. Nf6+ Kh8 33. Rb1 Qd2 34. Ne4 Qe2 35. a5 b3 36. Rc7 Rf8 37. Qd6 Bc1 38. Qf6+ Kg8 39. Rcxc1 b2 40. Rc3 Rbd8 41. Qxe5 Rfe8 42. Nf6+ Kh8 43. Qf4 Re6 44. Rb3 Rdd6 45. Rb8+ Re8 46. Rxe8+ Qxe8 47. Nxe8 Rb6 48. Qxf7 Rb4 49. Qg7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 h6 5. g4 a5 6. h4 Nf6 7. Rg1 Bb4 8. g5 hxg5 9. Rxg5 Bxc3 10. dxc3 O-O 11. Bd5 Nxd5 12. exd5 e4 13. dxc6 exf3 14. Qd4 g6 15. Qd5 Re8+ 16. Kf1 Qf6 17. cxd7 Qa6+ 18. Qd3 Bxd7 19. Bf4 Bh3+ 20. Kg1 Qb6 21. b3 Qc6 22. Rg3 Bg2 23. Rd1 Re4 24. Qd2 Rae8 25. c4 Qe6 26. Rg5 Qh3 27. Bh2 Rxh4 28. Rxg6+ fxg6 29. Qd5+ Kg7 30. Qd7+ Qxd7 31. Rxd7+ Kf6 32. Be5+ Rxe5 33. Rd6+ cxd6 34. a4 Rh1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 b6 5. g4 Bb7 6. Na4 Bd6 7. d4 Nxd4 8. Nxd4 exd4 9. Qxd4 Nf6 10. Bg5 h6 11. Bxf6 Qxf6 12. Qxf6 gxf6 13. Nc3 Rg8 14. h3 Be5 15. f3 Ke7 16. O-O-O Bxc3 17. bxc3 Bc6 18. Kd2 a5 19. Ke3 a4 20. Rd2 Ra5 21. Rb1 Rc5 22. Rd4 d6 23. f4 b5 24. Bd3 h5 25. f5 hxg4 26. hxg4 Rxg4 27. Kf3 Rg8 28. Ke3 Rh8 29. c4 Rh3+ 30. Kf4 Rh4+ 31. Kg3 Rh8 32. cxb5 Bd7 33. Rd5 Rb8 34. Rxc5 dxc5 35. Bc4 Bc6 36. Kf3 Bd7 37. Ke3 Kf8 38. Rh1 Rb6 39. Rh8+ Kg7 40. Ra8 Bxb5 41. Bxb5 Rxb5 42. Rxa4 Rb2 43. Kd3 Rb6 44. Ra5 Rd6+ 45. Ke3 Rc6 46. Ra7 Kf8 47. a4 c4 48. Ra8+ Ke7 49. a5 Rd6 50. a6 c5 51. Kf3 Rb6 52. a7 Ra6 53. Kf2 Ra2 54. Ke3 Ra1 55. Kf4 Ra2 56. c3 Ra3 57. Kg4 Ra1 58. Kf3 Ra6 59. Kf2 Ra3 60. Ke2 Ra2+ 61. Kf1 Ra1+ 62. Kg2 Ra2+ 63. Kg3 Ra4 64. Rc8 Rxa7 65. Rxc5 Ra4 66. Rc6 Kd7 67. Rxf6 Ke8 68. Rc6 Kd7 69. Rc5 Kd6 70. Rd5+ Kc6 71. Rd4 Kc5 72. Rd7 f6 73. Rc7+ Kb5 74. Rf7 Ra3 75. Rxf6 Rxc3+ 76. Kf4 Rc1 77. e5 c3 78. e6 c2 79. Rf8 Rf1+ 80. Ke4 c1=Q 81. Rb8+ Ka6 82. Ra8+ Kb7 83. Rg8 Qc4+ 84. Ke5 Qc5+ 85. Kf6 Rxf5+ 86. Kg6 Rg5+ 87. Kf7 Qf5+ 88. Ke7 Rxg8 89. Kd7 Qd3+ 90. Ke7 Qd8+ 91. Kf7 Qf8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Ne7 5. Nc3 a6 6. Bc4 d6 7. Bg5 Ng6 8. Qe2 h6 9. Bd2 b5 10. Bb3 b4 11. Na4 Nf4 12. Bxf4 exf4 13. Qc4 Rb8 14. O-O Qe7 15. Qd4 Bg4 16. Nd2 Qd7 17. Qa7 Qc8 18. g3 Bh3 19. Nc4 Bxf1 20. Rxf1 Qb7 21. Qxb7 Rxb7 22. Re1 fxg3 23. hxg3 Kd7 24. e5 Ke8 25. exf6+ Kd8 26. Na5 Rb5 27. Nc6+ Kd7 28. fxg7 Bxg7 29. Re7+ Kc8 30. Rxf7 Be5 31. f4 Bxf4 32. Rxf4 Kd7 33. Bc4 Rg8 34. Kg2 Rxg3+ 35. Kxg3 Ke8 36. b3 h5 37. Bxb5 axb5 38. Nb2 Kd7 39. Rxb4 Ke8 40. Rxb5 Kf7 41. Rb7 Kf6 42. Rxc7 Kf5 43. Re7 Kg5 44. Nc4 h4+ 45. Kh3 Kf4 46. Kxh4 Kf3 47. Nxd6 Kf2 48. Ne4+ Kf1 49. d6 Ke2 50. d7 Kd1 51. d8=Q+ Kc1 52. Qd2+ Kb1 53. Nc3+ Kb2 54. a4 Ka3 55. Qc1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Ne7 5. Nc3 Ng6 6. Bd3 Bc5 7. O-O O-O 8. Qe2 d6 9. a3 Bd7 10. Bc4 Ng4 11. b4 Bb6 12. Bg5 Ne7 13. h3 Nf6 14. Bxf6 gxf6 15. Qd2 Ng6 16. Bb5 Bxb5 17. Nxb5 Nf4 18. Nc3 Qd7 19. Ne2 Nxe2+ 20. Qxe2 Kh8 21. Rfe1 Rg8 22. g4 h5 23. Qd2 Kh7 24. Kf1 hxg4 25. hxg4 Qxg4 26. Qd1 Qg2+ 27. Ke2 Qxf2+ 28. Kd3 Rg3 29. Rh1+ Kg8 30. Kc4 Qxf3 31. Qxf3 Rxf3 32. Raf1 Rxa3 33. Rh2 a5 34. c3 axb4 35. cxb4 Bd4 36. Rc2 Re3 37. Kb5 Bb6 38. Rh1 Rg3 39. Rch2 Raa3 40. Rh8+ Kg7 41. R1h6 Raf3 42. R6h7+ Kg6 43. Rh4 f5 44. R4h6+ Kg5 45. Rh5+ Kf6 46. exf5 Rd3 47. R8h6+ Ke7 48. f6+ Kd7 49. Rh7 Rxd5+ 50. Ka4 Ke6 51. R5h6 Bd4 52. Rh3 b5+ 53. Ka5 Rxh3 54. Rxh3 e4 55. Rh8 e3 56. Rh2 Re5 57. Re2 Bb6+ 58. Ka6 Kxf6 59. Kb7 Re4 60. Kc6 Rxb4 61. Rg2 Re4 62. Re2 b4 63. Kb5 d5 64. Kc6 d4 65. Re1 d3 66. Rf1+ Ke6 67. Rh1 e2 68. Rh6+ f6 69. Rh3 d2 70. Rh1 d1=Q 71. Rg1 Qd5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Nb4 6. a3 Na6 7. Bc4 e5 8. dxe6 Bd7 9. exd7+ Qxd7 10. Bb5 Qxb5 11. Nxb5 Kd7 12. Bf4 Ke6 13. Ng5+ Ke7 14. Nxd6 Rg8 15. e5 Nd7 16. Qd5 h5 17. Qxf7+ Kd8 18. Ne6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 cxd4 5. Nxd4 Bd7 6. Be3 e5 7. Ndb5 Ng4 8. Nxd6+ Bxd6 9. Qxd6 Nc6 10. O-O-O Nxe3 11. fxe3 Be6 12. Nb5 Qxd6 13. Nxd6+ Ke7 14. Nxb7 Bxa2 15. Bb5 Rac8 16. Nd6 Be6 17. Nxc8+ Rxc8 18. Rhf1 Nb4 19. Ba4 Rc4 20. Bb3 Rc7 21. Rd8 Kxd8 22. Rd1+ Ke7 23. Ba4 Rc4 24. Bb3 Rxe4 25. Kd2 Bxb3 26. cxb3 Nd5 27. Ra1 Rxe3 28. Rxa7+ Ke6 29. Ra6+ Kf5 30. Ra5 Rxb3 31. Kc2 Rb8 32. Rxd5 Ke6 33. Ra5 e4 34. Ra6+ Kd5 35. Ra5+ Kd6 36. Ra6+ Ke7 37. Ra5 Rb6 38. Kc3 Re6 39. Kd2 e3+ 40. Ke2 Kf6 41. Ra3 Rb6 42. Kxe3 Rxb2 43. Ra6+ Kg5 44. Ra5+ f5 45. Ra7 g6 46. Kf3 Rb3+ 47. Ke2 h5 48. Rg7 Kf6 49. Rh7 Ke5 50. Re7+ Kf4 51. g3+ Kg5 52. Kd1 Ra3 53. Kc1 Ra2 54. Kd1 Rxh2 55. Rc7 Rh3 56. Rc3 Kg4 57. Ke2 Rxg3 58. Rc5 f4 59. Rc6 Re3+ 60. Kd2 g5 61. Rc7 h4 62. Rh7 h3 63. Rh6 Re5 64. Rb6 f3 65. Rb4+ Kf5 66. Rb1 h2 67. Rf1 Ke6 68. Kd3 f2 69. Ra1 Re1 70. Ra6+ Ke7 71. Ra7+ Kd6 72. Ra6+ Kc5 73. Kd2 f1=Q 74. Ra5+ Kd6 75. Kc2 Qc4+ 76. Kb2 Re2+ 77. Ka3 Ra2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 exd5 5. exd5 Nb4 6. Nc3 Nf6 7. a3 Qa5 8. Qe2+ Be7 9. d6 Nxc2+ 10. Qxc2 Bxd6 11. Be3 O-O 12. Qd3 Bc7 13. h3 d5 14. Qb5 Qxb5 15. Nxb5 Ba5+ 16. Nc3 d4 17. b4 Bd8 18. Nxd4 cxd4 19. Bxd4 Re8+ 20. Kd2 Bf5 21. Bd3 Bxd3 22. Kxd3 Bb6 23. Bxf6 gxf6 24. Ra2 Rad8+ 25. Kc4 f5 26. Rc1 a6 27. Rac2 f4 28. a4 Rd6 29. a5 Bd4 30. Rd1 Rc8+ 31. Kb3 f5 32. Ne2 Rxc2 33. Kxc2 Be5 34. Rxd6 Bxd6 35. Kc3 Kf7 36. g4 fxg3 37. fxg3 Bc7 38. h4 Kf6 39. Kc4 Ke5 40. Kd3 Bd6 41. Kc4 Ke4 42. h5 Kf3 43. Nd4+ Kg4 44. Ne2 Kxh5 45. b5 Kg4 46. Nc3 Bxg3 47. Kc5 axb5 48. Kxb5 f4 49. Ne4 f3 50. Kb6 Kf4 51. Nd2 Be1 52. Nxf3 Kxf3 53. Kxb7 Bxa5 54. Kc6 h5 55. Kb5 h4 56. Kxa5 h3 57. Kb4 h2 58. Kc4 h1=Q 59. Kd4 Qd1+ 60. Ke5 Qd7 61. Kf6 Kf4 62. Kg6 Qe7 63. Kh6 Kf5 64. Kh5 Qg5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 g5 5. dxc6 h6 6. cxd7+ Bxd7 7. Nc3 Bg7 8. e5 g4 9. Nd2 Bxe5 10. Qxg4 h5 11. Qf3 Bc6 12. Nde4 Nf6 13. Bg5 Bxe4 14. Nxe4 Bd4 15. Bxf6 Bxf6 16. Nxf6+ Ke7 17. Nxh5 Qd7 18. Qf6+ Kd6 19. O-O-O+ Kc6 20. Rxd7 Kxd7 21. Qxf7+ Kc6 22. Qxe6+ Kc7 23. Nf6 a6 24. Qd7+ Kb6 25. Qd6+ Ka5 26. Qxc5+ b5 27. Qc7+ Ka4 28. b3+ Kb4 29. Nd5+ Ka3 30. Qa5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. Nf3 d5 5. e5 d4 6. exf6 dxc3 7. fxg7 cxd2+ 8. Qxd2 Bxg7 9. Qg5 Nd4 10. Bb5+ Kf8 11. Nxd4 Qxd4 12. Qh4 Qe5+ 13. Be2 Bf5 14. c3 Rd8 15. Be3 Bf6 16. Qc4 b6 17. O-O Be6 18. Qa4 Bg5 19. Bxg5 Qxg5 20. f4 Qf6 21. Rfd1 Rxd1+ 22. Rxd1 a5 23. g4 Qh4 24. g5 Rg8 25. b3 h6 26. Rd8+ Kg7 27. Rxg8+ Kxg8 28. Qe8+ Kg7 29. gxh6+ Qxh6 30. Qb8 Qg6+ 31. Kf2 Qf6 32. Qe5 Qxe5 33. fxe5 Kg6 34. Bd3+ Bf5 35. Bc4 Bb1 36. a4 e6 37. h4 Kf5 38. h5 Kxe5 39. h6 Kf4 40. Bb5 Kg5 41. Be8 f6 42. Ke3 e5 43. Bc6 Kxh6 44. Be4 Ba2 45. Bc2 Kg5 46. Ke4 c4 47. bxc4 Bxc4 48. Bd1 Be6 49. Be2 Bd7 50. Bd1 Bc6+ 51. Kd3 f5 52. c4 f4 53. Bc2 e4+ 54. Kd2 e3+ 55. Ke2 Bd7 56. Be4 Bxa4 57. Bf3 Bc2 58. Bh1 a4 59. c5 bxc5 60. Bd5 Bb3 61. Be4 a3 62. Bb1 Be6 63. Kd1 f3 64. Kc1 a2 65. Bxa2 Bxa2 66. Kc2 f2 67. Kb2 f1=Q 68. Kxa2 e2 69. Kb3 e1=Q 70. Kc2 Qc4+ 71. Kb2 Qec1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. a3 d5 5. exd5 Nxd5 6. Nf3 Bf5 7. Bc4 Nxc3 8. bxc3 e5 9. Rb1 Qc7 10. Ng5 e4 11. Nxf7 Rg8 12. Nh6 gxh6 13. Bxg8 O-O-O 14. g4 Bd6 15. Bd5 Bg6 16. Qe2 Re8 17. d4 exd3 18. Be6+ Kb8 19. h4 dxe2 20. Bb3 Qa5 21. Bd2 h5 22. gxh5 Bxh5 23. Bd5 Qa4 24. Rb3 c4 25. Rb2 Qxa3 26. Rb1 Qa4 27. Bxc6 Qxc6 28. Rg1 Bh2 29. f3 Bxg1 30. Rd1 Bf2+ 31. Kxf2 exd1=Q 32. Bf4+ Ka8 33. Kg3 Qcxf3+ 34. Kh2 Re2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ Bd7 5. Qe2 Bb4 6. Bd2 Bxb5 7. Qxb5+ Nc6 8. Nge2 Bxc3 9. Bxc3 Rb8 10. Qa4 b5 11. Qb3 b4 12. Rf1 bxc3 13. Qxc3 Nge7 14. O-O-O O-O 15. Qg3 Rb4 16. Kb1 Nd5 17. a3 Rb8 18. c4 Nf6 19. d5 exd5 20. Rfe1 a5 21. Qf4 Ne7 22. Nc3 Ng6 23. Qg3 c6 24. Rd4 c5 25. Rdd1 d4 26. Nxe4 Nxe4 27. Rxe4 Rb4 28. axb4 axb4 29. Rg4 f5 30. Rg5 Qe7 31. h3 Qe4+ 32. Kc1 Qe6 33. b3 Ra8 34. Qd3 Ra1+ 35. Kc2 Ra2+ 36. Kc1 Qa6 37. Rf1 Nf4 38. Rxg7+ Kh8 39. Rxh7+ Kxh7 40. Qxf5+ Qg6 41. Qxg6+ Kxg6 42. Kb1 Re2 43. g4 Nxh3 44. f3 Nf4 45. Rh1 Rf2 46. Rh8 Rxf3 47. Kb2 Rf2+ 48. Kc1 Nd3+ 49. Kd1 Rb2 50. Rg8+ Kf7 51. Rh8 Rxb3 52. g5 Nf2+ 53. Kc2 Rc3+ 54. Kb2 Ne4 55. Rh2 Rxc4 56. Rg2 Kg6 57. Kb1 d3 58. Rg1 Rc2 59. Ka1 Nc3 60. Rg2 Rc1+ 61. Kb2 Rb1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ c6 5. Bc4 Nf6 6. Nge2 b5 7. Bb3 b4 8. Na4 Qa5 9. O-O Bd6 10. Bf4 Bxf4 11. Nxf4 e5 12. Nh5 Qd8 13. Nc5 exd4 14. Nxf6+ Qxf6 15. Ne6 Bxe6 16. Bxe6 fxe6 17. Qe1 Kd7 18. Qxe4 Na6 19. Rad1 c5 20. Rfe1 Nc7 21. Qd3 Rhf8 22. Re2 Qh4 23. Qc4 Kd6 24. f3 e5 25. Rde1 Qf4 26. Rxe5 Qxe5 27. Rxe5 Kxe5 28. Qxc5+ Nd5 29. Qb5 a5 30. Qd3 g6 31. Qe4+ Kd6 32. Qxd4 Rfe8 33. Qh4 Ra7 34. a3 bxa3 35. bxa3 Rae7 36. c4 Nb6 37. Qd4+ Kc6 38. h3 Re3 39. Qf6+ R8e6 40. Qd4 Rxa3 41. Kf1 Ra4 42. Qg4 Re8 43. Qh4 Nxc4 44. Qxh7 Ne5 45. Qa7 Ra1+ 46. Ke2 Ra2+ 47. Kf1 a4 48. Qd4 Rb8 49. Qe4+ Kd6 50. f4 Ra1+ 51. Kf2 Rb2+ 52. Kg3 Ra3+ 53. Kh4 g5+ 54. Kh5 Nc6 55. fxg5 Ra1 56. g6 Rb5+ 57. Kh6 Rb4 58. Qd3+ Rd4 59. Qg3+ Kd7 60. g7 Re4 61. g8=Q Re6+ 62. Kh7 Rg1 63. Qd3+ Rd6 64. Qg4+ Kc7 65. Qg7+ Rd7 66. Qgxd7+ Kb6 67. Qe3+ Kb5 68. Qd5+ Ka6 69. Qxc6+ Ka5 70. Qd2# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Nd7 5. Nf3 e6 6. Bd3 Qc7 7. Bxf5 exf5 8. Bg5 h6 9. Be3 Rd8 10. Qe2 Ne7 11. Qd3 h5 12. Bf4 Qb6 13. Bg5 Qb4 14. O-O-O Qc4 15. Qe3 Ra8 16. e6 Nc8 17. exd7+ Kxd7 18. Ne5+ Kc7 19. Nxc4 dxc4 20. Qe8 f6 21. Bf4+ Kb6 22. d5 Ka6 23. Qe6 Nb6 24. d6 Rb8 25. Be3 Rd8 26. Bxb6 axb6 27. d7 b5 28. Qxf5 Kb6 29. Rd2 Bb4 30. Qg6 Rdg8 31. Qf7 h4 32. Rg1 f5 33. Re1 g6 34. Qd5 cxd5 35. Nxd5+ Kc5 36. Nxb4 Kxb4 37. Kb1 Rd8 38. Re6 Rh7 39. Red6 Ka5 40. c3 g5 41. R2d5 b6 42. b3 Ka6 43. Rd4 f4 44. Kb2 Rf7 45. Rd1 Kb7 46. a4 Rg7 47. f3 bxa4 48. bxa4 Re7 49. Kc1 Kc7 50. R6d4 Rexd7 51. Rxc4+ Kb7 52. Rxd7+ Rxd7 53. Kc2 Rd5 54. h3 Rd7 55. Rd4 Kc6 56. Rxd7 Kxd7 57. Kd3 Kd6 58. Ke4 Ke6 59. c4 Kd6 60. Kf5 Kc5 61. Kxg5 Kxc4 62. Kxh4 Kb4 63. Kg4 Kxa4 64. h4 b5 65. h5 b4 66. h6 b3 67. h7 b2 68. h8=Q b1=Q 69. Qa8+ Kb3 70. Qb8+ Ka2 71. Qxb1+ Kxb1 72. Kxf4 Kc2 73. g4 Kd3 74. g5 Kc3 75. g6 Kd4 76. g7 Kc5 77. g8=Q Kd4 78. Qd8+ Kc5 79. Ke5 Kb4 80. Qd6+ Ka5 81. Qc5+ Ka4 82. f4 Kb3 83. f5 Kb2 84. f6 Ka2 85. f7 Kb3 86. f8=Q Kb2 87. Qb8+ Ka2 88. Qa5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 e6 5. g4 Bg6 6. Nf3 Bb4 7. Bd2 Nh6 8. g5 Nf5 9. Rg1 Nd7 10. Bd3 Qa5 11. Ne2 Qb6 12. Rb1 O-O 13. Bxb4 Qxb4+ 14. Qd2 Qb6 15. Qf4 Ne7 16. Qe3 Bxd3 17. Qxd3 Nf5 18. Qb3 Qxb3 19. axb3 c5 20. Rd1 Rfc8 21. dxc5 Rf8 22. Rd2 Nxc5 23. Nc3 Rfe8 24. Rd1 Ne4 25. Nd4 Rac8 26. Nxf5 exf5 27. Rxd5 Nxc3 28. bxc3 Rxc3 29. Kd2 Rh3 30. Rg2 f4 31. c3 h6 32. gxh6 Rxh6 33. Rg4 Rh5 34. Rxf4 Rhxe5 35. Rd7 R5e7 36. Rxe7 Rxe7 37. Kd3 Re1 38. Re4 Rd1+ 39. Ke2 Rd7 40. Rd4 Re7+ 41. Kd3 f5 42. h4 Kf7 43. h5 Ke6 44. c4 Rc7 45. Rd8 b6 46. f4 a5 47. Kd4 Re7 48. Rd5 Rc7 49. Re5+ Kf6 50. Kd5 Rc5+ 51. Kd6 Rc8 52. Rb5 Rh8 53. Rxb6 Rxh5 54. Ra6 Rh3 55. Kd5+ Kf7 56. Rxa5 Rxb3 57. c5 Rc3 58. Ra7+ Kf6 59. Ra6+ Ke7 60. c6 Rc2 61. Ra7+ Kf6 62. c7 g5 63. Ra6+ Kf7 64. Rc6 Rd2+ 65. Ke5 Re2+ 66. Kxf5 Re8 67. c8=Q Rxc8 68. Rxc8 gxf4 69. Rc7+ Ke8 70. Kxf4 Kd8 71. Rg7 Ke8 72. Ke5 Kf8 73. Rc7 Ke8 74. Kd6 Kf8 75. Ke6 Kg8 76. Kf6 Kh8 77. Kg6 Kg8 78. Rc8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nc6 5. Nf3 Nf6 6. O-O Bd7 7. Re1 Qd6 8. Bc4 Rd8 9. d3 Bf5 10. Nb5 Qd7 11. Bf4 Rc8 12. d4 Ne4 13. Bd3 Nb4 14. Nd2 Ng3 15. h3 Nxd3 16. Nxc7+ Rxc7 17. cxd3 Rc6 18. Nb3 Bxh3 19. Bxg3 Bf5 20. Qf3 Rc2 21. Rab1 h5 22. Rec1 Bg4 23. Qe4 Bf5 24. Qe3 Rxc1+ 25. Rxc1 h4 26. Rc7 Qb5 27. Rc5 Qd7 28. Bb8 b6 29. Rc7 Qd8 30. Qe5 Bxd3 31. Bxa7 Rh5 32. Qh2 Rh6 33. Rc3 Ba6 34. Qe5 Rd6 35. Kh2 Rd5 36. Qc7 Qxc7+ 37. Rxc7 Rd6 38. f4 g6 39. g3 Bg7 40. gxh4 Bf6 41. Kg3 Bd3 42. Bb8 Bf5 43. Rc1 Re6 44. Be5 Kd7 45. Kf3 Rc6 46. Rxc6 Kxc6 47. Bxf6 exf6 48. Nd2 b5 49. Ne4 Kd5 50. Nc3+ Kc4 51. Ke3 b4 52. Ne4 Bxe4 53. Kxe4 Kb5 54. d5 Kc5 55. a3 bxa3 56. bxa3 Kb6 57. Kd4 Kb5 58. a4+ Kb6 59. Kc4 f5 60. a5+ Kxa5 61. Kc5 Ka6 62. Kc6 Ka5 63. d6 Kb4 64. d7 Kb3 65. d8=Q Kc2 66. Qd6 Kc3 67. Qd5 f6 68. Qd6 Kc4 69. Qxf6 Kd3 70. Qxg6 Ke4 71. Qg5 Kd4 72. h5 Ke4 73. h6 Kf3 74. h7 Ke3 75. h8=Q Kf3 76. Qd4 Ke2 77. Qg2+ Ke1 78. Qgf2# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nf6 5. d4 Nc6 6. d5 Qd6 7. dxc6 bxc6 8. Bd3 Be6 9. Nf3 O-O-O 10. Bf4 Bb3 11. Bxd6 Bxc2 12. Qxc2 exd6 13. Ba6+ Kd7 14. O-O-O g6 15. Ne5+ Ke8 16. Nxc6 Bh6+ 17. Kb1 Ra8 18. Bb7 Kd7 19. Na4 Rad8 20. Nc5+ Ke8 21. Qe2+ Be3 22. Qxe3+ Ne4 23. Qxe4+ Kf8 24. Qe7+ Kg8 25. Nxd8 Kg7 26. Nde6+ Kg8 27. Qd8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 e6 4. Nd2 Nc6 5. Ngf3 Nf4 6. Nc4 Nd5 7. Bd3 a6 8. Kf1 Be7 9. Kg1 d6 10. exd6 Bf6 11. dxc7 Qxc7 12. Be4 O-O 13. Ng5 g6 14. Nd2 Bxg5 15. Nf3 Bf6 16. c4 Nf4 17. Qd2 Nh5 18. g4 Ng7 19. c5 Rd8 20. Qe1 Nxd4 21. Nxd4 Rxd4 22. Bf3 Be7 23. Be3 Rd3 24. Qf1 Rxe3 25. fxe3 Bxc5 26. Qe2 Bd7 27. Rd1 e5 28. Be4 Rd8 29. Qd2 Qb6 30. Bc2 Bxe3+ 31. Kf1 Bxd2 32. Rxd2 Bb5+ 33. Re2 Bxe2+ 34. Kxe2 Qxb2 35. Ra1 Qxc2+ 36. Kf1 Qc4+ 37. Kg1 Rd2 38. Rb1 Qxg4+ 39. Kf1 Qf5+ 40. Ke1 Qf2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 Nc6 4. c4 Nb6 5. c5 Nd5 6. Bc4 e6 7. Bxd5 exd5 8. Nc3 d6 9. exd6 cxd6 10. Be3 dxc5 11. dxc5 d4 12. Ne4 Qd5 13. Qd3 Bf5 14. f3 Bxc5 15. Ne2 Be7 16. O-O-O Bxe4 17. fxe4 Qc5+ 18. Kb1 dxe3 19. Qd7+ Kf8 20. Qxb7 Rb8 21. Qd7 Qb4 22. b3 Qxe4+ 23. Qd3 Rb4 24. Rhf1 Bf6 25. Qxe4 Rxe4 26. Rd6 Nb4 27. a3 Be7 28. Rd7 Nc6 29. Rc1 Ke8 30. Rc7 Nd8 31. Rxa7 Bd6 32. g3 Re5 33. a4 Rd5 34. a5 Rd2 35. Rc2 Rd1+ 36. Rc1 Rxc1+ 37. Kxc1 h5 38. h4 Rh6 39. a6 Rg6 40. Ra8 Ba3+ 41. Kb1 Bc5 42. Nf4 Rxg3 43. a7 Rg1+ 44. Ka2 Rd1 45. b4 Bxa7 46. Rxa7 e2 47. Nxe2 Rd2+ 48. Ka3 Rxe2 49. b5 Re3+ 50. Ka4 Re4+ 51. Kb3 Rxh4 52. b6 g5 53. b7 Nxb7 54. Rxb7 g4 55. Rb8+ Kd7 56. Rb7+ Ke6 57. Rb6+ Ke5 58. Rb7 f5 59. Rb5+ Kf4 60. Kc3 Rh3+ 61. Kc4 g3 62. Kd4 g2 63. Rb1 Rh1 64. Rb4 g1=Q+ 65. Kc4 Qe3 66. Kd5+ Kf3 67. Kc6 Rc1+ 68. Kd6 Qd2+ 69. Ke5 Rc5+ 70. Ke6 Qxb4 71. Ke7 Rc6+ 72. Kd8 Qb7 73. Ke8 Rc8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nc6 4. c5 Nf6 5. Rb1 Ng4 6. Nf3 Qf6 7. Qb3 a6 8. h3 Nh6 9. Bg5 Qf5 10. Rd1 Na5 11. Qa4+ Nc6 12. e3 Be7 13. Bd3 Qxf3 14. gxf3 Bxg5 15. Rf1 f5 16. Rg1 Nf7 17. Bb5 f4 18. Bxc6+ Ke7 19. exf4 Bxf4 20. Bxd5 g5 21. Be4 Bh2 22. Rg2 Bf4 23. Qb3 Rb8 24. Ne2 e5 25. Kf1 Bxh3 26. Bd5 Bxg2+ 27. Kxg2 Nh6 28. Bxb7 Rhg8 29. Rh1 Rg6 30. c6 Kf6 31. Qc3 Nf5 32. Rxh7 exd4 33. Rh1 dxc3 34. Nxc3 Nh4+ 35. Kf1 Nxf3 36. Rh7 Ke6 37. Bxa6 Rxb2 38. Bd3 Rf6 39. Bc4+ Ke5 40. Na4 Rb4 41. Nc5 Kd4 42. Nb7 Rb1+ 43. Kg2 Rg1+ 44. Kxf3 Be3+ 45. Ke2 Rxf2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nc6 5. a3 Bd7 6. Bg5 dxc4 7. e4 Na5 8. e5 h6 9. Bh4 g5 10. Bg3 Nd5 11. Qc2 Bd6 12. exd6 cxd6 13. Bxd6 g4 14. Be5 Nb3 15. Ra2 O-O 16. Nd2 Qb6 17. Qd1 Ne7 18. Nxc4 Qc6 19. Qxb3 Ng6 20. h3 Nxe5 21. Nxe5 Qc7 22. hxg4 Kg7 23. Bd3 Bc6 24. Qc4 Rac8 25. O-O f6 26. Nxc6 Qxc6 27. Qxc6 Rxc6 28. Be4 Rc4 29. Rd1 Rd8 30. Bxb7 Rcxd4 31. Rxd4 Rxd4 32. Be4 Kf7 33. b4 e5 34. Ra1 a6 35. Bb7 Rxg4 36. Bxa6 Rd4 37. b5 Rd3 38. Rc1 Rd6 39. Bb7 Ke6 40. Ne4 Rd4 41. Rc6+ Ke7 42. Nxf6 Rd3 43. a4 Rd1+ 44. Kh2 Rd2 45. Ng4 h5 46. Nxe5 Rxf2 47. b6 Ra2 48. Rc7+ Ke6 49. Nd3 Ra3 50. Be4 Kd6 51. Rc6+ Ke7 52. b7 Rb3 53. Rc8 Rb1 54. b8=R Rxb8 55. Rxb8 Kd6 56. a5 h4 57. a6 Ke6 58. a7 h3 59. Rb6+ Ke7 60. a8=Q hxg2 61. Qa7+ Kf8 62. Rb8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. Ng5 Bg4 6. h3 Bh5 7. g4 Bg6 8. e4 h6 9. Nf3 Qa5 10. Nd2 b5 11. Qf3 Kd8 12. Qf4 Qb6 13. a3 Nd7 14. a4 Ke8 15. d5 Ngf6 16. a5 Qa6 17. h4 Rd8 18. Ra2 cxd5 19. f3 d4 20. Nd5 Nxd5 21. exd5 e5 22. Qh2 Qb7 23. h5 Bh7 24. f4 Qxd5 25. Bg2 e4 26. Ra1 Qe6 27. f5 Qe7 28. O-O e3 29. Nf3 e2 30. Re1 d3 31. Nd4 Qd6 32. Nxe2 Qe7 33. Kf1 Qc5 34. Nc3+ Be7 35. Nd5 Nf6 36. Rxe7+ Kf8 37. Rc7 Qd4 38. Rc8 Rxc8 39. Qd6+ Kg8 40. Ne7+ Kf8 41. Ng6+ Kg8 42. Qf8+ Rxf8 43. Ne7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. e4 Qd6 6. e5 Qc7 7. Qe2 a5 8. Ng5 Bd5 9. h4 Qc8 10. Nge4 a4 11. Nc5 Nd7 12. N5xa4 Rb8 13. Nxd5 cxd5 14. Qf3 Ra8 15. Nc3 Nb6 16. Be2 e6 17. Bf4 Bb4 18. Qg3 Kf8 19. O-O Qd8 20. h5 Bxc3 21. Qxc3 f6 22. exf6 Nh6 23. fxg7+ Kxg7 24. Qg3+ Kf7 25. Bxh6 Rg8 26. Qf4+ Ke8 27. Bg4 Qe7 28. Rfe1 Rxg4 29. Qxg4 Kf7 30. Bg5 Qd7 31. Re5 Qc8 32. Bh6 Ke7 33. Qg7+ Kd6 34. Bf4 Kc6 35. Qxh7 Kb5 36. Qh6 Qf8 37. Rxe6 Qxh6 38. Bxh6 Na4 39. b3 Nc3 40. a4+ Kb4 41. Rb6+ Ka5 42. Rxb7 Ka6 43. Rb4 Ne2+ 44. Kf1 Nxd4 45. Rd1 Nc6 46. Rb5 Rh8 47. bxc4 Rxh6 48. Rdxd5 Na7 49. Rb2 Nc6 50. f4 Rf6 51. g3 Re6 52. c5 Ka5 53. Rd6 Rxd6 54. cxd6 Kxa4 55. h6 Ka3 56. h7 Kxb2 57. h8=Q+ Kb1 58. Qc8 Nd4 59. d7 Nb3 60. d8=Q Kb2 61. Qf6+ Kb1 62. Qff5+ Ka2 63. Qfc2+ Ka3 64. Qa6+ Kb4 65. Qcc4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 a6 5. Ne5 b5 6. Nc3 Bb7 7. Qe2 e6 8. Ng4 Nxg4 9. Qxg4 h5 10. Qg3 b4 11. Nb1 Qd7 12. Nd2 c3 13. Nf3 c2 14. Ne5 Qd6 15. Bd3 h4 16. Qf4 f6 17. Bxc2 fxe5 18. Bg6+ Kd8 19. dxe5 Qc6 20. e4 Nd7 21. O-O Qc2 22. Qf7 Be7 23. Qxg7 Rf8 24. Bh7 Bxe4 25. Bg5 Nb6 26. Qxf8+ Kd7 27. Qxe7+ Kc6 28. Bxe4+ Qxe4 29. Rfc1+ Nc4 30. Qxe6+ Kb5 31. f4 Rf8 32. Bh6 Qd4+ 33. Kh1 Rh8 34. Bg7 Rd8 35. Bf6 Rf8 36. f5 h3 37. Rcb1 Ne3 38. a4+ Ka5 39. Bh4 hxg2+ 40. Kg1 Rxf5 41. Bf2 Qf4 42. Bg3 Qe4 43. Qd6 Qxb1+ 44. Rxb1 Rf1+ 45. Rxf1 gxf1=R# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nc6 4. d5 Nb8 5. e4 c6 6. Nc3 Nf6 7. Qc2 cxd5 8. exd5 Nxd5 9. Bxc4 Nxc3 10. Qxc3 Nc6 11. O-O Qd6 12. Ng5 Ne5 13. Bf4 f6 14. Bf7+ Nxf7 15. Bxd6 Nxd6 16. Nf3 e5 17. Qb3 Bf5 18. Rac1 Kd8 19. Rc5 Rc8 20. Ra5 Ra8 21. Rd5 Be4 22. Rc5 b6 23. Rc3 Rc8 24. Rd1 Rc6 25. Qa3 Rxc3 26. Qxc3 Be7 27. Qa3 Kc7 28. Qxa7+ Nb7 29. a3 Rd8 30. Rxd8 Bxd8 31. h4 h5 32. Qa4 Nd6 33. Qb3 Kd7 34. Qc3 Ke6 35. a4 Bd5 36. b4 Nc4 37. Kh1 f5 38. Kg1 f4 39. Qc2 e4 40. Ng5+ Bxg5 41. hxg5 Kf5 42. Qd1 Ne3 43. fxe3 Be6 44. Qf1 f3 45. Qb5+ Kg6 46. Qxb6 Kf5 47. Qb5+ Kg6 48. Qe8+ Kf5 49. Qxh5 fxg2 50. Qh3+ Ke5 51. Qxg2 Kf5 52. Qh3+ Ke5 53. Qh2+ Kf5 54. Qf4+ Kg6 55. Qxe4+ Bf5 56. Qd4 Bc2 57. a5 Kxg5 58. Qxg7+ Kf5 59. Qh7+ Kg4 60. Qxc2 Kg3 61. a6 Kf3 62. a7 Kxe3 63. a8=Q Kf4 64. Qae4+ Kg5 65. Qf5+ Kh6 66. Qg6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 d5 5. Qd2 Bd6 6. e3 O-O 7. Be2 Ne4 8. Ne5 Nxd2 9. Nxc6 bxc6 10. Kxd2 Qh4 11. g3 Qf6 12. c5 Be7 13. f4 g5 14. Rf1 Qh6 15. Rf2 gxf4 16. gxf4 Qg6 17. Bf3 Qf5 18. Rg2+ Kh8 19. Bg4 Qf6 20. b4 Rb8 21. Ba3 Bd7 22. Bf3 Rg8 23. Rag1 Rxg2+ 24. Rxg2 Qh4 25. Ke2 Bf6 26. Kf1 Rg8 27. Rxg8+ Kxg8 28. Bg2 Qxh2 29. Nb1 Qg3 30. Nc3 Qxe3 31. f5 Qxc3 32. fxe6 Bxe6 33. Bb2 Qxb2 34. Kg1 Qc1+ 35. Kf2 Bxd4+ 36. Ke2 Bg4+ 37. Bf3 Qe3+ 38. Kd1 Qxf3+ 39. Kc2 Qd1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 d5 5. Qd2 Bd6 6. e3 Ne4 7. b4 Nxd2 8. Kxd2 Bxb4 9. c5 Qf6 10. Bb5 Bd7 11. Bb2 Qg6 12. Rhg1 O-O 13. Bd3 Qf6 14. a3 Ba5 15. Bc2 e5 16. dxe5 Nxe5 17. Nxe5 Qxf2+ 18. Kc1 Qxe3+ 19. Kb1 Qxg1+ 20. Ka2 Qxg2 21. Rc1 Be6 22. h3 d4+ 23. Kb1 dxc3 24. Nc6 bxc6 25. Bxh7+ Kxh7 26. Rxc3 Bf5+ 27. Ka1 Bxc3 28. Bxc3 Qg1+ 29. Be1 Qxe1+ 30. Kb2 Rab8+ 31. Ka2 Be6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. cxd5 Nxd5 6. Qb3 e6 7. Bg5 Nf6 8. e3 h6 9. Bf4 g5 10. Be5 g4 11. d5 Nxe5 12. Nxe5 Nxd5 13. Qa4+ Bd7 14. Nxd7 Nxc3 15. Nf6+ Ke7 16. bxc3 Kxf6 17. Qxg4 Bd6 18. Bc4 Be5 19. O-O Qd6 20. Rfd1 Qc6 21. Rac1 Rag8 22. Qh4+ Rg5 23. g3 Kg7 24. f4 Qxc4 25. fxg5 Qxh4 26. gxh4 hxg5 27. hxg5 Rxh2 28. Rd7 Rxa2 29. Rf1 Kg6 30. Rfxf7 Kxg5 31. Rde7 Ra6 32. e4 Ra4 33. Rxe6 Rxe4 34. Kg2 a5 35. c4 a4 36. Kf3 Rf4+ 37. Rxf4 Bxf4 38. Re8 Bc1 39. Re7 Bb2 40. Rxc7 a3 41. Rc5+ Kf6 42. Ra5 Ke6 43. Ke4 Kd6 44. Ra7 Kc5 45. Kd3 Kb6 46. Ra8 Kc6 47. Rc8+ Kd6 48. Ra8 b6 49. Ra7 Kc6 50. Ke3 Kc5 51. Kd3 Kd6 52. Ke4 Kc5 53. Kd3 Bc1 54. Kc2 Bb2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d6 5. Qa4 Be6 6. d5 Bd7 7. dxc6 Bxc6 8. Qc2 e5 9. Be3 Ng4 10. Bd2 d5 11. cxd5 Ke7 12. dxc6 bxc6 13. h3 Nf6 14. Nxe5 Qd6 15. Bf4 Qe6 16. Rd1 Bh6 17. Bxh6 Qxe5 18. e3 Rad8 19. Bf4 Rxd1+ 20. Qxd1 Qa5 21. Bc4 g5 22. Bg3 Rb8 23. Qc2 Qb4 24. Bb3 Kd8 25. Bxf7 Qxb2 26. Kd2 Ke7 27. Bb3 Rd8+ 28. Ke2 Qxc2+ 29. Bxc2 c5 30. Bxc7 Rd7 31. Be5 c4 32. Bxf6+ Kxf6 33. Ne4+ Ke7 34. Nxg5 h6 35. Ne4 Rb7 36. Rc1 Rb2 37. a4 Ke6 38. f4 Kd5 39. f5 a5 40. g4 Ke5 41. Nd2 Rb4 42. Bb1 Kd5 43. Ba2 Rxa4 44. Bxc4+ Kd6 45. f6 Rb4 46. Rf1 Rb8 47. f7 Ke7 48. Ra1 Ra8 49. Bd5 Rd8 50. e4 Kf8 51. Rxa5 Rxd5 52. exd5 Kxf7 53. Ra7+ Ke8 54. d6 Kd8 55. Rh7 Ke8 56. Nf3 h5 57. Re7+ Kd8 58. Nd4 Kc8 59. Rc7+ Kb8 60. Nc6+ Ka8 61. Ra7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Bxc3+ 7. Qxc3 Qxc3+ 8. bxc3 Nc6 9. Nf3 d6 10. Rb1 b6 11. e4 Bg4 12. Nd4 Ne5 13. h3 Be6 14. c5 dxc5 15. Nxe6 fxe6 16. Bf4 Ng6 17. Bxc7 Kd7 18. Bg3 Rhd8 19. Bc4 e5 20. Kd2 a5 21. Bf4 Nxf4 22. g3 Kc7+ 23. Ke3 Nh5 24. Rhd1 Nf6 25. f4 Re8 26. f5 a4 27. Bb5 Rh8 28. a3 h5 29. Rb2 h4 30. g4 Rhd8 31. Rxd8 Rxd8 32. g5 Nh5 33. Rd2 Rxd2 34. Kxd2 Kd6 35. Be8 Nf4 36. f6 g6 37. Ke3 Nxh3 38. Bxg6 Nxg5 39. Bf5 h3 40. Kf2 b5 41. Kg3 b4 42. cxb4 cxb4 43. axb4 a3 44. Kg4 h2 45. b5 Nf7 46. Bg6 Nh6+ 47. Kg5 a2 48. Kxh6 a1=Q 49. f7 h1=Q+ 50. Kg7 Qa7 51. Kg8 Qf1 52. f8=Q+ Qxf8+ 53. Kxf8 Ke6 54. Bh5 Kf6 55. b6 Qe7+ 56. Kg8 Qg7# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Nc6 7. Nf3 d6 8. e4 Bg4 9. h3 Bxc3+ 10. Qxc3 Qxc3+ 11. bxc3 Bxf3 12. gxf3 Kd7 13. Rb1 b6 14. Be3 a5 15. Kd2 a4 16. h4 Ke7 17. Be2 g6 18. Kc2 f5 19. h5 f4 20. Bxf4 g5 21. Be3 a3 22. Rhg1 Ne5 23. f4 gxf4 24. Bxf4 Raf8 25. Be3 Rhg8 26. Rxg8 Rxg8 27. Bxh6 Ng4 28. Bxg4 Rxg4 29. Kd3 Kf7 30. Be3 Kg7 31. h6+ Kg6 32. Rb3 Rg1 33. Rxa3 Re1 34. Ra7 Rd1+ 35. Kc2 Ra1 36. Rxc7 Rxa2+ 37. Kd3 Ra8 38. Rd7 Kh5 39. Rxd6 Rh8 40. Rxb6 Rd8+ 41. Bd4 Rd7 42. f4 Rh7 43. Bg7 Kg4 44. c5 Kxf4 45. c6 Rxh6 46. Bxh6+ Kg3 47. c7 Kh3 48. c8=Q+ Kg3 49. Rg6+ Kf2 50. Qf5+ Ke1 51. Rg1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 Rb8 5. Bf4 d6 6. Nh3 e5 7. dxe5 Be7 8. exf6 Bxf6 9. Qd3 Be6 10. O-O Ra8 11. Qb5 Rb8 12. Kh1 Kf8 13. Bd5 Bxd5+ 14. Nxd5 a6 15. Qd3 Bxb2 16. Qxf5+ Ke8 17. Ng5 Qd7 18. Qe4+ Kd8 19. Ne6+ Kc8 20. Rab1 Be5 21. Nc5 dxc5 22. Bxe5 Qe7 23. Nxe7+ Nxe7 24. Bxg7 Rd8 25. Rfd1 b5 26. Qxe7 Rxd1+ 27. Rxd1 Kb7 28. Be5 Rc8 29. Qxc5 h5 30. e4 b4 31. Qxb4+ Kc6 32. Qc4+ Kb6 33. Rb1+ Ka7 34. Qc5+ Ka8 35. Qc6+ Ka7 36. Bd4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 e6 5. Nf3 Bb4 6. O-O Bxc3 7. bxc3 O-O 8. Bg5 h6 9. Bf4 Nd5 10. Ne5 Nxf4 11. gxf4 Nxe5 12. fxe5 d5 13. Qd3 Bd7 14. Rab1 Bc6 15. c4 Rf7 16. cxd5 Bxd5 17. f4 Bxg2 18. Kxg2 Qd5+ 19. Kg1 c5 20. dxc5 Qxc5+ 21. Rf2 Rc8 22. e4 Qc6 23. exf5 Rxf5 24. Qd6 b6 25. a4 Rf7 26. Qxc6 Rxc6 27. Rb4 Rfc7 28. f5 exf5 29. Rd4 g6 30. Rd6 Kh7 31. Re2 f4 32. Rxc6 Rxc6 33. e6 Rc8 34. e7 Re8 35. Kf2 Kg7 36. Re4 g5 37. h4 Kf6 38. c4 Rxe7 39. Rd4 Re3 40. Rd6+ Re6 41. Rd4 Kf5 42. hxg5 hxg5 43. Rd5+ Kf6 44. Rd7 Re7 45. Rd6+ Kf5 46. Rd5+ Re5 47. Rd7 Ra5 48. c5 bxc5 49. Rd5+ Kg4 50. Ke2 f3+ 51. Ke3 Rxa4 52. Rxc5 Ra3+ 53. Kf2 Ra2+ 54. Ke3 f2 55. Rc1 Kg3 56. Kd4 Kg2 57. Ke4 g4 58. Ke5 g3 59. Kd5 f1=Q 60. Rxf1 Kxf1 61. Kc4 g2 62. Kb3 Re2 63. Kc4 g1=Q 64. Kd5 a5 65. Kc4 a4 66. Kc3 Qc5+ 67. Kd3 Re5 68. Kd2 Rd5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. d5 exf3 6. dxc6 fxg2 7. cxd7+ Qxd7 8. Qxd7+ Bxd7 9. Bxg2 O-O-O 10. Be3 Be6 11. c5 Ng4 12. c6 b6 13. Bg5 f6 14. Bf4 g5 15. Bg3 Bc5 16. a4 Kb8 17. h4 h5 18. Ne4 Bb4+ 19. Kf1 Rd5 20. Kg1 gxh4 21. Rxh4 Rf8 22. Bf4 Rfd8 23. Nc3 Rf5 24. e3 Bxc3 25. bxc3 Rc5 26. Bf3 Rcd5 27. Bxd5 Rxd5 28. e4 Rc5 29. f3 Ne5 30. Bxe5 Rxe5 31. Rf4 f5 32. Rd1 a6 33. Kf2 Rc5 34. exf5 Bxf5 35. Rd7 a5 36. c4 Kc8 37. Rf7 Rxc6 38. R7xf5 Rh6 39. Rh4 Kd7 40. Rd5+ Ke7 41. Rhxh5 Rxh5 42. Rxh5 Kd7 43. Rh6 Ke7 44. f4 Kd7 45. f5 Ke7 46. Ke3 Kd7 47. Rh7+ Kd6 48. f6 Ke6 49. Rxc7 Kxf6 50. Rc6+ Ke7 51. Rxb6 Kd7 52. Rb5 Kd6 53. Rxa5 Ke6 54. Rb5 Kd7 55. a5 Kd6 56. a6 Ke6 57. a7 Kf7 58. a8=Q Ke7 59. Qd5 Kf6 60. Qc6+ Ke7 61. Rb7+ Kf8 62. Qc8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Bc5 6. Nxc6 dxc6 7. Qxd8+ Kxd8 8. Bf4 Bf5 9. e3 Kc8 10. O-O-O Re8 11. Be2 Kb8 12. Bf3 h6 13. Na4 Bb4 14. a3 Be7 15. Nc3 Bc5 16. b4 Be7 17. e4 Be6 18. e5 Ng4 19. Rd2 a5 20. Bxg4 Bxg4 21. h3 Bf5 22. Rc2 Bxb4 23. axb4 axb4 24. Nd1 g5 25. Bd2 c5 26. f4 b3 27. Rc3 Ra2 28. Be1 gxf4 29. g4 fxg3 30. Bxg3 Rd8 31. Rxb3 Rc2+ 32. Kb1 Rh2+ 33. Ka1 Rxh1 34. Ka2 Rdxd1 35. Rb5 Ra1+ 36. Kb2 Rhb1+ 37. Kc3 Ra3+ 38. Kd2 Rxb5 39. cxb5 Rxg3 40. h4 c4 41. Ke1 Rb3 42. b6 cxb6 43. Ke2 c3 44. Ke1 Rb1+ 45. Ke2 c2 46. Ke3 c1=Q+ 47. Kf3 Qc3+ 48. Kf2 Rb2+ 49. Kg1 Qc1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 Nc6 4. d5 a5 5. dxc6 dxc6 6. Qxd8+ Kxd8 7. Nc3 Be6 8. e4 Bg4 9. Ne5 Ke8 10. Be3 e6 11. Nd3 b6 12. h3 Bh5 13. e5 Nd7 14. Nf4 Bg6 15. Nxg6 hxg6 16. f4 g5 17. Bd3 Rh4 18. g4 gxf4 19. Bxf4 Be7 20. Be4 Rc8 21. O-O-O Kd8 22. Na4 g5 23. Nxb6 Rc7 24. Bg3 Rh8 25. Be1 a4 26. Nxa4 Kc8 27. Bc3 Kb7 28. Kb1 Ra8 29. b3 Rd8 30. Rhf1 Ka7 31. Ba5 Rdc8 32. Bxc7 Rxc7 33. Rxd7 Rxd7 34. Rxf7 Rc7 35. Nxc5 Bd6 36. Rxc7+ Bxc7 37. Nxe6 Bxe5 38. Bxc6 Bf6 39. c5 Ka6 40. b4 Be7 41. a4 Ka7 42. b5 Kb8 43. b6 Kc8 44. a5 Bd6 45. cxd6 Kb8 46. a6 Kc8 47. d7+ Kb8 48. a7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Bg5 h5 5. Be3 Qb6 6. Qc1 d5 7. Nbd2 Ng4 8. dxc5 Qc7 9. cxd5 Nxe3 10. d6 Qd8 11. fxe3 Nc6 12. Qc3 Qd7 13. O-O-O f5 14. Nc4 Qd8 15. Kb1 Bd7 16. Qb3 Qb8 17. h3 a6 18. Nb6 Ra7 19. Qc4 Rh6 20. Rd3 Qd8 21. e4 fxe4 22. Qxe4 g5 23. Rd5 Rf6 24. Nxg5 Nb4 25. Rd1 Nc6 26. Nd5 b5 27. cxb6 Rh6 28. Qf4 Ne5 29. bxa7 Bxd6 30. Ne4 exd5 31. Qxh6 dxe4 32. Qh8+ Ke7 33. Qxd8+ Kxd8 34. a8=Q+ Ke7 35. Qxe4 Be6 36. Qh4+ Kd7 37. e4 Ng4 38. hxg4 Bxg4 39. Rd5 Be6 40. Rxh5 a5 41. Rxa5 Kc6 42. Ra6+ Kc7 43. Qh7+ Bd7 44. Ra7+ Kb6 45. Qxd7 Kc5 46. Rh5+ Kd4 47. Qxd6+ Ke3 48. Qg3+ Kxe4 49. Ra4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. Nf3 Bb4 5. Bd3 e5 6. Nd5 Kf8 7. O-O d6 8. Bc2 Be6 9. Ba4 Nxd5 10. cxd5 a5 11. dxc6 bxc6 12. Bxc6 Ra6 13. Qc2 Kg8 14. d4 exd4 15. Nxd4 Bg4 16. h3 Bc5 17. Be3 Bd7 18. Bxd7 Qxd7 19. Rfd1 Rb6 20. Bf4 a4 21. Nf3 Qb5 22. Rd2 Rc6 23. Rd5 Rb6 24. Bc1 Qc6 25. Qc3 a3 26. Rg5 g6 27. Qc2 h6 28. Rd5 Rb5 29. bxa3 Qb7 30. Kh1 c6 31. Rd1 Kh7 32. a4 Rb6 33. a5 Rb5 34. Bf4 Rd8 35. Rab1 Qc7 36. Rxb5 cxb5 37. a6 Qb6 38. Qb3 Rf8 39. a4 bxa4 40. Qxa4 Rb8 41. Qc4 Rf8 42. Kh2 g5 43. Bg3 Kg8 44. Rd5 Qb8 45. Rxc5 Qb1 46. Rd5 g4 47. hxg4 Re8 48. a7 Qb8 49. axb8=N Rxb8 50. Rxd6 Rf8 51. Kg1 Kg7 52. Rd7 Kg8 53. Bd6 h5 54. Bxf8 Kh8 55. Qc3+ f6 56. Qxf6+ Kg8 57. Qg7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. Nf3 Bb4 5. Bd3 O-O 6. O-O d6 7. Bc2 e5 8. Nd5 Bg4 9. Nxb4 Nxb4 10. Bb1 Re8 11. d3 d5 12. a3 Na6 13. Qe2 Bxf3 14. Qxf3 Rf8 15. Bg5 h6 16. Bxf6 Qxf6 17. Qxf6 gxf6 18. exd5 Nc5 19. Bc2 Nd7 20. Rfe1 Rfd8 21. Re3 a5 22. Rd1 Nb6 23. Rg3+ Kf8 24. f4 exf4 25. Rf3 Re8 26. h4 Re2 27. Rc1 Ke7 28. Kf1 Re5 29. d4 Rh5 30. Re1+ Kf8 31. Rxf4 Nxc4 32. Re2 Nb6 33. Be4 Nxd5 34. Bxd5 Rxd5 35. Rxf6 Rxd4 36. Rxh6 Kg7 37. Rh5 a4 38. Kf2 Ra6 39. Rc2 Rad6 40. Rxc7 Rd2+ 41. Ke1 Rd1+ 42. Kf2 R1d2+ 43. Kg1 Rg6 44. Rf5 Rdxg2+ 45. Kf1 Rg1+ 46. Ke2 R1g2+ 47. Ke1 Rxb2 48. Rfxf7+ Kg8 49. Kf1 Rb1+ 50. Ke2 Rb2+ 51. Kf1 Rb1+ 52. Kf2 Rb2+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 d4 4. c3 Nc6 5. cxd4 Qd6 6. Qa4 Be6 7. Nc3 Qd7 8. Ng5 Nxd4 9. Nxe6 Qxa4 10. Nxc7+ Kd7 11. Nxa4 Kxc7 12. Kf1 e5 13. d3 Bb4 14. Be3 Rac8 15. a3 Bd6 16. Bh3 Rce8 17. Rc1+ Kb8 18. Nc5 Re7 19. Rc4 Rc7 20. b4 Nb5 21. Rg1 Nxa3 22. Rh4 Nc2 23. Bg5 Bxc5 24. bxc5 Rxc5 25. Bxf6 gxf6 26. Bf5 Nd4 27. Rxh7 Rcc8 28. e4 Rxh7 29. Bxh7 Rh8 30. Bf5 Rxh2 31. Rg2 Rh8 32. Bg4 a5 33. f4 b5 34. fxe5 fxe5 35. Rf2 Rg8 36. Be2 b4 37. Rxf7 b3 38. Rf6 Rxg3 39. Ke1 Rg2 40. Rf8+ Kc7 41. Rf7+ Kd6 42. Rf3 Rxe2+ 43. Kd1 Nxf3 44. Kxe2 Nd4+ 45. Kf2 a4 46. Kg3 b2 47. Kf2 b1=Q 48. Kg3 Qxd3+ 49. Kg4 Qxe4+ 50. Kh3 a3 51. Kg3 a2 52. Kh2 a1=Q 53. Kg3 Qg1+ 54. Kh3 Qgg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. h3 Be6 7. Nc3 Qd6 8. Bf4 Qb4 9. O-O Nxd4 10. a3 Qc4 11. e3 Nb5 12. Nxb5 Qxb5 13. Qd4 Qc6 14. Rfc1 Qb6 15. Nf3 Ne4 16. Qxb6 cxb6 17. Nd4 Bd7 18. c4 e6 19. cxd5 exd5 20. Rc7 g5 21. Be5 Bd6 22. Bxd6 Nxd6 23. Bxd5 Bxh3 24. Nf3 Rf8 25. Nxg5 Rc8 26. Rcc1 Rxc1+ 27. Rxc1 Bf5 28. e4 f6 29. exf5 fxg5 30. g4 h6 31. Re1+ Kd7 32. Kg2 a5 33. Re6 h5 34. Rg6 hxg4 35. Be6+ Kc6 36. f6 Nf7 37. Bxg4 Ne5 38. Rxg5 Nxg4 39. Rxg4 Rxf6 40. f4 Rd6 41. Kh2 Rd5 42. a4 Rd4 43. Kg3 Rd3+ 44. Kh4 Rd2 45. b3 Rf2 46. Rg6+ Kc7 47. Kg5 Rf3 48. f5 Rxb3 49. f6 Rf3 50. Rg7+ Kc6 51. Re7 Rf1 52. f7 Rf2 53. Kg6 Rg2+ 54. Kf5 Rf2+ 55. Ke5 Rf1 56. Re6+ Kc7 57. Rf6 Re1+ 58. Kd4 Rd1+ 59. Kc4 Rd8 60. f8=Q Rxf8 61. Rxf8 Kd6 62. Rf6+ Kc7 63. Kb5 Kd7 64. Rf7+ Ke6 65. Rxb7 Kd5 66. Kxb6 Kd6 67. Rc7 Ke5 68. Kxa5 Kd4 69. Kb6 Kd5 70. a5 Ke5 71. a6 Kd6 72. a7 Ke5 73. a8=Q Kd4 74. Rd7+ Ke3 75. Qe8+ Kf4 76. Rf7+ Kg5 77. Qg8+ Kh5 78. Rh7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d6 5. d5 Ne5 6. e4 Bg4 7. Qa4+ Qd7 8. Qxd7+ Nfxd7 9. Nxe5 Nxe5 10. h3 Bh5 11. g4 Nxg4 12. hxg4 Bxg4 13. Be2 Bxe2 14. Kxe2 Bg7 15. Bh6 Bf6 16. Kd3 Kd7 17. Rag1 e6 18. Bg5 Bxc3 19. bxc3 h5 20. Bf6 Rhe8 21. Rb1 b6 22. Bd4 e5 23. Be3 a5 24. Rb5 f5 25. exf5 gxf5 26. Rxh5 f4 27. Bd2 Rh8 28. Rxh8 Rxh8 29. Rb2 a4 30. a3 Rh2 31. Ke2 Rh8 32. Rb4 Ra8 33. Kd3 Ke7 34. Rb1 Kf6 35. f3 Rh8 36. Rb4 Rh3 37. Ke4 Rh2 38. Bc1 Re2+ 39. Kd3 Rf2 40. Ke4 Re2+ 41. Kd3 Rf2 42. Rxa4 Rxf3+ 43. Kc2 Rf2+ 44. Kd3 Rf3+ 45. Kd2 Rf2+ 46. Ke1 Rc2 47. Bd2 f3 48. Ra7 f2+ 49. Kxf2 Rxd2+ 50. Ke3 Rc2 51. Kd3 Rg2 52. Rxc7 Rg3+ 53. Kd2 e4 54. Ra7 Ke5 55. Re7+ Kf5 56. Re6 Rg2+ 57. Ke3 Rg3+ 58. Kf2 Rxc3 59. Rxd6 Rc2+ 60. Ke3 Rxc4 61. Rxb6 Ra4 62. d6 Rxa3+ 63. Kf2 Rd3 64. Kf1 Ke5 65. Ke2 Rxd6 66. Rb7 Rd3 67. Rc7 Ra3 68. Re7+ Kd5 69. Rd7+ Ke6 70. Rd8 Rb3 71. Re8+ Kd5 72. Rd8+ Ke5 73. Re8+ Kf5 74. Rf8+ Kg5 75. Rg8+ Kf6 76. Rf8+ Ke7 77. Rf4 Kd6 78. Rxe4 Ra3 79. Rg4 Kd5 80. Rg5+ Kd4 81. Rg4+ Ke5 82. Kd2 Rb3 83. Rg7 Ke6 84. Kc2 Rf3 85. Kd2 Kf6 86. Rg4 Rh3 87. Re4 Kf5 88. Re3 Rh7 89. Re1 Rc7 90. Kd3 Rd7+ 91. Kc3 Rc7+ 92. Kd4 Rd7+ 93. Kc3 Rc7+ 94. Kd3 Rd7+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d5 5. cxd5 Nxd5 6. Nxd5 Qxd5 7. Bf4 e5 8. dxe5 Qe4 9. e3 Bb4+ 10. Nd2 O-O 11. a4 Rd8 12. b3 Bxd2+ 13. Qxd2 Rxd2 14. Kxd2 Qb4+ 15. Kc2 Bf5+ 16. Bd3 Bxd3+ 17. Kxd3 Qxb3+ 18. Ke2 Qb2+ 19. Kf3 Nxe5+ 20. Bxe5 Qxe5 21. Rab1 Re8 22. Ke2 Qe4 23. a5 Qxg2 24. Rhc1 Qg4+ 25. Kf1 Qe4 26. Rd1 c5 27. Rb2 Qh1+ 28. Ke2 Rxe3+ 29. Kd2 Qd5+ 30. Kxe3 Qxd1 31. Rd2 Qe1+ 32. Kd3 Qa1 33. Re2 Qa3+ 34. Kc2 Qxa5 35. Re8+ Kg7 36. Re7 Qa2+ 37. Kd1 Qxf2 38. Re2 Qf1+ 39. Kd2 Qf4+ 40. Kc3 c4 41. Rc2 a5 42. Kb2 Qe5+ 43. Ka2 a4 44. Kb1 c3 45. Ka1 Qe1+ 46. Ka2 Qe6+ 47. Kb1 Qb6+ 48. Ka1 Qb3 49. Re2 Qd1+ 50. Ka2 Qxe2+ 51. Ka3 Qc4 52. h3 Qb3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 Nf6 5. Qxf4 Bd6 6. Qg5 Rg8 7. Bb5 Nd4 8. Bd3 Ne6 9. Qf5 Nc5 10. Nb5 Nxd3+ 11. cxd3 Be7 12. Qf4 d6 13. Nf3 Bd7 14. Nc3 Kf8 15. O-O c5 16. e5 Nh5 17. Qe4 Qb8 18. g4 Bc6 19. Qe3 g6 20. exd6 Bxd6 21. gxh5 Bxh2+ 22. Kh1 gxh5 23. Ne4 Bxe4 24. dxe4 Bd6 25. Ng5 Rg6 26. Nxf7 b6 27. Nxd6+ Kg7 28. Qc3+ Kg8 29. Qc4+ Kg7 30. Nf5+ Kf6 31. Nh6+ Kg5 32. d4+ Kh4 33. Rf4+ Qxf4 34. Bxf4 cxd4 35. Qxd4 Rag8 36. Qf2+ Rg3 37. Nxg8 a5 38. Qxg3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 d5 5. Qxf4 Bd6 6. Qf2 Qe7 7. Nxd5 Qxe4+ 8. Ne3 Be6 9. Bd3 Qb4 10. Nf5 Be5 11. Nf3 Bxb2 12. Bxb2 Qxb2 13. O-O Qf6 14. N5d4 Nge7 15. Nxe6 fxe6 16. Qc5 O-O-O 17. Rad1 Rd5 18. Qc4 Kb8 19. Be4 Na5 20. Qa4 Qf4 21. Nd4 Qe5 22. Bxd5 Nxd5 23. Rde1 Qd6 24. Qxa5 b6 25. Qa4 e5 26. Rxe5 Nb4 27. Qxb4 c5 28. Nc6+ Qxc6 29. Qc3 Qc7 30. Rf4 Rd8 31. d3 Kb7 32. Rh4 h6 33. Rf4 Qd6 34. Rf7+ Rd7 35. Rf1 Kc7 36. Re4 Qd5 37. Qb3 a5 38. Rf8 Qxb3 39. axb3 Kc6 40. h4 Kd6 41. h5 Kd5 42. Rb8 Rd6 43. Rg4 Rf6 44. c4+ Ke5 45. Re8+ Kd6 46. Rxg7 Rf4 47. Rb8 Ke5 48. Rxb6 Kd4 49. Rxh6 Kc3 50. Ra6 a4 51. Rxa4 Kxb3 52. Ra5 Kb4 53. Rga7 Rf6 54. R7a6 Rf7 55. Ra3 Rf1+ 56. Kh2 Rh1+ 57. Kg3 Rh3+ 58. Kf4 Rf3+ 59. Kg5 Rf5+ 60. Kg6 Rg5+ 61. Kf6 Rf5+ 62. Ke7 Re5+ 63. Kf8 Rf5+ 64. Ke8 Rf8+ 65. Kd7 Rf7+ 66. Kc6 Rf6+ 67. Kc7 Rf7+ 68. Kd6 Rf6+ 69. Kd5 Rf5+ 70. Ke4 Rf4+ 71. Kxf4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. b3 Bb4 5. Nf3 O-O 6. Qe2 Bc5 7. Bb2 a6 8. Na4 Bd6 9. O-O b5 10. Bxf7+ Rxf7 11. Nc3 b4 12. Nd5 Bb7 13. Qd3 a5 14. Ne3 Ba6 15. Nc4 Qf8 16. Ng5 Bxc4 17. Qxc4 a4 18. bxa4 Rxa4 19. Qb3 Ra8 20. a4 Bc5 21. Nxf7 Qxf7 22. Rfe1 Ng4 23. h4 Bxf2+ 24. Kh1 Bxe1 25. Rxe1 Nf6 26. d3 Rf8 27. Rf1 Qxb3 28. cxb3 d6 29. Rc1 Na5 30. Rxc7 Nxb3 31. Rc4 Nc5 32. Bxe5 Ng4 33. Bd4 Rf1+ 34. Bg1 b3 35. Rb4 Nxd3 36. Rb8+ Kf7 37. g3 b2 38. Rb7+ Ke6 39. Kg2 b1=Q 40. Rxb1 Rxb1 41. Bf2 Ndxf2 42. a5 Ra1 43. Kf3 Rxa5 44. Ke2 Ra3 45. Ke1 Nxe4 46. Kd1 Rxg3 47. Ke1 Rh3 48. Ke2 d5 49. Kf1 d4 50. h5 d3 51. h6 Ne3+ 52. Kg1 d2 53. hxg7 d1=R# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. Nge2 Rb8 5. h4 Bb4 6. a3 Be7 7. Kf1 Kf8 8. b4 Ng4 9. f3 Nf6 10. Rg1 Bd6 11. Kf2 a6 12. d3 Qe7 13. b5 Bc5+ 14. Be3 Bxe3+ 15. Kxe3 axb5 16. Bxb5 Kg8 17. Kd2 Ra8 18. Qc1 Qc5 19. Qb2 Qf2 20. h5 Nd4 21. Raf1 Qh4 22. Nxd4 exd4 23. Ne2 Qxh5 24. Rc1 d5 25. exd5 Nxd5 26. Nxd4 Qg5+ 27. Ke1 Nc3 28. Kf1 Ra6 29. Re1 Re6 30. Qxc3 Rxe1+ 31. Qxe1 Qd8 32. Qe5 Bd7 33. Bxd7 Qxd7 34. Nb5 h5 35. Nxc7 Qa4 36. Qc5 b6 37. Qc3 Rh6 38. Nd5 h4 39. Kf2 Re6 40. Rh1 b5 41. Nc7 Rh6 42. Qb2 Kf8 43. Nxb5 Kg8 44. c4 Qa8 45. Qd4 g5 46. c5 Re6 47. Nc7 Qxa3 48. Ra1 Qb3 49. Nxe6 Qc2+ 50. Ke3 g4 51. Qg7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. Na3 a6 6. Be2 d5 7. d3 Be6 8. Ng5 Bd7 9. Bf3 h6 10. exd5 hxg5 11. dxc6 Nxc6 12. Re1 Qe7 13. Nc4 Qf6 14. Be3 Bxe3 15. Nxe3 O-O-O 16. Bxc6 Qxc6 17. Nc4 Qh6 18. Re3 Qxh2+ 19. Kf1 Qh1+ 20. Ke2 Bg4+ 21. Rf3 Qxg2 22. Nxe5 Bxf3+ 23. Nxf3 Rhe8+ 24. Kd2 g4 25. Ng1 Qxf2+ 26. Kc3 Qd4+ 27. Kb3 Rd6 28. Ka3 Qc5+ 29. Ka4 Qb5+ 30. Ka3 Qa5+ 31. Kb3 Rb6+ 32. Kc4 Qb4+ 33. Kd5 c6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. Nc3 Bg4 6. d3 Nf6 7. h3 Bxf3 8. Qxf3 Bb4 9. Be3 O-O 10. Rb1 Qd6 11. O-O Rfd8 12. Qf5 Bxc3 13. bxc3 Rab8 14. a4 b5 15. f4 g6 16. Qxe5 bxa4 17. Bc5 Qxe5 18. fxe5 Nd7 19. Rxb8 Rxb8 20. Ba7 Rb7 21. Be3 Rb2 22. Ra1 Rxc2 23. Rxa4 Rxc3 24. Bh6 Rxd3 25. Rxa6 Nb6 26. Ra7 Rd7 27. Rb7 Nc8 28. Be3 Ne7 29. Bh6 Nc8 30. Be3 Kg7 31. g4 h6 32. Kg2 g5 33. Kf3 Ne7 34. Rb8 Ng6 35. Re8 Rd3 36. e6 fxe6 37. Rc8 Rd7 38. Ra8 Kf6 39. Ra1 Ne5+ 40. Ke2 Kg7 41. Rb1 Kg6 42. Rb8 Nc4 43. Bc5 Kf6 44. Rb1 Rd2+ 45. Ke1 Rd3 46. Rb7 Nd6 47. Rxc7 Nxe4 48. Bb6 Rd6 49. Be3 e5 50. Rh7 Ke6 51. Rxh6+ Kd5 52. Rh5 Rg6 53. h4 gxh4 54. Rxh4 c5 55. Kf1 c4 56. Ke2 Rg7 57. Kd1 c3 58. Kc2 Rf7 59. Rh1 Rf3 60. Re1 Rg3 61. g5 Kc4 62. Kc1 Kd3 63. Bb6 Nd2 64. Bf2 Nb3+ 65. Kb1 Rxg5 66. Rh1 Rg2 67. Rh3+ Kc4 68. Rh4+ e4 69. Rxe4+ Kd3 70. Re3+ Kd2 71. Be1+ Kxe3 72. Bxc3 Ke4 73. Bh8 Nd4 74. Bf6 Kd5 75. Kc1 Nf3 76. Kb1 Ne5 77. Be7 Kd4 78. Bd8 Nd3 79. Bf6+ Ke4 80. Ba1 Rf2 81. Bc3 Kd5 82. Ba1 Rf1+ 83. Kc2 Nb4+ 84. Kb3 Rxa1 85. Kxb4 Rc1 86. Kb3 Kd4 87. Kb2 Re1 88. Kc2 Re2+ 89. Kb3 Re8 90. Kb4 Rb8+ 91. Ka5 Rb1 92. Ka6 Kc5 93. Ka7 Kc6 94. Ka8 Kc7 95. Ka7 Ra1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 a6 5. a4 h6 6. Qe2 Nf6 7. h4 Kf8 8. Bb3 d6 9. h5 Bg4 10. d3 Bxh5 11. Be3 Bxe3 12. Qxe3 Bxf3 13. Qxf3 Nd4 14. Qg3 d5 15. Qxe5 Nxb3 16. cxb3 a5 17. Nxd5 Nxd5 18. Qxd5 Qxd5 19. exd5 Re8+ 20. Kd2 Ke7 21. Rac1 Kd6 22. f4 Re7 23. Rhe1 Rhe8 24. Rxe7 Rxe7 25. Rh1 f5 26. Rh5 Rf7 27. d4 Kxd5 28. Kd3 Rf8 29. g3 c5 30. dxc5 Kxc5 31. Kc3 Rf6 32. Kc2 Kb4 33. g4 g6 34. Rxh6 fxg4 35. Rh7 b6 36. Rh6 Rc6+ 37. Kd3 Rd6+ 38. Kc2 g3 39. Rh3 Rc6+ 40. Kd3 g2 41. Rg3 Kxb3 42. Rxg2 Kxa4 43. Kd4 Kb3 44. Kd5 Rc5+ 45. Kd4 Rc4+ 46. Ke3 Rc6 47. Ke4 a4 48. Kd5 Rc5+ 49. Kd4 Rc4+ 50. Kd3 Rxf4 51. Rxg6 Kxb2 52. Rxb6+ Ka2 53. Rb7 a3 54. Ke2 Rf8 55. Kd3 Ka1 56. Ke3 a2 57. Kd4 Rd8+ 58. Ke3 Rd1 59. Ke4 Rb1 60. Ra7 Kb2 61. Rb7+ Kc3 62. Rc7+ Kb4 63. Ra7 a1=Q 64. Rxa1 Rxa1 65. Kd4 Rd1+ 66. Ke4 Kc4 67. Ke3 Re1+ 68. Kf4 Re8 69. Kf5 Re3 70. Kg4 Kd5 71. Kf4 Rb3 72. Kf5 Rf3+ 73. Kg4 Ke4 74. Kg5 Rf2 75. Kg6 Ke5 76. Kg7 Rf1 77. Kg6 Rd1 78. Kf7 Rd7+ 79. Kg6 Rb7 80. Kg5 Rg7+ 81. Kh4 Kf4 82. Kh5 Rg2 83. Kh6 Kf5 84. Kh7 Kf6 85. Kh8 Kf7 86. Kh7 Rh2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 b6 5. a3 a6 6. O-O Kf8 7. Re1 d6 8. Rb1 b5 9. Bf1 Nh6 10. b4 Ba7 11. Rb3 Rg8 12. Re2 Bb6 13. Nd5 Nd4 14. Nxd4 Bxd4 15. c3 Ba7 16. d4 Bg4 17. f3 Be6 18. g4 f5 19. Bxh6 gxh6 20. Rf2 c6 21. Qc1 f4 22. c4 cxd5 23. cxb5 Bxd4 24. bxa6 Bxf2+ 25. Kxf2 Qb6+ 26. Kg2 dxe4 27. Bc4 exf3+ 28. Rxf3 Rxg4+ 29. Rg3 Qc6+ 30. Kg1 Rxg3+ 31. hxg3 Bxc4 32. gxf4 Qxa6 33. Kh1 Bd5+ 34. Kg1 Qe2 35. Qf1 Qg4+ 36. Kf2 Rxa3 37. Qh1 Ra2+ 38. Ke3 Qe2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Nb4 5. a3 Na6 6. Nc3 Nc5 7. Nxe5 Bd6 8. Qd4 Bxe5 9. Qxe5+ Kf8 10. d6 cxd6 11. Qxd6+ Qe7 12. Qxe7+ Kxe7 13. Bg5 Kf8 14. Bxf6 gxf6 15. Bc4 Rg8 16. O-O d6 17. Rfd1 Bh3 18. g3 Rd8 19. b4 Ne6 20. Nb5 Ke7 21. Nxa7 Ng5 22. Nb5 Bg4 23. Rd5 Be6 24. Nd4 Rc8 25. Nxe6 fxe6 26. Rb5 Rxc4 27. Rxb7+ Kf8 28. Rd1 Nxe4 29. f3 Nxg3 30. hxg3 Rxg3+ 31. Kf2 Rg7 32. Rxg7 Rxc2+ 33. Ke3 Kxg7 34. Rxd6 h5 35. b5 h4 36. Rxe6 h3 37. Kf4 Rb2 38. a4 h2 39. Re1 Ra2 40. Kg3 f5 41. b6 f4+ 42. Kxf4 Rxa4+ 43. Kg3 Rb4 44. Rh1 Rxb6 45. Rxh2 Rb1 46. f4 Kf6 47. Kf3 Kf5 48. Rh5+ Ke6 49. Re5+ Kd6 50. Re2 Rb3+ 51. Kg4 Rb4 52. Kg5 Rb5+ 53. f5 Rd5 54. Kg6 Rd1 55. f6 Rg1+ 56. Kf7 Rf1 57. Kg7 Rc1 58. Rg2 Rc7+ 59. f7 Ke6 60. Re2+ Kd5 61. Kg8 Rxf7 62. Kxf7 Kd6 63. Kf6 Kd5 64. Rd2+ Ke4 65. Rd6 Kf4 66. Rd4+ Ke3 67. Ke5 Kf3 68. Rd3+ Ke2 69. Ke4 Kf2 70. Kf4 Ke2 71. Rd7 Kf2 72. Re7 Kg2 73. Re2+ Kf1 74. Kf3 Kg1 75. Rc2 Kh1 76. Kg3 Kg1 77. Rc1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Ne7 5. Nc3 a6 6. Bd3 d6 7. Qe2 c6 8. dxc6 Nxc6 9. O-O Qb6 10. Rb1 Qc7 11. Bc4 Be7 12. Be3 O-O 13. Rfd1 Be6 14. Nd5 Qd7 15. Nxe7+ Qxe7 16. Bg5 b5 17. Bd3 Qc7 18. Bxf6 gxf6 19. a3 Bg4 20. Qe3 Qa7 21. Qxa7 Rxa7 22. Be2 f5 23. Rxd6 fxe4 24. Rxc6 exf3 25. gxf3 Bf5 26. Kh1 Kh8 27. Rd1 Rb8 28. Rd5 Re8 29. b4 Raa8 30. Rcc5 Re6 31. Rxe5 Rd8 32. Rxf5 Rxe2 33. Kg1 Kg7 34. Rc6 Re6 35. Rfc5 Kf6 36. c4 bxc4 37. Rxc4 h5 38. a4 Rb8 39. Rxe6+ Kxe6 40. Rc6+ Ke5 41. Rxa6 Rxb4 42. a5 Rb1+ 43. Kg2 Ra1 44. Ra8 h4 45. a6 Kf4 46. Kh3 Ra2 47. a7 f5 48. Kxh4 Rxf2 49. h3 Ra2 50. Kh5 Kxf3 51. h4 f4 52. Kg6 Ra6+ 53. Kf5 Ra5+ 54. Kf6 Ra6+ 55. Ke5 Ra5+ 56. Kd4 Ra4+ 57. Kc5 Ra2 58. h5 Rc2+ 59. Kd6 Rd2+ 60. Ke7 Rc2 61. Kd8 Rd2+ 62. Ke8 Kg4 63. Ke7 Kh4 64. Rg8 Ra2 65. a8=Q Rxa8 66. Rxa8 Kxh5 67. Kd6 Kg4 68. Rg8+ Kh3 69. Rf8 Kg3 70. Ke5 Kf3 71. Rxf4+ Ke3 72. Rd4 Kf3 73. Rd3+ Kg4 74. Rb3 Kg5 75. Rg3+ Kh4 76. Rg2 Kh3 77. Rg5 Kh4 78. Kf4 Kh3 79. Kf3 Kh2 80. Rh5+ Kg1 81. Rh7 Kf1 82. Rh1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Ne5 6. Be3 Nxf3+ 7. Qxf3 Qb6 8. O-O-O Bd7 9. Kb1 O-O-O 10. Bc4 Bg4 11. Qf4 Bxd1 12. Rxd1 Qb4 13. Bb5 a6 14. Qf5+ Kb8 15. a3 Qa5 16. Bc4 g6 17. Qf4 Rc8 18. Re1 Qc7 19. Qf3 Bg7 20. Bf4 Rhd8 21. Bg5 h6 22. Bh4 Qa5 23. Qe2 Qb6 24. e5 Ng8 25. Bg3 dxe5 26. Bxe5+ Bxe5 27. Qxe5+ Qd6 28. h3 Qxe5 29. Rxe5 Rc7 30. g4 b5 31. Bf1 Nf6 32. Be2 c4 33. f4 Ka8 34. g5 hxg5 35. fxg5 Ne8 36. Bf3 Nd6 37. Ne2 Rh8 38. Bg4 Kb7 39. Nf4 c3 40. b3 Kb6 41. Ka2 a5 42. Nd3 a4 43. bxa4 bxa4 44. Re3 Nf5 45. Re4 Rd8 46. Bxf5 gxf5 47. Re5 Rcd7 48. Nf4 Kc7 49. Rxf5 Rb8 50. Nd3 f6 51. g6 Kd6 52. h4 e6 53. dxe6 Kxe6 54. Rf4 Rxd3 55. cxd3 Rb2+ 56. Ka1 Rg2 57. Kb1 Rxg6 58. Kc2 f5 59. Rxa4 Rg4 60. Ra6+ Ke5 61. h5 f4 62. Kxc3 f3 63. Ra5+ Ke6 64. Ra8 Kf7 65. Ra7+ Ke6 66. Kd2 Rg2+ 67. Ke3 f2 68. Ke2 Kd5 69. h6 Rg6 70. h7 Rf6 71. Kf1 Rf8 72. Ra5+ Kd4 73. Rh5 Rh8 74. Rh3 Kc3 75. Kxf2 Kb3 76. d4+ Kc4 77. Rh4 Rf8+ 78. Kg3 Rh8 79. a4 Kb4 80. d5+ Kc5 81. Rh5 Kb6 82. Rh6+ Kc5 83. d6 Kc6 84. a5 Kb7 85. Kf4 Kc6 86. a6 Kb6 87. d7+ Kc7 88. Rh4 Kxd7 89. a7 Kc6 90. Kf5 Kb7 91. Ra4 Ka8 92. Kg6 Rc8 93. Ra6 Rd8 94. Kg7 Rd7+ 95. Kh6 Rd8 96. Kg6 Rc8 97. Kf6 Rd8 98. Ra5 Rd6+ 99. Kg7 Rd7+ 100. Kg6 Rd8 101. Kh6 Rc8 102. Ra1 Rd8 103. Ra6 Rc8 104. Ra5 Rd8 105. Kg6 Rd6+ 106. Kg5 Rd8 107. Ra2 Rd5+ 108. Kg4 Rd4+ 109. Kf5 Rd5+ 110. Kg6 Rd6+ 111. Kg7 Rd7+ 112. Kh6 Rd6+ 113. Kh5 Rd5+ 114. Kh4 Rd8 115. Rg2 Kxa7 116. Rg8 Rd1 117. h8=Q Rh1+ 118. Kg5 Rxh8 119. Rxh8 Kb7 120. Kf4 Kb6 121. Ke5 Kc6 122. Rc8+ Kb7 123. Rc3 Kb6 124. Kd5 Kb5 125. Rb3+ Ka4 126. Rb6 Ka5 127. Kc5 Ka4 128. Kc4 Ka3 129. Rb7 Ka2 130. Kc3 Ka1 131. Kc2 Ka2 132. Ra7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Nb4 6. a3 Na6 7. Bc4 Nc7 8. Rb1 a5 9. Bg5 e5 10. O-O Qe7 11. Nb5 a4 12. Qd3 Nxb5 13. Bxb5+ Bd7 14. Be3 O-O-O 15. Bxd7+ Qxd7 16. Qc4 b5 17. Qd3 c4 18. Qe2 Kb8 19. Bb6 Rc8 20. Qe3 Qb7 21. Ng5 h6 22. Nf3 Ng4 23. Qc3 Qxb6 24. h3 Nf6 25. Rfe1 Qc5 26. Qe3 Qxe3 27. Rxe3 Be7 28. Rd1 h5 29. h4 Ng4 30. Rc3 Kc7 31. b3 axb3 32. cxb3 Kd7 33. Ng5 Bxg5 34. hxg5 f6 35. f3 Rh7 36. fxg4 hxg4 37. Rdc1 fxg5 38. bxc4 bxc4 39. Rxc4 Rxc4 40. Rxc4 g6 41. a4 Rh8 42. a5 Ra8 43. Ra4 g3 44. a6 Ra7 45. Kf1 Kc7 46. Rc4+ Kd7 47. Rc6 Rc7 48. Rb6 g4 49. Rb1 Ra7 50. Rb6 Rc7 51. Rb1 Ra7 52. Rb6 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 g5 5. dxc6 g4 6. Ne5 Bg7 7. cxd7+ Bxd7 8. Nxd7 Qxd7 9. Qxg4 Bd4 10. Nd2 Nf6 11. Qf4 Rg8 12. Nc4 Ng4 13. Nd6+ Ke7 14. f3 Qxd6 15. fxg4 Qxf4 16. Bxf4 Rxg4 17. g3 Bxb2 18. Rb1 Bc3+ 19. Kf2 b6 20. Bc4 e5 21. Kf3 Rg6 22. Be3 Bd4 23. Rhd1 Rag8 24. Ke2 Rg4 25. Rf1 Rf8 26. Bh6 Rgg8 27. Bxf8+ Rxf8 28. Rf3 f5 29. exf5 h5 30. Kd3 Kd6 31. Ke4 Rd8 32. c3 Rf8 33. cxd4 exd4 34. f6 d3 35. Rxd3+ Kc7 36. f7 a5 37. Rdb3 Kd8 38. Rxb6 Ke7 39. Rb8 h4 40. Rxf8 a4 41. Re8+ Kf6 42. f8=Q+ Kg6 43. Rb6+ Kh7 44. Rh6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 exd5 5. exd5 Nb4 6. Bc4 Nf6 7. O-O Bd6 8. c3 b5 9. Bb3 c4 10. cxb4 cxb3 11. Re1+ Kf8 12. Qxb3 Bb7 13. Nc3 a6 14. Bd2 Qb6 15. Bg5 Qa7 16. Bxf6 gxf6 17. a4 Qb6 18. a5 Qc7 19. Ne4 f5 20. Nxd6 Qxd6 21. Re5 Rb8 22. h4 Ra8 23. Rc1 h6 24. Rxf5 Rg8 25. Re1 Qg6 26. Rxf7+ Qxf7 27. Qe3 Rg7 28. Qxh6 Kg8 29. Ne5 Qxd5 30. f3 Qd4+ 31. Kh1 Qxb2 32. Ng6 Qxb4 33. Qh8+ Kf7 34. Ne5+ Ke6 35. Qh6+ Kf5 36. g4+ Qxg4 37. Nxg4 Bxf3+ 38. Kh2 Rxg4 39. Qh5+ Kf6 40. Qe5+ Kg6 41. h5+ Kh7 42. Qf5+ Kh8 43. Qxf3 Rag8 44. Qf6+ Kh7 45. Re7+ R8g7 46. Rxg7+ Rxg7 47. Kh3 Rg1 48. Qxa6 Rh1+ 49. Kg4 Rg1+ 50. Kf4 Rf1+ 51. Ke3 d5 52. Qg6+ Kh8 53. h6 Re1+ 54. Kd3 Re7 55. Qf6+ Kh7 56. Qxe7+ Kxh6 57. Qd7 b4 58. Qxd5 Kg6 59. Qe4+ Kh5 60. Qxb4 Kg5 61. a6 Kf5 62. a7 Ke6 63. a8=Q Kf5 64. Qae4+ Kg5 65. Qbe7+ Kh6 66. Q4h7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. Nf3 d5 5. e5 d4 6. exf6 dxc3 7. fxg7 cxd2+ 8. Qxd2 Bxg7 9. Qg5 Nd4 10. Nxd4 Bxd4 11. a4 Bd7 12. Bc4 Qa5+ 13. Bd2 Qb6 14. Qd5 e6 15. Qf3 Bc6 16. Bb5 Qxb5 17. axb5 Bxf3 18. O-O Bxb2 19. Ra2 Bd4 20. c4 Be2 21. Rc1 Kd7 22. Bf4 Bd3 23. Rd2 e5 24. Bxe5 Bxe5 25. Rxd3+ Bd4 26. Rf3 Rhf8 27. Rf5 Rad8 28. Rh5 Rh8 29. Re1 Rde8 30. Rd1 Kd6 31. Rh3 h5 32. Rh4 Re5 33. Rf4 f5 34. Rf1 Rg8 35. Rf3 Ra8 36. h4 Rg8 37. Kh2 Ra8 38. Rd1 Ke6 39. Kg2 Rd8 40. Ra3 Re2 41. Rxa7 Rxf2+ 42. Kh3 Rd7 43. Re1+ Kd6 44. Ra8 Rc2 45. Rf8 Rxc4 46. Rf1 Rb4 47. R1xf5 Rxb5 48. Rxh5 Rb2 49. g4 c4 50. Rf4 Be5 51. Rxe5 Kxe5 52. Rf5+ Ke4 53. h5 c3 54. Rf6 c2 55. Re6+ Kd3 56. Re1 Rb1 57. Rxb1 cxb1=Q 58. Kh2 Qb2+ 59. Kh3 Qf2 60. h6 Ke4 61. g5 Rd3+ 62. Kg4 Qf5+ 63. Kh4 Rh3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 e6 4. Nf3 Qb6 5. Bc4 Nf6 6. Kf1 Bd6 7. Kg1 Bc7 8. h3 a5 9. Qe2 Kf8 10. e5 d5 11. exd6 Bxd6 12. Rb1 Nd4 13. Qd3 e5 14. a4 Bf5 15. Qe3 Bxc2 16. Ra1 Qb4 17. Kg2 Nxf3 18. Nb5 Nh4+ 19. gxh4 Qxc4 20. Nxd6 Qd5+ 21. Qf3 Qxd6 22. Re1 Rb8 23. Qc3 Be4+ 24. f3 Nd5 25. Qxa5 Nf4+ 26. Kh2 Qe6 27. Kh1 Qxh3+ 28. Kg1 Qg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Bg5 Nc6 6. c4 Nxd4 7. c5 e5 8. Nf3 Nxf3+ 9. Qxf3 Qd4 10. Nxf6+ gxf6 11. Bb5+ c6 12. Bxc6+ bxc6 13. Qxc6+ Qd7 14. Qxa8 fxg5 15. Rd1 Qb7 16. Qxb7 Bxb7 17. Rc1 Bc6 18. O-O e4 19. Rfd1 Be7 20. b4 O-O 21. Rd4 Rb8 22. g4 a6 23. a4 Bf8 24. a5 Be7 25. Re1 Rb5 26. Re3 h6 27. Re2 Kg7 28. h3 Kf6 29. Red2 Ke5 30. Kh2 f5 31. Rd1 f4 32. Kg1 e3 33. R1d2 exd2 34. Rxd2 Rxb4 35. Rd1 Bxc5 36. Rc1 Rb5 37. Re1+ Be4 38. Kf1 f3 39. Kg1 Rb2 40. Rf1 Kf4 41. h4 gxh4 42. Kh2 Rxf2+ 43. Rxf2 Bxf2 44. g5 Bg3+ 45. Kg1 f2+ 46. Kf1 Bd3+ 47. Kg2 f1=Q# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ Bd7 5. Bxd7+ Qxd7 6. Nxe4 Nf6 7. Nc3 Qd8 8. Kf1 a6 9. Bg5 Nc6 10. Nf3 h6 11. Bh4 g5 12. Bg3 Bb4 13. Qd3 Rg8 14. Rb1 g4 15. Ne1 Nxd4 16. Bf4 Nf5 17. Kg1 Bxc3 18. Qxc3 Nd5 19. Qc4 Nd6 20. Bxd6 Qxd6 21. Nd3 O-O-O 22. Qd4 Qc6 23. Rc1 Ne7 24. Qf4 Nf5 25. b3 Rd4 26. Qd2 Rgd8 27. Qe1 f6 28. Ra1 e5 29. h3 Qxc2 30. hxg4 Rxg4 31. Nb4 Qc5 32. Rh5 Nh4 33. Rc1 Qb6 34. Kh1 Rxb4 35. f4 Ng6 36. fxe5 fxe5 37. Rxh6 Rg4 38. Rh7 Kb8 39. Qc3 Rf4 40. Re1 e4 41. a3 Rd3 42. Qc4 Rxb3 43. Rxe4 Rxe4 44. Qxe4 Rxa3 45. Qe8+ Ka7 46. Qe1 c5 47. Qf1 c4 48. Qc1 Ra2 49. Rh6 Re2 50. Qf1 Re6 51. Qc1 Qf2 52. Qg1 Re1 53. Qxe1 Qxe1+ 54. Kh2 Qe5+ 55. g3 c3 56. Kg2 Qd5+ 57. Kg1 c2 58. Kh2 Qd2+ 59. Kh3 Qxh6+ 60. Kg2 c1=Q 61. Kf3 Ne5+ 62. Ke4 Qce3+ 63. Kd5 Qc6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Qc7 4. Qh5 g6 5. Qf3 a5 6. b3 Be6 7. c4 c5 8. Qe3 cxd4 9. Qf4 Bh6 10. Qxd4 Nc6 11. Qc3 d4 12. Qb2 Bxc1 13. Qxc1 Qxe5+ 14. Kd1 Qc5 15. Bd3 Ra6 16. Ne2 Nf6 17. Nd2 O-O 18. Ke1 Ne5 19. Bb1 Rc6 20. Nf4 Qd6 21. Bd3 Rxc4 22. Bxc4 Qd5 23. Nxd5 Bxd5 24. Kf1 Rc8 25. Qb2 Nxc4 26. bxc4 Bxc4+ 27. Nxc4 Rxc4 28. Qxb7 e6 29. Qa8+ Kg7 30. Qxa5 Nd5 31. Rd1 Kf8 32. Qa7 Kg7 33. g3 h5 34. Rxd4 Rc2 35. Qa4 Rc5 36. Qb3 Kg8 37. Kg2 Nf6 38. a4 Kg7 39. Rhd1 g5 40. Qb4 Rc2 41. Rc4 Nd5 42. Qc5 Ra2 43. h3 Kg6 44. a5 f6 45. Re1 h4 46. gxh4 Nf4+ 47. Rxf4 gxf4 48. h5+ Kf7 49. Qc7+ Kg8 50. Qd8+ Kf7 51. Rb1 f3+ 52. Kg1 Ra1 53. Rxa1 Kg7 54. Rc1 f5 55. Rc7+ Kh6 56. Qf6+ Kxh5 57. Rh7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Nd7 5. Bd3 Bxd3 6. Qxd3 Qc7 7. Nf3 b5 8. a3 Qb8 9. Bf4 Nb6 10. Ng5 Nf6 11. Kf1 e6 12. Qh3 Nc4 13. Qf3 Nd7 14. Be3 Nxe3+ 15. fxe3 f6 16. Nxe6 h5 17. Nxf8 Kxf8 18. e6 Nb6 19. e4 Nc4 20. Ke2 dxe4 21. Qxe4 Qb7 22. Qf5 Qb6 23. b3 Qxd4 24. Qd3 Qg4+ 25. Kf1 Ne5 26. Qd6+ Kg8 27. Kf2 Qf4+ 28. Ke2 Qg4+ 29. Kf2 Qf4+ 30. Ke2 Qg4+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nc6 5. Nf3 Nf6 6. O-O Qg4 7. Ne5 Qe6 8. Nxc6 Nd7 9. Nb4 Qd6 10. Nb5 Nb8 11. Nxd6+ exd6 12. Nd5 Kd8 13. d4 Nc6 14. Re1 Be6 15. Bg5+ Be7 16. Nxe7 Nxe7 17. d5 b5 18. dxe6 fxe6 19. Bf3 h6 20. Bxa8 hxg5 21. Qg4 e5 22. Qxg5 g6 23. Be4 a5 24. Qf6 Rg8 25. Rad1 c6 26. Bxc6 Kc8 27. Qxe7 Rg7 28. Qxg7 g5 29. Qb7+ Kd8 30. Rxd6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Qg6 5. Nd5 Qd6 6. Bc4 Be6 7. Ne3 Nc6 8. Bxe6 fxe6 9. Nf3 Nf6 10. Nc4 Qd5 11. d3 b5 12. Ne3 Qd6 13. a4 O-O-O 14. axb5 Qb4+ 15. Bd2 Qxb5 16. Nc4 e5 17. Qe2 Nb4 18. Bxb4 Qxb4+ 19. Kf1 e4 20. dxe4 Qb7 21. e5 Ne4 22. e6 g6 23. Re1 Nf6 24. Kg1 Qc6 25. Ng5 Nd5 26. Nf7 Nf4 27. Qf1 Bg7 28. Nxh8 Bxh8 29. Re3 Nxe6 30. Qe2 Nd4 31. Qg4+ e6 32. b3 Bf6 33. Re4 Qd7 34. b4 Qb5 35. Nd2 Qa4 36. Nb3 Bh8 37. h4 Nxc2 38. Qxe6+ Kb8 39. Nc5 Qb5 40. Qe7 Kc8 41. Qxh7 Nxb4 42. Qxg6 Ba1 43. Qg4+ Kb8 44. Rxb4 Qb6 45. Nd7+ Rxd7 46. Rxb6+ axb6 47. Qxd7 Bc3 48. h5 Bf6 49. Qe8+ Ka7 50. Rh3 Kb7 51. Ra3 c5 52. Qf7+ Kc6 53. Qxf6+ Kb5 54. h6 Kb4 55. Qc3+ Kb5 56. h7 Kc6 57. h8=Q Kc7 58. Ra7+ Kc6 59. Qhf6+ Kb5 60. Qb3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 e6 4. a3 Qh4 5. Nf3 Qe4+ 6. Qe2 Qxe2+ 7. Bxe2 Nc6 8. c4 Nb6 9. Bg5 h6 10. Bf4 g5 11. Be3 g4 12. Nfd2 Bg7 13. h3 d6 14. exd6 cxd6 15. Ne4 Nxd4 16. Bxd4 Bxd4 17. Nbc3 Bxc3+ 18. Nxc3 gxh3 19. Rxh3 e5 20. Rh5 Be6 21. c5 dxc5 22. Rxe5 Nd7 23. Bb5 O-O-O 24. Bxd7+ Bxd7 25. Rxc5+ Bc6 26. Ne4 Rhe8 27. f3 Kb8 28. Rd1 Rg8 29. Rxd8+ Rxd8 30. Ke2 Kc7 31. Re5 b5 32. Re7+ Rd7 33. Re5 Rd5 34. Rxd5 Bxd5 35. g4 Bxe4 36. fxe4 a5 37. b4 a4 38. Kf2 Kd6 39. Kf3 Ke5 40. Ke3 f6 41. Kd3 Kf4 42. Kd4 Kxg4 43. Kc5 h5 44. Kd4 h4 45. Ke3 Kg3 46. Kd4 h3 47. Kc5 h2 48. Kxb5 h1=Q 49. Kxa4 Qd1+ 50. Ka5 Qd8+ 51. Ka4 Qd4 52. Kb3 Qd3+ 53. Ka4 Qxe4 54. Kb3 Qd3+ 55. Ka4 f5 56. b5 f4 57. b6 Qa6+ 58. Kb3 Qxb6+ 59. Ka4 Qc6+ 60. Kb3 f3 61. a4 f2 62. a5 f1=Q 63. Kb4 Qfb5+ 64. Ka3 Qc3+ 65. Ka2 Qcb2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 Nc6 4. c4 Nb6 5. c5 Nd5 6. Bc4 e6 7. Bxd5 exd5 8. Nc3 d6 9. exd6 cxd6 10. Be3 dxc5 11. dxc5 d4 12. Ne4 dxe3 13. Qxd8+ Kxd8 14. fxe3 Kc7 15. O-O-O f5 16. Nd6 Be6 17. Kb1 Rd8 18. Nb5+ Kc8 19. Rxd8+ Kxd8 20. Nd6 Kc7 21. Nf3 Bxd6 22. cxd6+ Kxd6 23. Nd4 Nb4 24. a3 Nd5 25. Rd1 a5 26. Rd3 Rc8 27. Rb3 b6 28. h3 a4 29. Rd3 g5 30. Nf3 h6 31. Rd4 g4 32. Nd2 b5 33. hxg4 fxg4 34. e4 Ke5 35. Rxd5+ Bxd5 36. exd5 Kxd5 37. Nf1 Re8 38. Ng3 Re1+ 39. Ka2 Ke5 40. Nh5 Rh1 41. Ng3 Rg1 42. Ne2 Rxg2 43. Nc3 g3 44. Nd1 Rh2 45. Nc3 Rd2 46. Nb1 Rf2 47. Nc3 g2 48. Nd1 Rf3 49. Nc3 g1=Q 50. Nxb5 Qg8+ 51. Kb1 Rf1+ 52. Kc2 Qb3+ 53. Kd2 Rf2+ 54. Ke1 Qe3+ 55. Kd1 Qd2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nc6 5. Qd2 Bd6 6. c5 Be7 7. Qg5 O-O 8. e3 Ne4 9. Nd1 Bxg5 10. Nc3 Nxc3 11. bxc3 a6 12. Bd3 Bf6 13. O-O Re8 14. Rb1 Qd7 15. Bd2 a5 16. c4 Nb4 17. Bxb4 axb4 18. Ne5 Bxe5 19. dxe5 Qc6 20. Rxb4 Rxa2 21. Bb1 Qxc5 22. Bxa2 Qxb4 23. cxd5 exd5 24. Bxd5 Rxe5 25. Bf3 Bf5 26. Ra1 Re8 27. h3 c5 28. g4 Be4 29. Kg2 Bxf3+ 30. Kxf3 Qe4+ 31. Ke2 Qg2 32. Rc1 Qxh3 33. Rc4 Ra8 34. Rxc5 Qxg4+ 35. f3 Qg2+ 36. Kd3 Qxf3 37. Kd2 Rd8+ 38. Kc2 Qxe3 39. Rc3 Qe2+ 40. Kb3 g5 41. Rc5 Qd1+ 42. Rc2 Rd2 43. Kb2 Rxc2+ 44. Ka3 Qa1+ 45. Kb3 Qb1+ 46. Ka3 Ra2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nc6 4. c5 b6 5. e3 Bb7 6. Bd3 Nb4 7. Qa4+ Nc6 8. Qb5 Qe7 9. e4 Nf6 10. e5 a6 11. Qa4 Nd7 12. cxb6 Nxb6 13. Qd1 Nxd4 14. Be3 Nc6 15. Nf3 Qb4 16. Qe2 Be7 17. a3 Qb3 18. g3 Rb8 19. h3 Nd7 20. Bxa6 Bxa6 21. Qxa6 Qxb2 22. Rc1 Ncxe5 23. Nxe5 Nxe5 24. Qa4+ c6 25. O-O Qxa3 26. Qf4 Bd6 27. Rc2 Rb3 28. Ra2 Rxc3 29. Rfa1 Qxa2 30. Rxa2 O-O 31. Kh2 Rc4 32. Bd4 Rxd4 33. Qe3 Rd3 34. Qe2 Rb8 35. f4 Nf3+ 36. Kg2 Rdb3 37. Qd1 e5 38. fxe5 Nxe5 39. Rc2 Rd3 40. Qe2 Rbb3 41. Qf2 d4 42. Ra2 Rxg3+ 43. Qxg3 Rxg3+ 44. Kxg3 g6 45. Ra8+ Kg7 46. Kf2 d3 47. Ke3 Bc5+ 48. Kd2 Bb4+ 49. Ke3 d2 50. Ke2 Nd3 51. Rb8 Bc3 52. h4 c5 53. Rd8 c4 54. Rc8 Nb2 55. Rd8 d1=Q+ 56. Rxd1 Nxd1 57. Kxd1 Bd4 58. Ke2 f5 59. Kd1 f4 60. Ke2 Be3 61. Ke1 f3 62. Kd1 c3 63. Kc2 f2 64. Kxc3 f1=Q 65. Kb4 Qf4+ 66. Kc3 Qxh4 67. Kd3 Qd4+ 68. Ke2 g5 69. Kf3 g4+ 70. Kg2 Qd5+ 71. Kg3 Qf3+ 72. Kh2 Qh3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. e4 Nd7 6. Ng5 Nb6 7. Nxe6 fxe6 8. Qh5+ g6 9. Rg1 gxh5 10. Be3 Bh6 11. Be2 Bxe3 12. Bxh5+ Kd7 13. fxe3 Nf6 14. Bf3 Rg8 15. Kd2 Qc7 16. e5 Nfd5 17. Be4 Rg5 18. Bxh7 Nxc3 19. h3 Ncd5 20. Be4 Rh8 21. Rgf1 Rh4 22. Bf3 Rf5 23. e4 Rf8 24. g3 Rxh3 25. exd5 cxd5 26. Be2 Rg8 27. Rf4 Rhxg3 28. Rc1 Na4 29. b3 Qa5+ 30. Kd1 Nb2+ 31. Kc2 Qxa2 32. b4 Rc3+ 33. Kd2 Nd3+ 34. Rc2 Qxc2+ 35. Ke3 Nxf4+ 36. Bd3 Qc1+ 37. Kf2 Rg2+ 38. Kf3 Rxd3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nbd2 Be6 5. e4 Nf6 6. e5 c3 7. bxc3 Nd5 8. c4 Nb4 9. Qb3 Qa5 10. Rb1 c5 11. Ng5 Bf5 12. Rb2 Bc8 13. Qe3 N8c6 14. a3 cxd4 15. Qf4 Qxa3 16. Qxf7+ Kd8 17. Qf3 Qxf3 18. Ndxf3 Ke8 19. Bd2 a5 20. c5 Nd5 21. Bb5 Bd7 22. e6 Bc8 23. Nxd4 Nb4 24. Nf7 Rg8 25. Ne5 Ra7 26. Rf1 h5 27. h4 g6 28. Bc3 Bg7 29. Bxb4 Bxe5 30. Nxc6 bxc6 31. Bxc6+ Kf8 32. Ra2 Rc7 33. f4 Bf6 34. Rxa5 Rxc6 35. Ra8 Rxe6+ 36. Kf2 Bd4+ 37. Kg3 Rc6 38. Rd1 e5 39. fxe5 Bxe5+ 40. Kf2 Ke7 41. Ra7+ Ke6 42. Ra3 Bb7 43. Rf3 Ra6 44. Rfd3 g5 45. g3 gxh4 46. gxh4 Rg4 47. Bd2 Rxh4 48. Re1 Rh2+ 49. Kf1 h4 50. Rde3 Rh1+ 51. Ke2 Rxe1+ 52. Bxe1 Ra2+ 53. Kd1 Ra1+ 54. Kc2 Ra4 55. Kb3 Rf4 56. Bc3 Bd5+ 57. Kb2 Re4 58. Rxe4 Bxe4 59. Kb3 h3 60. Bb2 Bxb2 61. Kxb2 h2 62. Kc3 h1=Q 63. Kd4 Bd5 64. Kc3 Qc1+ 65. Kd3 Qxc5 66. Ke2 Ke5 67. Kd2 Qf2+ 68. Kd3 Be4+ 69. Kc3 Qd4+ 70. Kb3 Qd3+ 71. Ka2 Qc2+ 72. Ka3 Qc3+ 73. Ka2 Qb4 74. Ka1 Qb1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nc6 4. d5 Na5 5. Qa4+ c6 6. Bd2 Bg4 7. Bxa5 Qxd5 8. Nc3 Qh5 9. Qb4 Rc8 10. Nd2 b6 11. Bxb6 e6 12. Qa5 axb6 13. Qa6 Rb8 14. e3 Ne7 15. Qa7 Rc8 16. Nxc4 Rd8 17. Qxb6 e5 18. Qc5 f6 19. Nd6+ Kd7 20. Bc4 Nc8 21. f3 Bf5 22. O-O-O Nxd6 23. g4 Bxg4 24. fxg4 Qxg4 25. Rhg1 Qf3 26. Rxd6+ Bxd6 27. Qa7+ Bc7 28. Rxg7+ Ke8 29. Qxc7 Qh1+ 30. Kc2 Qg2+ 31. Rxg2 Rd2+ 32. Rxd2 h5 33. Rd8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nc6 4. d5 Na5 5. Qa4+ c6 6. Bd2 Bd7 7. Ne5 f5 8. Bxa5 cxd5 9. Qa3 b6 10. Bb4 a5 11. Bd2 e6 12. Qg3 Nf6 13. Nc3 d4 14. Nxd7 Qxd7 15. Qf3 Ra6 16. Nb1 Ne4 17. e3 Qb5 18. a3 Qxb2 19. Bxc4 Qxa1 20. O-O Ra7 21. Rc1 Ng5 22. Qf4 Kd7 23. Bb5+ Ke7 24. Qb8 Rd7 25. Bxd7 Kxd7 26. exd4 Nf3+ 27. gxf3 Bc5 28. Qb7+ Ke8 29. dxc5 Qf6 30. Qc8+ Qd8 31. cxb6 Kf7 32. Rc7+ Kg6 33. b7 Qe8 34. b8=Q Kf6 35. Qb2+ e5 36. Qb6+ Qe6 37. Qbxe6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 d5 5. c5 Ne4 6. Qc2 Nxc3 7. Qxc3 Be7 8. h4 O-O 9. a4 h5 10. Bd2 Rb8 11. Qb3 a6 12. Bf4 b6 13. Qc3 bxc5 14. dxc5 Bf6 15. Be5 Nxe5 16. Qxe5 Bxe5 17. Nxe5 Rxb2 18. e3 Qe7 19. Nd3 Rb3 20. Rd1 Ra3 21. Be2 Rxa4 22. Bxh5 Re8 23. f4 a5 24. c6 Ba6 25. Ne5 Qb4+ 26. Kf2 Ra2+ 27. Kg3 g6 28. Bf3 Rb8 29. Nd7 Rd8 30. Rb1 Qc3 31. Rhc1 Qxe3 32. Re1 Qd4 33. Red1 Bd3 34. Nc5 Qf2+ 35. Kh3 Bf5+ 36. Kh2 Bxb1 37. Kh1 Bc2 38. Be2 Bxd1 39. h5 Rxe2 40. Nb7 Qxg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 Bb4 5. Qd3 Qe7 6. Bf4 d5 7. a3 Bxc3+ 8. Qxc3 Ne4 9. Qb3 Qf6 10. g3 Nxd4 11. Nxd4 Qxd4 12. g4 Qxf2+ 13. Kd1 Qxf4 14. Kc2 Nf2 15. Rg1 Qe4+ 16. Kc1 Nxg4 17. Bh3 Nf6 18. cxd5 Qf4+ 19. Kb1 Nxd5 20. Rxg7 Qxh2 21. Rg2 Qf4 22. Ka2 Ne3 23. Rg7 h5 24. Rag1 h4 25. Qb5+ Ke7 26. b3 b6 27. Qd3 e5 28. Bxc8 Raxc8 29. Qa6 Rhd8 30. Kb1 Qe4+ 31. Ka1 h3 32. Qa4 Qxa4 33. bxa4 h2 34. Rh1 Rh8 35. Rg3 Nf1 36. Rxf1 h1=Q 37. Rxh1 Rxh1+ 38. Kb2 c5 39. Kc3 Rh4 40. Kb3 c4+ 41. Kc3 Rh2 42. Re3 Ke6 43. Kd2 Rd8+ 44. Ke1 a6 45. Rc3 b5 46. axb5 axb5 47. a4 bxa4 48. Rxc4 a3 49. Ra4 Rh3 50. Ra6+ Rd6 51. Ra8 e4 52. Kf2 Rc3 53. Re8+ Kd5 54. Ra8 Ke5 55. Ra7 f5 56. Ra8 Rd2 57. Ra7 a2 58. Ra4 Rcc2 59. Kg3 f4+ 60. Kg4 Rd5 61. Ra7 Rxe2 62. Re7+ Kf6 63. Ra7 f3 64. Ra6+ Ke5 65. Ra8 f2 66. Rxa2 Rxa2 67. Kg5 f1=Q 68. Kh6 Qf6+ 69. Kh7 Rd7+ 70. Kg8 Rg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. Qb3 e6 6. Be3 Bg7 7. Bf4 Ne4 8. cxd5 exd5 9. Nxd5 Bg4 10. Nxc7+ Kf8 11. Qxb7 Nxd4 12. Qxe4 Rc8 13. Nxd4 Qxd4 14. Qxd4 Bxd4 15. Bh6+ Kg8 16. Nd5 Re8 17. Rd1 Bg7 18. f3 Bd7 19. Bg5 Ba4 20. b3 Bb5 21. Nf6+ Bxf6 22. Bxf6 h5 23. Bxh8 Kxh8 24. e4 Bc6 25. Rd6 Rc8 26. Ba6 Rc7 27. Kf2 Bd7 28. Bc4 Kg7 29. Rhd1 Bc6 30. h4 a5 31. Ke3 f6 32. a3 Kh8 33. Rxf6 Kg7 34. e5 a4 35. Bd3 axb3 36. Rxg6+ Kf8 37. Rc1 Re7 38. Rcxc6 Rxe5+ 39. Kd4 Ra5 40. Bc4 Rf5 41. Rg8+ Ke7 42. Re6+ Kd7 43. Rh6 Rf4+ 44. Ke3 Rf7 45. Bxf7 b2 46. Bc4 Ke7 47. Rg7+ Kf8 48. Rb7 Ke8 49. Rh8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. cxd5 Nxd5 6. Nb1 Be6 7. Qb3 Ndb4 8. Qa4 Bg7 9. a3 Bf8 10. axb4 Qd6 11. b5 Nb4 12. Bg5 Bf5 13. e4 b6 14. exf5 Nd5 15. fxg6 hxg6 16. Qc2 Bh6 17. Bd2 Bxd2+ 18. Nbxd2 Nb4 19. Qe4 Qd5 20. Ra4 f5 21. Qb1 Qd6 22. Bc4 Kf8 23. O-O Kg7 24. Re1 c5 25. Re6 Kf8 26. Rxd6 exd6 27. Ng5 d5 28. dxc5 bxc5 29. Ne6+ Kf7 30. Nxc5 Rhc8 31. Nb7 Kf6 32. Bb3 Rab8 33. Rxb4 Rxb7 34. Bxd5 Rbc7 35. Rc4 Rxc4 36. Bxc4 Rc7 37. Qd3 Ke7 38. Qg3 Rd7 39. Qxg6 f4 40. Qg5+ Ke8 41. Qxf4 Ke7 42. Qe3+ Kd8 43. h4 Re7 44. Be6 Ke8 45. Qh6 a6 46. Qh8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ne4 4. Qd4 Bb4+ 5. Nd2 Nxd2 6. Bxd2 Nc6 7. Qe3 Bxd2+ 8. Kxd2 O-O 9. c5 a5 10. Kc3 Rb8 11. Qe4 Qe7 12. Qd5 Nxe5 13. e4 Ng4 14. Qf5 d5 15. cxd6 Qxd6 16. Qxa5 Nxf2 17. Ba6 bxa6 18. b3 Nxh1 19. Nf3 Nf2 20. Qd5 Qb4+ 21. Kb2 Be6 22. Qg5 Bxb3 23. Qd2 Nd3+ 24. Qxd3 Bc4+ 25. Qb3 Bxb3 26. Nd2 Qxd2+ 27. Ka3 Qb4+ 28. Kb2 Ba4+ 29. Kc1 Qe1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Nc6 7. Nf3 d6 8. e4 Bg4 9. h3 Bxc3+ 10. Qxc3 Qxc3+ 11. bxc3 Bxf3 12. gxf3 Ne5 13. f4 Nd7 14. Rb1 Nc5 15. Be3 b6 16. Bg2 O-O 17. Ke2 Rfe8 18. e5 Rac8 19. Be4 Nxe4 20. Kd3 Nc5+ 21. Bxc5 dxc5 22. Rhd1 f6 23. Ke4 Kh7 24. Rb2 h5 25. h4 Rb8 26. a4 Rbc8 27. Kf5 g6+ 28. Kxf6 Rf8+ 29. Ke6 Rce8+ 30. Kd7 Rd8+ 31. Ke7 Rde8+ 32. Kd7 Rd8+ 33. Ke7 Rde8+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 e5 5. Bxc6 exd4 6. Qxd4 dxc6 7. Qc4 Nd5 8. Nf3 Bb4 9. Bd2 O-O 10. O-O-O Ba5 11. Kb1 Be6 12. Qc5 Bb6 13. Qa3 Bxf2 14. Bg5 Rc8 15. Bxd8 Rcxd8 16. Nd4 Bc8 17. Nxd5 Rxd5 18. e3 Re8 19. c4 Rxe3 20. Qa4 Rd8 21. Qc2 c5 22. Nxf5 Rf8 23. Nxe3 Bxe3 24. Rhf1 Rxf1 25. Rxf1 Bd7 26. Qe4 c6 27. Qxe3 g6 28. Qg5 Bf5+ 29. Rxf5 b6 30. Qd8+ Kg7 31. Qf8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 Rb8 5. Bf4 d6 6. Nh3 e5 7. dxe5 Be7 8. exf6 Bxf6 9. Qd3 Be6 10. a4 Nd4 11. Nb5 Nc6 12. Qe3 Kf7 13. Bxd6 cxd6 14. O-O-O Be7 15. Nxd6+ Bxd6 16. Ng5+ Qxg5 17. Qxg5 Rbd8 18. Bd5 g6 19. e4 fxe4 20. Bxe6+ Kxe6 21. Qd5+ Kf6 22. Qxe4 h6 23. Rd5 Kg7 24. Qd3 Be7 25. Re1 Rxd5 26. Qxd5 Rf8 27. Rxe7+ Nxe7 28. Qxb7 Rf7 29. Qxa7 Nf5 30. Qc5 Rd7 31. a5 Rd6 32. g4 Rf6 33. gxf5 Rxf5 34. Qd4+ Kh7 35. a6 Rf8 36. Qd7+ Kh8 37. a7 Ra8 38. Qb7 Rd8 39. Qe4 Rf8 40. Qe5+ Kg8 41. Qe6+ Kh7 42. Qe7+ Kg8 43. Qxf8+ Kxf8 44. a8=Q+ Kg7 45. Qb7+ Kf6 46. Qf3+ Ke5 47. Qe3+ Kf6 48. Qxh6 Kf5 49. h4 Ke5 50. Qxg6 Kf4 51. h5 Kf3 52. Qf5+ Ke2 53. h6 Ke1 54. h7 Kf1 55. h8=Q Ke2 56. Qhe5+ Kf1 57. Qh3+ Kxf2 58. Qee3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. d5 exf3 6. dxc6 b6 7. Bf4 dxc6 8. exf3 b5 9. Qxd8+ Kxd8 10. cxb5 Bb7 11. O-O-O+ Nd7 12. Bc4 Bc5 13. Ne4 Be7 14. bxc6 Bxc6 15. Bxf7 Rf8 16. Ng5 Kc8 17. Rhe1 Bxg5 18. Bxg5 Rxf7 19. h4 Kb7 20. Kb1 a6 21. h5 Rf5 22. Bc1 Rg8 23. Rh1 Nf6 24. Be3 Rxh5 25. Rxh5 Nxh5 26. Kc2 Nf6 27. Bd4 Rd8 28. b3 h5 29. Bxf6 Rxd1 30. Kxd1 gxf6 31. Ke2 Kb6 32. Ke3 Kc5 33. Kf4 Bd7 34. g3 Kb4 35. Ke3 c5 36. Ke4 Ka3 37. Kd5 Kxa2 38. Kxc5 Kxb3 39. Kd6 Bh3 40. Ke7 f5 41. Kf6 a5 42. g4 hxg4 43. fxg4 fxg4 44. Kg5 a4 45. Kh4 Bf1 46. Kg5 a3 47. Kxg4 a2 48. f4 a1=Q 49. Kf5 Qa5+ 50. Ke6 Bd3 51. Kd6 Kc3 52. Ke6 Qd8 53. Kf7 Qd6 54. f5 Bxf5 55. Kg7 Qe7+ 56. Kh6 Qf6+ 57. Kh5 Qg6+ 58. Kh4 Qg4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. d5 exf3 6. dxc6 fxg2 7. cxd7+ Qxd7 8. Qxd7+ Bxd7 9. Bxg2 O-O-O 10. Be3 Be6 11. Bxa7 Bxc4 12. Bh3+ Be6 13. Bxe6+ fxe6 14. Rg1 g6 15. Be3 Bb4 16. Rc1 Nd5 17. Bd2 Rhf8 18. Ne4 Rf4 19. Bxb4 Rxe4 20. Bc3 Nf4 21. Rc2 Nd3+ 22. Kf1 Nb4 23. Bxb4 Rxb4 24. f3 Rf4 25. a3 e5 26. Kf2 Rh4 27. Kg3 Rhd4 28. Kf2 e4 29. Rg4 exf3 30. Rxd4 Rxd4 31. Kxf3 Kd7 32. e4 b6 33. Ke3 Rd1 34. e5 Re1+ 35. Kf4 Rf1+ 36. Ke4 Re1+ 37. Kd4 c5+ 38. Kd5 Rd1+ 39. Kc4 Re1 40. Kd5 Rd1+ 41. Kc4 Re1 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Be3 Qb6 5. Qc1 d5 6. Nbd2 Ng4 7. Bf4 Nc6 8. h3 Nf6 9. cxd5 Nxd5 10. Nc4 Qd8 11. Bg5 Qc7 12. e4 cxd4 13. exd5 exd5 14. Ncd2 h6 15. Bh4 g5 16. Bg3 Qe7+ 17. Be2 d3 18. Qd1 Qxe2+ 19. Qxe2+ dxe2 20. Kxe2 Bg7 21. Kf1 O-O 22. Bd6 Re8 23. Ba3 Bf5 24. g4 Bd3+ 25. Kg2 Re6 26. Nb3 Bc2 27. Nc5 Re2 28. Nxb7 Rb8 29. Nd6 Bxb2 30. Bxb2 Rxb2 31. Rhe1 Rxe1 32. Rxe1 Rxa2 33. Re8+ Kg7 34. Rc8 Ne7 35. Rc7 Kf8 36. Ne5 Be4+ 37. Nxe4 dxe4 38. Nd7+ Kg7 39. Ne5 Ng6 40. Nxf7 Nf4+ 41. Kh1 Kg6 42. Nd6 Nxh3 43. Nxe4 Nxf2+ 44. Nxf2 Rxf2 45. Rxa7 Rf4 46. Ra6+ Kg7 47. Ra7+ Kf6 48. Ra6+ Ke5 49. Rxh6 Rxg4 50. Kh2 Rb4 51. Rh8 g4 52. Kg3 Rc4 53. Re8+ Kd6 54. Rg8 Rc1 55. Rxg4 Kd5 56. Kf2 Rc2+ 57. Ke3 Rc3+ 58. Kf4 Rc7 59. Ke3 Rb7 60. Rg5+ Kc4 61. Rg4+ Kd5 62. Rg5+ Kc4 63. Rg4+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Nc3 Nc6 5. d5 exd5 6. cxd5 Nb4 7. a3 Qa5 8. Bd2 Na6 9. e4 d6 10. Nb1 Nb4 11. Ng5 Be7 12. Nc3 Na6 13. Bd3 Bd7 14. Bf4 Nc7 15. Qb3 h6 16. Nf3 g5 17. Bc1 g4 18. Nd2 Qb6 19. Qa4 Bxa4 20. Nxa4 Qa5 21. Nc3 O-O-O 22. Nc4 Qa6 23. O-O Rh7 24. Ra2 Re8 25. Ra1 h5 26. Bd2 Bf8 27. e5 dxe5 28. Nxe5 Qb6 29. Nc4 Qb3 30. Bf4 Ncxd5 31. Bf5+ Re6 32. Nxd5 Nxd5 33. Bd6 Bg7 34. Rfc1 Bxb2 35. Nxb2 Nc3 36. Rc2 c4 37. Be5 Nd5 38. Nxc4 Rh6 39. Rd1 Nc7 40. Ne3 Qb6 41. Rxc7+ Qxc7 42. Bxe6+ fxe6 43. Bxc7 Kxc7 44. Rd4 e5 45. Rd5 Re6 46. f3 gxf3 47. gxf3 h4 48. Kg2 Kc6 49. a4 e4 50. Rf5 Re7 51. h3 b6 52. Kf2 Kd6 53. Rh5 Re8 54. Rxh4 exf3 55. Kxf3 a5 56. Rd4+ Kc5 57. Rc4+ Kd6 58. h4 Rh8 59. Rf4 Kc5 60. Ke2 Rh6 61. Rc4+ Kd6 62. Kd3 Rh5 63. Rd4+ Kc6 64. Nc4 Kc5 65. Nd6 Kc6 66. Ne4 b5 67. axb5+ Rxb5 68. Rc4+ Kb6 69. Ke3 Rh5 70. Nc3 Rf5 71. Rf4 Rh5 72. Rg4 Kc6 73. Rc4+ Kb6 74. Kd3 Rh8 75. Nd5+ Kb5 76. Nc7+ Kb6 77. Ne6 Rh7 78. Nc5 Rh5 79. Na4+ Kb5 80. Nc3+ Kb6 81. Rd4 Kc6 82. Ke3 Rh7 83. Rf4 Rh5 84. Rg4 Rh7 85. Rc4+ Kb6 86. Kd2 Rh5 87. Rf4 Kc5 88. Ne4+ Kc6 89. Nf6 Rh6 90. h5 Kd6 91. Ne8+ Kc5 92. Rf5+ Kb4 93. Nf6 a4 94. Kc2 Rh8 95. Rf4+ Ka5 96. Kc3 Rc8+ 97. Kb2 Rb8+ 98. Ka2 Rd8 99. h6 Rd2+ 100. Ka3 Rd3+ 101. Kb2 Rh3 102. h7 Rh2+ 103. Kc3 Rh3+ 104. Kc4 Kb6 105. Rf3 Rh1 106. Kd5 Rd1+ 107. Ke5 Re1+ 108. Kd6 Rh1 109. Rg3 Rh4 110. Rg8 a3 111. h8=Q Rxh8 112. Rxh8 Kb5 113. Nd5 Kc4 114. Rh4+ Kb3 115. Rh3+ Kb2 116. Nb4 a2 117. Rh2+ Kb3 118. Nxa2 Kc4 119. Ke5 Kb3 120. Kd4 Ka3 121. Kc3 Ka4 122. Rh5 Ka3 123. Ra5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 e5 4. d4 exd4 5. Qxd4 Nc6 6. Qe3 Nb4 7. Qe2 Bc5 8. Bf4 d6 9. a3 Nc6 10. Rd1 Bb6 11. c5 Bg4 12. f3 Nh5 13. Be3 Bxc5 14. Bxc5 Be6 15. Qb5 Qb8 16. Bb4 a5 17. Bxd6 cxd6 18. Qxh5 O-O 19. Nge2 a4 20. Nd5 Qc8 21. Nb6 Ra5 22. Qxa5 Nxa5 23. Nxc8 Rxc8 24. Nf4 Bc4 25. Rxd6 Bxf1 26. Rxf1 Nc4 27. Rd7 Na5 28. Nd5 Kf8 29. Nc3 Ke8 30. Rd3 Nc4 31. Rf2 Ne5 32. Rd5 f6 33. Nxa4 h5 34. f4 Ng4 35. Rfd2 h4 36. Rd7 Rc1+ 37. Ke2 Rg1 38. Nc5 b6 39. Ne6 Rxg2+ 40. Kf3 Rxd2 41. Rxd2 Nh6 42. Nxg7+ Ke7 43. Nf5+ Nxf5 44. exf5 h3 45. Rd5 Kf8 46. Rd6 Ke7 47. Rxb6 Kf7 48. Kg3 Ke7 49. Re6+ Kf7 50. b4 Kg7 51. b5 Kf7 52. b6 Kg8 53. b7 Kf8 54. b8=Q+ Kf7 55. Kxh3 Kg7 56. Re7+ Kh6 57. Qh8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 e5 4. Nf3 Nc6 5. d4 Bb4 6. d5 Bxc3+ 7. bxc3 Ne7 8. Nxe5 d6 9. Nf3 c5 10. dxc6 Nxc6 11. Bd3 Qe7 12. Bg5 O-O 13. Rb1 h6 14. Bxf6 Qxf6 15. Qc2 Re8 16. Qd2 a5 17. h3 Re7 18. Kf1 Be6 19. Kg1 Ne5 20. Nxe5 dxe5 21. Rb5 Rd8 22. Qe3 Qf4 23. Qxf4 exf4 24. Bf1 Rd1 25. e5 Rxf1+ 26. Kh2 Rxf2 27. Rxa5 f3 28. Rg1 Rd2 29. Kg3 fxg2 30. Rxg2 Rd3+ 31. Kf2 Rxh3 32. Rg3 Rxg3 33. Kxg3 Bxc4 34. Kf3 Re8 35. Ke4 g5 36. Ra4 b5 37. Ra6 h5 38. a4 Rc8 39. Rh6 Kg7 40. Rxh5 Kg6 41. Rh2 bxa4 42. Rf2 a3 43. Rf6+ Kh7 44. Rf2 a2 45. Rh2+ Kg6 46. Rh1 Bb3 47. Rf1 Rxc3 48. Rf6+ Kg7 49. Ra6 Rc4+ 50. Kd3 Ra4 51. Rxa4 Bxa4 52. e6 fxe6 53. Kc4 a1=Q 54. Kd3 Bb5+ 55. Kc2 g4 56. Kb3 g3 57. Kb4 g2 58. Kxb5 g1=Q 59. Kc6 Qa4+ 60. Kd6 Qgd4+ 61. Kc7 Qad7+ 62. Kb8 Q4a7# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. Nf3 e6 7. Nc3 Bd6 8. Bg5 h6 9. Be3 O-O 10. O-O Bf5 11. Nb5 Bb4 12. Bf4 Rc8 13. Bd6 cxd6 14. a3 Ba5 15. Nh4 Be4 16. Bxe4 dxe4 17. b4 a6 18. bxa5 axb5 19. Qd2 Qxa5 20. Qxa5 Nxa5 21. Rfb1 Rxc2 22. Rxb5 Nc6 23. e3 g5 24. Ng2 Rb8 25. Rab1 d5 26. R5b2 Rxb2 27. Rxb2 e5 28. dxe5 Nxe5 29. Rb6 Nf3+ 30. Kh1 Ng4 31. Rb2 Rc8 32. Nf4 Rc1+ 33. Kg2 Rg1+ 34. Kh3 Nf6 35. g4 gxf4 36. exf4 Rxg4 37. Rb1 Rh4+ 38. Kg2 Rxh2+ 39. Kf1 Rh1+ 40. Kg2 Rxb1 41. f5 Rg1+ 42. Kh3 Ng4 43. a4 Nxf2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. Bf4 h6 7. e4 Bxd1 8. Kxd1 dxe4 9. Be3 e5 10. Nf5 g6 11. Nh4 exd4 12. Bd2 Qd5 13. Re1 Ne5 14. Kc1 Kd8 15. h3 a6 16. Bf4 Bb4 17. Nd2 Nc4 18. Nxe4 Bxe1 19. Nxf6 Qb5 20. b3 Qh5 21. Nxh5 Na5 22. Nf6 g5 23. Nf3 Bc3 24. Bd2 Nxb3+ 25. axb3 Bxa1 26. Nh5 Rb8 27. Nf6 g4 28. Nxg4 h5 29. Ng5 hxg4 30. Nxf7+ Ke7 31. Nxh8 gxh3 32. Bg5+ Kd6 33. Nf7+ Ke6 34. Nd8+ Kf5 35. Bxh3+ Kxg5 36. Ne6+ Kf6 37. Nxc7 Ke5 38. Bg2 Rc8 39. Nd5 d3 40. Ne3 Rc7 41. Kb1 d2 42. Kxa1 b5 43. Kb2 Rd7 44. c3 d1=N+ 45. Nxd1 Rxd1 46. Kc2 Rg1 47. Bc6 Kd6 48. Be4 a5 49. Kb2 a4 50. Ka3 Ra1+ 51. Kb2 Rg1 52. Ka3 Ra1+ 53. Kb2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 e6 4. d4 Nc6 5. e4 d6 6. Qb3 d5 7. exd5 Ng4 8. dxc6 bxc6 9. h3 Nf6 10. Be3 Bd7 11. O-O-O Rb8 12. Qa4 Bb4 13. Rd3 O-O 14. Rd2 Bxc3 15. bxc3 Ne4 16. Rb2 Nxc3 17. Qc2 Rxb2 18. Kxb2 Nd5 19. cxd5 exd5 20. Ne5 Qc8 21. Qc5 Qb7+ 22. Kc3 Be6 23. Qxc6 Qb1 24. a4 Qa1+ 25. Kd2 Rb8 26. Qc1 Rb1 27. Qc2 Rb2 28. f4 Rxc2+ 29. Kxc2 Bf5+ 30. Kd2 Qxa4 31. Ke1 a5 32. Kf2 f6 33. Ng4 Qc2+ 34. Be2 Bd3 35. Re1 Kf7 36. Kf3 Bxe2+ 37. Rxe2 Qe4+ 38. Kg3 a4 39. Re1 a3 40. Ra1 h5 41. Rxa3 hxg4 42. hxg4 f5 43. gxf5 gxf5 44. Kf2 Qc2+ 45. Kf3 Ke6 46. Ra6+ c6 47. Ra7 Qb1 48. Rh7 Qf1+ 49. Kg3 Qe2 50. Bf2 Qg4+ 51. Kh2 Qxf4+ 52. Kg1 Qd2 53. g3 Qg5 54. Kf1 Qg6 55. Rh8 Qg7 56. Rh1 Kd6 57. Ke2 Qg4+ 58. Kd2 Qf3 59. Rh6+ Kc7 60. Rh7+ Kb6 61. Be3 Qg2+ 62. Kc3 Qxg3 63. Re7 f4 64. Kd2 Qh2+ 65. Kd3 Qa2 66. Re8 Qc4+ 67. Kd2 fxe3+ 68. Kxe3 Qc3+ 69. Kf4 Qxd4+ 70. Kf5 Qd3+ 71. Kf4 d4 72. Re5 Qf1+ 73. Ke4 d3 74. Ke3 Qe1+ 75. Kd4 Qa1+ 76. Kxd3 Qxe5 77. Kc4 Qf4+ 78. Kd3 c5 79. Kc2 Qe4+ 80. Kc3 Qe2 81. Kb3 c4+ 82. Kc3 Qd3+ 83. Kb2 Qd2+ 84. Kb1 c3 85. Ka1 Qb2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d5 5. c5 Ne4 6. Qc2 Bf5 7. Nxe4 dxe4 8. Ne5 e3 9. Qc4 exf2+ 10. Kxf2 Qxd4+ 11. Qxd4 Nxd4 12. e3 Nc2 13. Rb1 Nxe3 14. Bxe3 Bxb1 15. Bb5+ c6 16. Bxc6+ bxc6 17. Rxb1 Rc8 18. Rd1 f6 19. Nd3 e5 20. Kf3 Kf7 21. g4 h5 22. g5 Re8 23. Nb4 e4+ 24. Kg3 h4+ 25. Kg4 f5+ 26. Kf4 Rc8 27. Rd7+ Be7 28. Rxa7 Rhd8 29. Ra6 Rd6 30. a4 Re6 31. Nc2 Bd8 32. Bf2 Bc7+ 33. Ke3 f4+ 34. Kd4 e3 35. Bxh4 e2 36. Ne1 f3 37. Ra7 Rd8+ 38. Kc4 Re4+ 39. Kb3 Re7 40. Kc2 Rh8 41. Nxf3 Rxh4 42. Ne1 Rxh2 43. Ra6 Rh1 44. Rxc6 Rxe1 45. Rf6+ Kg7 46. c6 Rd1 47. Rxg6+ Kxg6 48. Kb3 e1=Q 49. Ka2 Qe6+ 50. b3 Qe2+ 51. Ka3 Bd6+ 52. b4 Rd3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 d5 5. Qxf4 Bd6 6. Qf2 d4 7. Nb5 Bb4 8. Qg3 Bc5 9. Nxc7+ Kf8 10. Nxa8 Bd6 11. Qb3 Qh4+ 12. Kd1 Qxe4 13. Nf3 Nf6 14. Bc4 Na5 15. Ng1 Nxb3 16. cxb3 Qxg2 17. Ne2 Qxh1+ 18. Kc2 Bf5+ 19. d3 Qxh2 20. Bd2 Qxe2 21. Rd1 Bf4 22. Kc1 Bg4 23. Rh1 Qxd2+ 24. Kb1 Ke7 25. b4 Bd1 26. Re1+ Qxe1 27. b3 Bf3+ 28. Kc2 Qc1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 d5 5. Qxf4 Bd6 6. Qf2 dxe4 7. Nxe4 Be6 8. Bd3 Bb4 9. Qf6 Nxf6 10. Rb1 Nxe4 11. Nf3 Nc5 12. Be2 Bf5 13. Kd1 O-O 14. a3 Ne4 15. Ke1 Bc5 16. d3 Nf2 17. Rf1 Ng4 18. Bg5 Qd5 19. Kd1 Ne3+ 20. Bxe3 Bxe3 21. b4 Rfe8 22. Re1 Qa2 23. Nd2 Nd4 24. Rc1 Bxd2 25. Kxd2 Nb3+ 26. Kd1 Nxc1 27. Kxc1 Qxa3+ 28. Kd1 Qxb4 29. Rf1 Bg4 30. Rf2 Qc3 31. h4 Qd4 32. Ke1 Qe3 33. Kd1 Qxf2 34. Kd2 Rxe2+ 35. Kc3 Rxc2+ 36. Kb3 Be6+ 37. Ka3 Qc5+ 38. Ka4 Ra2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. g3 h6 5. h4 Na5 6. Be2 Nc6 7. Bc4 Bc5 8. a3 Rh7 9. Ra2 d6 10. b4 Bd4 11. Qe2 a5 12. b5 Bg4 13. Nf3 Ne7 14. O-O Kf8 15. Ra1 Kg8 16. Bb2 a4 17. Rfd1 Rh8 18. d3 Qf8 19. Kg2 Bxf3+ 20. Qxf3 Qc8 21. Re1 Qd7 22. h5 Bc5 23. Nd5 Nexd5 24. exd5 Re8 25. Kg1 Qh3 26. Bc3 Ra8 27. Rac1 Bxa3 28. Rcd1 Rd8 29. Ra1 Bc5 30. Rxa4 Nxh5 31. Qg2 Qxg2+ 32. Kxg2 Kf8 33. Bb2 Rc8 34. Ba1 g5 35. Kf1 Ke7 36. Bc3 Rb8 37. Raa1 Kf6 38. Re4 Ra8 39. Rxa8 Rxa8 40. Bb3 Ke7 41. Kg2 Kd7 42. Rc4 Nf6 43. Rd4 Bxd4 44. Bb4 Ng4 45. f3 Ne3+ 46. Kh1 h5 47. c4 Ra1+ 48. Kh2 Rb1 49. Ba3 Rxb3 50. Bc1 Rxd3 51. g4 h4 52. Kg1 Rd1+ 53. Kf2 Nxc4+ 54. Kg2 Rxc1 55. Kh3 Rc2 56. f4 Bg1 57. fxg5 Rh2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. Nf3 Bb4 5. O-O O-O 6. Qe1 d6 7. d3 Nd4 8. Qd1 Bg4 9. Na4 d5 10. exd5 Nxf3+ 11. gxf3 Bh3 12. a3 Bxf1 13. axb4 Bh3 14. Nc3 a6 15. Bg5 Qd6 16. Ne4 Nxe4 17. fxe4 Qxb4 18. Bb3 Qd4 19. c3 Qb6 20. c4 h6 21. Bh4 f5 22. d6 Kh7 23. c5 Qc6 24. Bd5 Qxc5 25. d7 fxe4 26. Bxe4+ Kh8 27. Rc1 Qd4 28. Qb3 Qxd7 29. Bg3 Rab8 30. Bxe5 Be6 31. Qb4 Bd5 32. Bxc7 Rbc8 33. Qc3 Qg4+ 34. Kf1 Bxe4 35. dxe4 Qxe4 36. Kg1 Qg4+ 37. Kf1 Rf7 38. Qa3 Rfxc7 39. Rxc7 Rxc7 40. Qe3 Rc2 41. b3 Qd1+ 42. Kg2 Qd5+ 43. Kg3 b5 44. h4 Rb2 45. Kf4 Rxb3 46. Qe8+ Kh7 47. Qe4+ Qxe4+ 48. Kxe4 Rb4+ 49. Kf3 Rxh4 50. Ke2 b4 51. Kd2 Rh2 52. Kc2 Rxf2+ 53. Kb3 Rf4 54. Kc2 g5 55. Kd3 b3 56. Kc3 Rf3+ 57. Kb2 Rd3 58. Ka3 g4 59. Kb2 g3 60. Ka3 g2 61. Kb4 g1=Q 62. Ka4 b2 63. Ka5 b1=Q 64. Kxa6 Ra3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. Na3 a6 6. Be2 d5 7. d3 Be6 8. Ng5 Bd7 9. Bf3 Bc8 10. Qe1 Nd4 11. exd5 Bxa3 12. Qxe5 Nxf3+ 13. Nxf3 Bb4 14. Qxg7 Rg8 15. Qxh7 Bf5 16. Qh5 Qxd5 17. a3 Bd6 18. Be3 O-O-O 19. a4 Rh8 20. Qg5 Rdg8 21. Qxg8+ Rxg8 22. Kh1 Nc6 23. Rfe1 Bb4 24. Re2 Bg4 25. Ba7 Bxf3 26. d4 Bxg2+ 27. Kg1 Bh3# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 5. O-O O-O 6. Re1 Re8 7. Nd5 Nxd5 8. exd5 Nd4 9. Re4 f5 10. Rxd4 exd4 11. Nxd4 Qf6 12. c3 Bc5 13. Nb3 Bd6 14. d4 Qh4 15. g3 Qe4 16. Qh5 g6 17. Qd1 Qxd5 18. c4 Qe4 19. Kf1 Qh1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bb3 h6 5. Nc3 a5 6. h3 d6 7. Rb1 h5 8. Rf1 Ra6 9. a3 Ra8 10. Ra1 Nge7 11. Ng5 Nd4 12. Bxf7+ Kf8 13. f4 Nec6 14. Bxh5 Rxh5 15. Qxh5 Nxc2+ 16. Kd1 Qe8 17. fxe5+ Bf5 18. Rxf5+ Ke7 19. Nd5+ Kd8 20. Qxe8+ Kxe8 21. Nxc7+ Kd7 22. Rf7+ Ne7 23. Kxc2 Kxc7 24. Rxe7+ Kc6 25. exd6 Bxd6 26. Rxg7 Be5 27. Rf7 Rc8 28. Nf3 Kd6+ 29. Kb1 b5 30. d4 Bg3 31. Rg7 Bf2 32. Bf4+ Kc6 33. d5+ Kb6 34. d6 Rd8 35. h4 Bc5 36. d7 Bf8 37. Rf7 Bc5 38. Bg5 Rxd7 39. Rxd7 a4 40. h5 b4 41. axb4 Bxb4 42. h6 a3 43. h7 axb2 44. Kxb2 Kc6 45. Ne5+ Kb5 46. h8=Q Ba5 47. Qb8+ Bb6 48. Rd5+ Kb4 49. Bd2# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 Nf6 5. Nc3 Rg8 6. Qe2 b6 7. Be3 d6 8. O-O Bxe3 9. Qxe3 Bg4 10. h3 Bxf3 11. Qxf3 Nd4 12. Qd1 Qd7 13. Ne2 d5 14. exd5 Kf8 15. f4 Qd6 16. fxe5 Qxe5 17. Rf2 Nxd5 18. Nxd4 Re8 19. Qg4 h5 20. Qd7 Re7 21. Qd8+ Re8 22. Qxd5 Qxd5 23. Bxd5 f6 24. Ne6+ Rxe6 25. Bxe6 Rh8 26. Re1 Ke7 27. Bd5+ Kd6 28. Rf5 c5 29. Bf3 Kd7 30. Rd5+ Kc8 31. Re7 Rg8 32. Rxh5 g6 33. Rhh7 a5 34. Ra7 Rg7 35. Rh8+ Rg8 36. Rxg8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Bb4+ 5. c3 Bc5 6. dxc6 Nxe4 7. Qd5 Nxf2 8. Rg1 b6 9. Qxe5+ Kf8 10. Qe3 Bxe3 11. Bxe3 Ng4 12. Bg5 Qe8+ 13. Kd2 dxc6 14. Bd3 Ne5 15. Re1 Nxf3+ 16. gxf3 Qd7 17. Na3 Qh3 18. Bf4 Bf5 19. Bg3 Bxd3 20. Kxd3 Rd8+ 21. Ke3 Qe6+ 22. Kf2 Rd2+ 23. Kg1 Qh3 24. Bf2 Qxf3 25. Rf1 Qg4+ 26. Bg3 Rxb2 27. Rad1 Qg5 28. Rfe1 b5 29. Nb1 Rxa2 30. Rd7 a5 31. Re5 f5 32. Rxc7 g6 33. Rxc6 Qd8 34. Re1 Rg2+ 35. Kf1 Qd3+ 36. Kxg2 Qd5+ 37. Kg1 Qxc6 38. Be5 Rg8 39. Nd2 Kf7 40. Kf2 Re8 41. Nf3 a4 42. Ng5+ Kg8 43. Nf3 a3 44. Ra1 Rxe5 45. Nxe5 Qxc3 46. Rxa3 Qxa3 47. Nf3 f4 48. Kg2 Qa2+ 49. Kg1 Qe2 50. Ng5 Qg4+ 51. Kf2 Qxg5 52. Kf3 b4 53. Ke2 b3 54. Kd3 Qb5+ 55. Ke4 b2 56. Kf3 Qf1+ 57. Ke4 b1=Q+ 58. Kd5 Qfd1+ 59. Kc5 Qbc2+ 60. Kb4 Qd4+ 61. Kb5 Qca4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Qd3 Qe7 7. Nf5 Qxe4+ 8. Be3 Bxc3+ 9. bxc3 Rg8 10. Nd4 a5 11. Qxe4+ Nxe4 12. Nb5 Kd8 13. Bc4 Ne5 14. Bd5 Nf6 15. c4 d6 16. Bg5 c6 17. f4 cxd5 18. fxe5 Re8 19. O-O dxe5 20. cxd5 e4 21. Bxf6+ gxf6 22. Nd6 Re7 23. Rxf6 e3 24. Nxf7+ Ke8 25. Nd6+ Kd7 26. Nf5 Re5 27. Re1 e2 28. Rf7+ Kd8 29. Ng3 Rxd5 30. Nxe2 Rd2 31. Rxh7 Rxc2 32. a4 Rd2 33. g4 Ra6 34. g5 Re6 35. Kf1 Re5 36. Rh8+ Kd7 37. h4 b5 38. axb5 Rf5+ 39. Kg1 Re5 40. Kf2 Rxb5 41. g6 Rd6 42. g7 Rf5+ 43. Ke3 Bb7 44. Rd8+ Kxd8 45. g8=Q+ Ke7 46. Qg7+ Rf7 47. Qg5+ Kf8 48. Nf4 Re7+ 49. Kf2 Rd2+ 50. Re2 Rdxe2+ 51. Nxe2 a4 52. Nc3 Rf7+ 53. Ke3 Re7+ 54. Kd3 a3 55. Qa5 Rd7+ 56. Kc4 Ke8 57. Qxa3 Rc7+ 58. Kd3 Rd7+ 59. Kc2 Rg7 60. Qd6 Bc8 61. Qe5+ Re7 62. Qb8 Kd7 63. Nd5 Re2+ 64. Kb3 Ba6 65. Qa7+ Ke8 66. Qxa6 Re1 67. Qa4+ Kf7 68. Qf4+ Ke6 69. Nc7+ Kd7 70. Qd2+ Kxc7 71. Qxe1 Kd6 72. h5 Kd5 73. h6 Kc5 74. h7 Kd4 75. h8=Q+ Kd5 76. Qee5+ Kc6 77. Qc8+ Kb6 78. Qec5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Ne5 6. Be3 Qb6 7. Bb5+ Bd7 8. Bxd7+ Kxd7 9. b3 Qb4 10. Nxe5+ dxe5 11. Bd2 Kd8 12. Qe2 a5 13. Qd3 Qd4 14. Qe3 Ng4 15. Qe2 Nf6 16. O-O a4 17. bxa4 Kc8 18. Rab1 c4 19. Rb4 Kb8 20. Rfb1 Qa7 21. Rxb7+ Qxb7 22. Rxb7+ Kxb7 23. Qxc4 Rc8 24. Qb5+ Kc7 25. a5 e6 26. a6 exd5 27. Nxd5+ Nxd5 28. Ba5+ Nb6 29. Qxb6+ Kd7 30. Qb7+ Rc7 31. Qxc7+ Ke6 32. Qc8+ Kf6 33. Bd8+ Kg6 34. Qf5+ Kh6 35. Qg5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Nb4 6. a3 Na6 7. Bc4 e5 8. dxe6 Bd7 9. exd7+ Ke7 10. Ng5 Qxd7 11. Nxf7 Rg8 12. Nd5+ Ke8 13. Nxf6+ gxf6 14. Nxd6+ Bxd6 15. Bxg8 Rd8 16. Qh5+ Kf8 17. Bxh7 Be5 18. O-O b5 19. Bf5 Qf7 20. Bh6+ Ke7 21. Qxf7+ Kxf7 22. Rfd1 Re8 23. Rd7+ Re7 24. Rd8 Rc7 25. c3 Rc6 26. Rd7+ Kg8 27. Bh7+ Kh8 28. Bg7+ Kxh7 29. Bxf6+ Kh6 30. Bxe5 Re6 31. Bg7+ Kg6 32. a4 Nb8 33. Rxa7 Nc6 34. Rd7 bxa4 35. Rxa4 Nb8 36. Rb7 Rd6 37. Kf1 Rd7 38. Rxb8 Kxg7 39. f4 Kf7 40. Rc8 Rb7 41. Rxc5 Ke7 42. b4 Rd7 43. b5 Kf7 44. b6 Re7 45. Ra7 Ke8 46. b7 Kf7 47. b8=Q Rxa7 48. Qxa7+ Kg6 49. Rc6+ Kh5 50. Qc5+ Kg4 51. Qg5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 h5 5. dxc6 dxc6 6. Qxd8+ Kxd8 7. Bf4 Be7 8. Nc3 Bd7 9. Rd1 Kc8 10. Ne5 Be8 11. Nc4 Nf6 12. Nd6+ Bxd6 13. Bxd6 Nd7 14. Na4 c4 15. Be2 b5 16. Nc3 f6 17. b3 cxb3 18. axb3 Kd8 19. Kf1 a5 20. Ra1 g6 21. Rg1 e5 22. g3 h4 23. Bb4 hxg3 24. Rxg3 Rb8 25. Bd6 Ra8 26. b4 a4 27. Ra3 Ra7 28. Rg4 g5 29. Kg1 Bh5 30. Rg3 Bxe2 31. Nxe2 Kc8 32. Nc3 Rg8 33. Rg4 Rh8 34. Ne2 Kb7 35. h3 Raa8 36. Rgg3 Rh4 37. Nc3 Rah8 38. Kg2 Ra8 39. Rd3 Rh7 40. Kh1 g4 41. Ne2 Rc8 42. Kg1 c5 43. hxg4 cxb4 44. Bxb4 Rc4 45. Bc3 Rxe4 46. Ng3 Rxg4 47. Ra1 Nc5 48. Rd5 Kc6 49. Rad1 Ne4 50. R5d3 a3 51. Re1 Rh3 52. Kg2 Rhh4 53. Rxe4 Rxe4 54. Nxe4 Rxe4 55. Rf3 Rg4+ 56. Kf1 Rg6 57. Be1 a2 58. Rc3+ Kd5 59. Ra3 f5 60. Rxa2 f4 61. Ke2 e4 62. Rb2 Rb6 63. Rb4 Rc6 64. Rxb5+ Ke6 65. c3 Rc8 66. Rb4 Kf5 67. c4 Ra8 68. Rb5+ Ke6 69. Bc3 Ra3 70. Bb2 Ra2 71. Rb6+ Kd7 72. c5 Ra5 73. Bd4 Ra2+ 74. Ke1 f3 75. c6+ Kc7 76. Kd1 Ra4 77. Be3 Rc4 78. Kd2 Ra4 79. Kc2 Ra3 80. Rb4 Kxc6 81. Rxe4 Ra2+ 82. Kb3 Ra8 83. Rf4 Rh8 84. Rxf3 Kd6 85. Rf7 Re8 86. Kc4 Rc8+ 87. Kd3 Ke6 88. Rb7 Rd8+ 89. Ke4 Re8 90. f4 Kd6+ 91. Kf3 Rf8 92. Rb6+ Kd5 93. Rb5+ Kc4 94. Rc5+ Kd3 95. f5 Rf7 96. Kf4 Rh7 97. Rd5+ Kc4 98. Rd4+ Kc3 99. Rd1 Rf7 100. Rd6 Kc4 101. f6 Rh7 102. Ke4 Rf7 103. Rc6+ Kb5 104. Kd5 Rb7 105. Rc2 Rh7 106. Rb2+ Ka4 107. Rf2 Rh8 108. Kc4 Rh4+ 109. Bd4 Rh3 110. f7 Rd3 111. Kxd3 Kb5 112. f8=Q Kc6 113. Qh6+ Kd7 114. Rf7+ Kc8 115. Qf8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 e6 4. d5 exd5 5. exd5 Nb4 6. Be3 Nf6 7. Nc3 a5 8. a3 Na6 9. Rg1 Ng4 10. Bf4 Qf6 11. Bg5 Qd6 12. Nb5 Qg6 13. Qe2+ Qe6 14. dxe6 dxe6 15. O-O-O f6 16. Bd2 a4 17. h3 Nh6 18. Qe4 Nf5 19. Bd3 Be7 20. Bf4 e5 21. g4 exf4 22. gxf5 Kf8 23. Rde1 Be6 24. fxe6 Rb8 25. Qxa4 g5 26. Qb3 Kg8 27. Nc3 Nc7 28. Nd5 Nxd5 29. Qxd5 Kg7 30. Qb3 Rhd8 31. Qa4 Ra8 32. Qe4 Rh8 33. Qxb7 Rhe8 34. Bc4 h6 35. Qe4 Bd6 36. Rd1 Rad8 37. Bb5 Re7 38. Rd2 h5 39. Rdd1 Ra7 40. Rd5 Rc7 41. Kb1 Ra7 42. Rgd1 Rb8 43. Bd3 Kg8 44. Rxd6 g4 45. Qxf4 Rab7 46. hxg4 Rxb2+ 47. Ka1 h4 48. e7 R2b4 49. axb4 Ra8+ 50. Kb2 cxb4 51. Rd8+ Kg7 52. Rxa8 h3 53. e8=Q f5 54. Qg5+ Kh7 55. Bxf5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 e5 4. Rb1 Nf6 5. Bc4 a5 6. Ra1 Be7 7. Kf1 d6 8. d3 O-O 9. Kg2 Bd7 10. Nb5 Nb4 11. Nf3 Qb6 12. Nc3 Nc6 13. h3 Nd4 14. a3 Rfc8 15. Ng5 Ne6 16. Nxe6 fxe6 17. Qf3 Re8 18. g4 Kh8 19. g5 Ng8 20. Qg4 Rf8 21. Bxe6 c4 22. Rf1 Bxe6 23. Qxe6 cxd3 24. cxd3 Qa6 25. Be3 Bd8 26. Rad1 Ne7 27. f4 Bb6 28. fxe5 Ng6 29. d4 Nh4+ 30. Kh2 Rxf1 31. Qxd6 Nf3+ 32. Kg2 Bxd4 33. Qxa6 bxa6 34. Rxf1 Bxc3 35. bxc3 Nxe5 36. Bd4 Nd3 37. Rf5 a4 38. Kf1 Re8 39. Rf3 Nc1 40. e5 Kg8 41. c4 Rc8 42. e6 Nb3 43. Bc3 Rxc4 44. e7 Rc8 45. Bb4 Nd2+ 46. Bxd2 g6 47. Bb4 Kg7 48. Rf8 Rc1+ 49. Kf2 Rc4 50. e8=N# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. Bg2 e5 5. h4 h5 6. Kf1 c4 7. d3 cxd3 8. cxd3 Qb6 9. Qb3 Qxb3 10. axb3 Nd4 11. Ra5 d6 12. Be3 Nxb3 13. Ra3 Nc5 14. Nb5 Rb8 15. Nxa7 Ng4 16. Bxc5 dxc5 17. Nxc8 Rxc8 18. Rb3 c4 19. dxc4 Rxc4 20. Rxb7 Rc1+ 21. Ke2 Rc2+ 22. Kd3 Rxf2 23. Bh3 Be7 24. Bxg4 hxg4 25. Rb8+ Bd8 26. Ne2 Rf3+ 27. Kd2 O-O 28. Rb5 Bf6 29. Ra1 Rd8+ 30. Ke1 Re3 31. Ra4 Rd4 32. Rb8+ Kh7 33. Rba8 Rdxe4 34. Rxe4 Rxe4 35. Kd2 Kg6 36. Ra7 Rb4 37. Kc3 Rb8 38. b4 e4+ 39. Kc4 Be5 40. b5 f6 41. Kc5 Rd8 42. Ra4 Kf5 43. b6 Rd2 44. Nd4+ Kg6 45. b7 Rb2 46. Nb5 Kf5 47. Ra3 Rc2+ 48. Kb4 Rb2+ 49. Kc5 Rc2+ 50. Kb4 Rd2 51. Kc5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Bb5+ Bd7 5. Bxd7+ Qxd7 6. Nxe4 Nc6 7. Nf3 O-O-O 8. Bg5 Nxd4 9. Bxd8 Nxf3+ 10. Qxf3 Kxd8 11. Rd1 Bb4+ 12. Kf1 Bd6 13. Qc3 f5 14. Nc5 Qb5+ 15. Kg1 Nf6 16. Nxe6+ Ke7 17. Nxg7 Kf7 18. a4 Qe2 19. Re1 Qg4 20. Ne6 Rg8 21. g3 Qxa4 22. Qd3 Qb4 23. Kg2 Qxb2 24. Qxf5 Qc3 25. Rd1 a5 26. Rhe1 a4 27. Qe4 Nxe4 28. Rxe4 Qxc2 29. Rde1 a3 30. R1e2 Qc6 31. Nd4 Qd5 32. Nf3 c5 33. Rh4 Rg7 34. Rc2 Qb3 35. Rc1 Qb2 36. Ng5+ Rxg5 37. Rxh7+ Rg7 38. Rxg7+ Kxg7 39. Rd1 a2 40. Rxd6 a1=Q 41. h4 Qe2 42. Rd7+ Kf6 43. Rd6+ Ke7 44. Rf6 Qxf6 45. Kh3 Qf5+ 46. g4 Qexg4+ 47. Kh2 Qxf2+ 48. Kh1 Qfg1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nc6 5. Nf3 Nf6 6. Nxf6+ Qxf6 7. Bg5 Qf5 8. Bd3 Qg4 9. O-O Bd6 10. h3 Qh5 11. Qd2 O-O 12. Qc3 h6 13. Bd2 Bb4 14. Qc4 Bxd2 15. Nxd2 Qd5 16. Nb3 Bd7 17. Rfe1 Rfe8 18. Nc5 Red8 19. Qxd5 exd5 20. Nxb7 Rdc8 21. Nc5 Rd8 22. c3 a5 23. a4 Rab8 24. Bb5 Rb6 25. Nxd7 Rxd7 26. Re8+ Kh7 27. Rae1 Rd6 28. g4 g5 29. Kg2 Kg7 30. b3 Na7 31. c4 Nxb5 32. cxb5 c6 33. Ra8 cxb5 34. Rxa5 bxa4 35. bxa4 Rb4 36. Rd1 f5 37. Ra7+ Kf6 38. a5 Ra4 39. Rd3 f4 40. Kf3 Re6 41. Rd1 Ra3+ 42. Kg2 Re7 43. Ra8 Re6 44. Rd2 Ra4 45. f3 Kg7 46. Ra7+ Kf6 47. Kf2 Re7 48. Ra6+ Re6 49. Ra8 Kf7 50. Re2 Rxe2+ 51. Kxe2 Rxd4 52. Ra7+ Ke6 53. Ra6+ Ke5 54. Rxh6 Ra4 55. a6 Ra2+ 56. Kd1 Ra3 57. Rg6 Kd4 58. Rxg5 Rxa6 59. Rf5 Ke3 60. Rxd5 Kxf3 61. Ke1 Kg2 62. g5 Re6+ 63. Kd2 f3 64. Rf5 f2 65. h4 f1=Q 66. Rxf1 Kxf1 67. Kd3 Rg6 68. Ke3 Rg7 69. Kf4 Rh7 70. Kg4 Rb7 71. h5 Ke2 72. g6 Rb4+ 73. Kf5 Rb5+ 74. Kf4 Rb4+ 75. Kf5 Rb5+ 76. Kf4 Rb4+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Nd7 5. Nf3 e6 6. Bd3 Bb4 7. O-O Bxc3 8. bxc3 Qc7 9. Bg5 Kf8 10. Bxf5 exf5 11. a4 h6 12. Bh4 Re8 13. Rb1 Nb6 14. a5 Nc4 15. Rb4 Qxa5 16. Qd3 g5 17. Bg3 f4 18. Bxf4 gxf4 19. h3 b6 20. h4 Ne7 21. Rfb1 Rg8 22. Nd2 Qa2 23. Nxc4 dxc4 24. Qxc4 Qxc2 25. Ra1 Qe4 26. Qf1 Nc8 27. Rb2 a5 28. h5 f3 29. g3 Qg4 30. Qa6 Qxh5 31. Qd3 Rg6 32. Rab1 Ree6 33. Qa6 Qh3 34. Qf1 Qf5 35. Qc4 b5 36. Qa2 Qh3 37. Qa3+ Ne7 38. Qxe7+ Rxe7 39. Rxb5 Qg2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nc3 Nd7 5. Nf3 e6 6. Bd3 Bb4 7. O-O Qa5 8. Bxf5 exf5 9. Ne2 Ne7 10. c3 O-O 11. Qb3 c5 12. Bg5 Nc6 13. cxb4 cxb4 14. a3 Nb6 15. Rfc1 h6 16. h4 hxg5 17. Nxg5 bxa3 18. Rc2 a2 19. g3 f6 20. Nf3 Nb4 21. Rc5 Qa4 22. Qxa4 Nxa4 23. Rb5 a5 24. b3 Nb2 25. Nc3 N2d3 26. Nxa2 Nc2 27. Rd1 fxe5 28. dxe5 Ndb4 29. Nc3 f4 30. Nxd5 Nxd5 31. Rbxd5 fxg3 32. Kg2 gxf2 33. Kxf2 b6 34. e6 Rae8 35. Re5 Re7 36. Rd7 Rfe8 37. Rd6 b5 38. h5 Na3 39. Re4 Nb1 40. Rc6 Na3 41. Ke2 Nb1 42. Kd3 Na3 43. Ra6 b4 44. Re5 Kh7 45. Rexa5 Rc7 46. Ng5+ Kh6 47. Ne4 Rce7 48. Nd6 Rd8 49. Rd5 Kh7 50. Re5 g5 51. Ke4 Kg7 52. Nf5+ Kh7 53. Nxe7 Nb1 54. Nc6 Re8 55. Kd3 Kg7 56. Rxg5+ Kh6 57. Re5 Kg7 58. Ra7+ Kh6 59. Nxb4 Rd8+ 60. Nd5 Nc3 61. e7 Rxd5+ 62. Rxd5 Nxd5 63. e8=Q Kg5 64. Qg6+ Kf4 65. Ra4+ Nb4+ 66. Rxb4+ Kf3 67. Qg4+ Kf2 68. Rf4+ Ke1 69. Qg1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nc6 5. Nf3 Nf6 6. O-O Qf5 7. Bb5 e6 8. Nd4 Qc5 9. Nxc6 bxc6 10. d4 Qb6 11. Bc4 Bb7 12. Re1 Rd8 13. d5 Bc5 14. Qf3 cxd5 15. Bb5+ c6 16. Bd3 O-O 17. a3 Bd6 18. Bg5 Qxb2 19. Reb1 Qxc3 20. Bxh7+ Nxh7 21. Qxc3 Rb8 22. Be3 Nf6 23. Qc5 Bxc5 24. Bxc5 a5 25. Bxf8 Kxf8 26. Rb3 Ne8 27. Rb6 Nc7 28. Rab1 Nb5 29. h4 a4 30. c3 Ke7 31. Rb4 Kd7 32. Rf4 f5 33. c4 Kc7 34. Rxb7+ Rxb7 35. cxb5 cxb5 36. g4 Kd6 37. gxf5 Ke5 38. Rb4 Kxf5 39. f4 e5 40. fxe5 Kxe5 41. Kf2 d4 42. Ke2 Ke4 43. h5 Rb6 44. Rb1 Rb8 45. Rg1 Rh8 46. Rg5 b4 47. axb4 a3 48. Ra5 a2 49. Rxa2 Rxh5 50. Ra8 d3+ 51. Kd2 Rh2+ 52. Kc3 Rc2+ 53. Kb3 Re2 54. Kc3 Re3 55. Rd8 g5 56. b5 g4 57. b6 g3 58. b7 g2 59. Rg8 d2+ 60. Kxd2 Rb3 61. Rxg2 Rxb7 62. Rg4+ Kf5 63. Rg1 Rb3 64. Re1 Rg3 65. Re3 Rg6 66. Re1 Rd6+ 67. Kc3 Rc6+ 68. Kd4 Rd6+ 69. Kc3 Rd8 70. Re7 Kf6 71. Re2 Kf5 72. Re7 Kf6 73. Re2 Kf5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Qg6 5. Nd5 Qd6 6. Bc4 Be6 7. Ne3 Nc6 8. Bxe6 fxe6 9. Nf3 Nf6 10. Nc4 Qd5 11. d3 O-O-O 12. Be3 e5 13. Bg5 e4 14. Bxf6 exf3 15. Bxg7 fxg2 16. Qg4+ Kb8 17. Rg1 Rg8 18. Qxg2 Rxg7 19. Qxd5 Rxg1+ 20. Kd2 Rxa1 21. Qh5 Rxa2 22. Qxh7 b5 23. Ne3 e6 24. Kc3 Bb4+ 25. Kb3 Ra4 26. c3 Bd6 27. Qh5 Ne5 28. d4 Ra1 29. dxe5 Bc5 30. Qg4 Ra6 31. h4 Rd2 32. Qg8+ Kb7 33. Qg3 Rc6 34. h5 a5 35. Ka2 b4 36. Nc4 b3+ 37. Kxb3 a4+ 38. Kxa4 Ra6+ 39. Kb3 Rxf2 40. h6 Rf7 41. Qg6 Rf8 42. h7 Ra1 43. Qg8 Raa8 44. Qxe6 Rfd8 45. h8=R Rxh8 46. Qd5+ Kb8 47. Qxc5 Ra6 48. Qb5+ Ka7 49. Qd7 Kb8 50. e6 Ra1 51. e7 Re1 52. Qd8+ Rxd8 53. exd8=Q+ Kb7 54. Qd5+ Kb8 55. Na5 Kc8 56. Qf5+ Kd8 57. Nc6+ Ke8 58. Ne5 Ke7 59. Qf7+ Kd6 60. Qf6+ Kd5 61. c4+ Ke4 62. Qh4+ Kxe5 63. Qxe1+ Kd6 64. Qd1+ Kc5 65. Qh5+ Kd4 66. Qd5+ Ke3 67. Qe5+ Kf2 68. Qxc7 Kf3 69. c5 Ke4 70. c6 Kf5 71. Qd7+ Ke5 72. c7 Ke4 73. c8=Q Kf4 74. Qf5+ Ke3 75. Qc3+ Ke2 76. Qff3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 e6 4. a3 Nc6 5. Nf3 Be7 6. c4 Nb6 7. c5 Nd5 8. Bb5 Kf8 9. Bd2 d6 10. exd6 Bf6 11. Qa4 cxd6 12. Bxc6 bxc6 13. Qxc6 Rb8 14. cxd6 Rb6 15. Qc5 Rxd6 16. Nc3 Nxc3 17. bxc3 Kg8 18. Rb1 Rb6 19. O-O Be7 20. Qa5 Ba6 21. Rxb6 Qxb6 22. Qxb6 axb6 23. Rb1 b5 24. Bf4 f6 25. a4 e5 26. axb5 Bxb5 27. Bxe5 Be8 28. Bf4 g5 29. Rb7 Kf8 30. Be3 Bc6 31. Rb8+ Kg7 32. Rxh8 Kxh8 33. c4 g4 34. Nd2 f5 35. d5 Bb7 36. Bf4 Bf6 37. d6 Kg7 38. Nb3 Ba6 39. c5 Bb5 40. Be3 Kf7 41. Nd4 Bxd4 42. Bxd4 Ke6 43. f4 gxf3 44. gxf3 Kd5 45. Bf2 f4 46. h3 Bc6 47. Kf1 h5 48. h4 Ke6 49. Be1 Kd5 50. Bb4 Kc4 51. Ba3 Bb5 52. Kf2 Bc6 53. Ke2 Bd7 54. Bc1 Kxc5 55. Bxf4 Kd4 56. Kd2 Bf5 57. Bg5 Ke5 58. Be7 Kf4 59. Ke2 Ke5 60. Ke3 Be6 61. f4+ Kd5 62. Kf3 Bg4+ 63. Kg2 Ke6 64. Kf2 Kd5 65. Bf8 Bf5 66. Kg2 Ke4 67. Kg3 Kd5 68. Kf3 Bg4+ 69. Ke3 Bf5 70. Kd2 Ke4 71. Kc3 Be6 72. Bg7 Kxf4 73. Kd4 Kf5 74. Bh8 Bc8 75. Kc5 Kg4 76. Bf6 Kf5 77. Be7 Ke6 78. Kc6 Bd7+ 79. Kc7 Bb5 80. Bg5 Ba4 81. Be3 Be8 82. Bg1 Ba4 83. Bf2 Bd7 84. Be1 Bb5 85. Bc3 Ba4 86. Bb4 Bb5 87. Bd2 Ba4 88. Bc1 Bd7 89. Bh6 Bb5 90. Bg7 Ba4 91. Bc3 Be8 92. Bb2 Bb5 93. Bh8 Be8 94. Ba1 Bb5 95. Kb6 Bd3 96. Kc6 Bc2 97. Kc5 Bh7 98. Be5 Be4 99. Bg3 Bf3 100. Bf4 Be4 101. Bc1 Bb7 102. Kb6 Bc8 103. Kc6 Bd7+ 104. Kc5 Ba4 105. Bf4 Bd1 106. Be5 Bg4 107. Kd4 Bf3 108. Bg3 Bg2 109. Bh2 Bb7 110. Kc5 Bh1 111. Kb6 Kd7 112. Bf4 Ba8 113. Kc5 Ke6 114. Bd2 Be4 115. Bc3 Bc2 116. Be1 Bg6 117. Bf2 Be4 118. Be3 Bf3 119. Bh6 Ba8 120. Bg7 Kd7 121. Bc3 Be4 122. Bd4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 Nc6 4. c4 Nb6 5. c5 Nd5 6. Bc4 e6 7. Ne2 a6 8. Nbc3 Qe7 9. Nxd5 exd5 10. Bxd5 f6 11. exf6 Qxf6 12. Bf4 d6 13. Bxc6+ bxc6 14. Qd2 Be6 15. Bg5 Bd7 16. Bxf6 gxf6 17. Qb4 O-O-O 18. Qc4 Kb7 19. Rd1 d5 20. Qb3+ Ka7 21. Qg3 Rc8 22. Qf4 Rg8 23. O-O Be7 24. Rfe1 Rg4 25. Qf3 Re8 26. Nf4 a5 27. Re3 Rg7 28. Rde1 Kb7 29. Nxd5 Rxg2+ 30. Qxg2 cxd5 31. Qxd5+ Ka6 32. Qxd7 Rg8+ 33. Kh1 Bxc5 34. dxc5 h6 35. Re6+ Kb7 36. Rb6+ Ka8 37. Qc6+ Ka7 38. Qb7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nc6 4. cxd5 exd5 5. Nf3 Nf6 6. Qb3 Be7 7. e3 a6 8. g3 Qd6 9. a4 Na5 10. Qc2 Nc6 11. a5 Bg4 12. Ke2 Qb4 13. Ra4 Bxf3+ 14. Kxf3 Qd6 15. Qf5 g6 16. Qf4 Qxf4+ 17. Kxf4 Bb4 18. Bg2 O-O-O 19. Kg5 Bxc3 20. Kxf6 Bxa5 21. Kg7 Rhe8 22. Kxh7 Bb4 23. h4 Kb8 24. b3 Bc3 25. Ba3 a5 26. f3 Rxe3 27. Bc5 b6 28. h5 gxh5 29. Bxb6 cxb6 30. Rd1 b5 31. Ra3 b4 32. Ra2 Bxd4 33. Kh6 Rh8+ 34. Kg5 Rxb3 35. Kh4 Rc3 36. Rad2 Bf6+ 37. Kh3 d4 38. Rb1 h4 39. Ra1 b3 40. Rad1 hxg3+ 41. Kxg3 a4 42. Kg4 a3 43. Kf5 Be7 44. f4 Rc5+ 45. Kg4 Rg8+ 46. Kf3 b2 47. Rb1 Rc3+ 48. Ke4 Kc7 49. Rdxb2 Re3+ 50. Kf5 axb2 51. Rxb2 d3 52. Bxc6 Kxc6 53. Rb6+ Kd5 54. Rb2 Rh3 55. Rb5+ Bc5 56. Rb7 d2 57. Rb1 Bd4 58. Rb5+ Kc4 59. Rb1 Rh5+ 60. Ke4 f5+ 61. Kf3 Rh3+ 62. Ke2 Rh2+ 63. Kd1 Rg1+ 64. Kc2 d1=R# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 Nc6 5. a3 h6 6. a4 a6 7. Qd2 Bd6 8. c5 Be7 9. Qc2 e5 10. Be3 exd4 11. Nxd4 Nb4 12. Qb3 Bxc5 13. O-O-O Ng4 14. h3 Nxe3 15. fxe3 Qg5 16. Rd2 Kd8 17. e4 Qf5 18. exf5 a5 19. Nxd5 Bd7 20. e4 g6 21. Nxb4 Bxb4 22. Rd1 Re8 23. Qxf7 Rf8 24. Nc6+ bxc6 25. Qxd7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. Ng5 Bg4 6. h3 Bh5 7. Nf3 Nf6 8. e4 e5 9. g4 exd4 10. Nxd4 Na6 11. gxh5 Bc5 12. Nf5 Bxf2+ 13. Kxf2 Nxe4+ 14. Ke3 Nxc3 15. Qxd8+ Rxd8 16. bxc3 g6 17. Ng7+ Kf8 18. h6 b5 19. a4 Nb8 20. Be2 a6 21. Rd1 Rd7 22. Bg4 f6 23. Bxd7 b4 24. Be6 Ke7 25. Bxc4 c5 26. Rb1 Nc6 27. Bxa6 Rb8 28. cxb4 Nxb4 29. Bb5 Rb7 30. Kf2 g5 31. Ba3 Ra7 32. Bc4 f5 33. Re1+ Kd8 34. Rbd1+ Kc7 35. Re7+ Kb6 36. Rd6+ Nc6 37. Rxc6+ Kxc6 38. Rxa7 g4 39. hxg4 fxg4 40. Ne8 Kb6 41. Rxh7 g3+ 42. Kxg3 Kc6 43. Rc7+ Kb6 44. Bxc5+ Ka5 45. Ra7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. Nc3 Be6 5. e4 Nd7 6. Ng5 b5 7. Nxe6 fxe6 8. Qg4 b4 9. Nd1 Ndf6 10. Qxe6 Qd6 11. Bxc4 Qxe6 12. Bxe6 Nxe4 13. a3 bxa3 14. Rxa3 Ngf6 15. Nc3 Nxc3 16. Rxc3 Rd8 17. Rxc6 Rxd4 18. Be3 Rd6 19. Rc8+ Rd8 20. Rxd8+ Kxd8 21. O-O Kc7 22. Ra1 Kd6 23. Bc4 g6 24. Ra6+ Kc7 25. Bd4 Bg7 26. Rxa7+ Kd6 27. Ra6+ Kc7 28. b4 Re8 29. Bb5 Rb8 30. Be5+ Kc8 31. Rc6+ Kb7 32. Rc7+ Kb6 33. Rxe7 Bf8 34. Re6+ Kxb5 35. Bxb8 Ng4 36. Re4 Nh6 37. Bf4 Nf7 38. Rd4 g5 39. Bd2 h6 40. Rd5+ Kc4 41. Rf5 Bxb4 42. Bxb4 Kxb4 43. Rxf7 Kc5 44. Rh7 Kd4 45. Rxh6 Ke4 46. f3+ Ke5 47. Rc6 Kf4 48. Rc5 g4 49. Rc4+ Kf5 50. fxg4+ Ke5 51. g5 Ke6 52. g6 Kf6 53. Rg4 Kf5 54. Rg3 Ke4 55. g7 Ke5 56. g8=Q Kd4 57. Qd8+ Ke5 58. Re3+ Kf4 59. Re6 Kg4 60. Qd4+ Kf5 61. Qd5+ Kf4 62. Re4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. e3 Be6 5. Qc2 Nc6 6. Bd2 h5 7. Nc3 a6 8. Be2 Ra7 9. Ng5 Bd5 10. O-O e6 11. Nf3 Nb4 12. Qb1 Bd6 13. e4 Bc6 14. Bxc4 a5 15. a3 Na6 16. e5 Bxf3 17. exd6 Bc6 18. Nb5 Bxb5 19. Bxb5+ Kf8 20. d7 c6 21. Bc4 b5 22. Bxa5 Qxa5 23. Qe1 Qb6 24. Bb3 Rxd7 25. Qe2 Ke7 26. Rfd1 Ra8 27. Rd3 Nb4 28. Rdd1 Nbd5 29. Qf3 Nc7 30. Rd3 b4 31. Qf4 Nb5 32. d5 bxa3 33. bxa3 cxd5 34. Qb4+ Rd6 35. a4 Nc7 36. Qxb6 Rxb6 37. Rc1 Kd6 38. Rdc3 g5 39. Bd1 Rb7 40. Rc5 Kd7 41. Bc2 h4 42. Rd1 Rb4 43. h3 Kd6 44. Rc3 d4 45. Ra3 Ra5 46. Rc3 Ncd5 47. Rc8 e5 48. Rc1 Nd7 49. Rg8 Nf4 50. Kh2 d3 51. Rd1 Rd5 52. Bb1 e4 53. Ba2 Rc5 54. Bxf7 Rxa4 55. Kg1 Ke7 56. Bb3 Rb4 57. Rg7+ Kd6 58. Bf7 Rb2 59. Bg6 Ne2+ 60. Kf1 Nc3 61. Ra1 Ra5 62. Rd1 Nxd1 63. Re7 Ne3+ 64. Kg1 Ra1+ 65. Kh2 Nf1+ 66. Kg1 Ng3+ 67. Kh2 Rh1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Nc6 4. d5 Nb8 5. e4 c6 6. Nc3 Nf6 7. d6 exd6 8. Bxc4 Na6 9. Qd4 Bg4 10. Bg5 Nc5 11. Nb1 Ncxe4 12. Bf4 Qa5+ 13. Bd2 Qf5 14. Be2 Nxd2 15. Nbxd2 Qd5 16. Qxd5 cxd5 17. O-O Be7 18. Rfe1 Rc8 19. Bd3 Rc7 20. h3 Bd7 21. a3 h5 22. Rad1 Kf8 23. Nb3 Rc8 24. Nfd4 h4 25. Nf5 Re8 26. Nbd4 g6 27. Nxe7 Rxe7 28. f4 Rxe1+ 29. Rxe1 Kg7 30. f5 Rc8 31. fxg6 fxg6 32. Nf3 Rh8 33. Kf2 a5 34. Re7+ Kf8 35. Re1 Bf5 36. Bxf5 gxf5 37. Nd4 Rh5 38. Kf3 Nd7 39. Ne6+ Ke7 40. Nf4+ Ne5+ 41. Rxe5+ dxe5 42. Nxh5 Kf7 43. g3 Kg6 44. Nf4+ exf4 45. gxh4 d4 46. Kxf4 Kh5 47. b4 axb4 48. axb4 b5 49. Kf3 Kxh4 50. Kf4 Kxh3 51. Kf3 d3 52. Kf2 f4 53. Kf3 d2 54. Ke2 f3+ 55. Kxd2 f2 56. Ke2 Kg2 57. Ke3 f1=Q 58. Kd4 Qc4+ 59. Ke5 Qxb4 60. Kf5 Qb1+ 61. Ke5 b4 62. Ke6 b3 63. Ke5 b2 64. Kf6 Qf1+ 65. Ke5 b1=Q 66. Kd4 Qf4+ 67. Kd5 Qb7+ 68. Kc5 Qfb4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. Nc3 d5 5. a3 Rb8 6. cxd5 exd5 7. e3 Bd6 8. Qb3 Na5 9. Nd1 Nxb3 10. Rb1 Bf5 11. Bb5+ c6 12. Ba4 Nxd4 13. exd4 Bxb1 14. Nc3 Bf5 15. Bb3 Qb6 16. Ba2 Bg4 17. Nh4 h6 18. h3 g5 19. hxg4 gxh4 20. Ne2 Nxg4 21. Rxh4 h5 22. Rh3 Kd7 23. Rf3 f6 24. Rb3 Qa6 25. Bb1 Rhe8 26. Bf5+ Kc7 27. Rd3 Qc4 28. Rd1 Qxe2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Bb4+ 4. Bd2 Bxd2+ 5. Nbxd2 Nc6 6. e4 O-O 7. Qb3 d6 8. e5 Bd7 9. exf6 Qxf6 10. Ne4 Qg6 11. Ng3 Qf6 12. Qe3 Nb4 13. Qc3 a5 14. Ne4 Qf5 15. Ng3 Qg6 16. Kd2 Rfe8 17. Bd3 Qh6+ 18. Ke1 Bc6 19. Be4 d5 20. Bd3 Nxd3+ 21. Qxd3 dxc4 22. Qxc4 Bxf3 23. gxf3 e5 24. d5 Qb6 25. Rc1 Rad8 26. Rc2 Re7 27. Qc5 Qxc5 28. Rxc5 b6 29. Rb5 Red7 30. Nf5 g6 31. Ne3 f5 32. Ke2 f4 33. Ng4 Re7 34. Nf6+ Kg7 35. Ne4 h5 36. Rc1 Rf7 37. a4 h4 38. Rc6 Re7 39. Re6 Rde8 40. Rxe7+ Rxe7 41. d6 cxd6 42. Nxd6 Re6 43. Rxb6 Kf6 44. Ne4+ Kf5 45. Rxe6 Kxe6 46. Nc5+ Kd5 47. Nb7 Kc4 48. Nxa5+ Kc5 49. b3 g5 50. Nc4 h3 51. Nxe5 Kd4 52. Nf7 g4 53. fxg4 Kc5 54. a5 Kc6 55. g5 Kd5 56. a6 Ke4 57. f3+ Kf5 58. a7 Kg6 59. Nd6 Kxg5 60. a8=Q Kf6 61. Qe8 Kg7 62. Qf7+ Kh6 63. b4 Kg5 64. Qg7+ Kh5 65. Qh7+ Kg5 66. Ne4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. cxd5 Nxd5 6. Nb1 Be6 7. Bd2 h5 8. Na3 Bg7 9. e4 f5 10. exd5 Qxd5 11. Bc4 Qe4+ 12. Be3 O-O-O 13. Bxe6+ Qxe6 14. O-O Kb8 15. Qa4 Rd5 16. Rac1 f4 17. Bxf4 Be5 18. Bxe5 Nxe5 19. dxe5 a6 20. Nc4 Rhd8 21. Qb3 Rb5 22. Qc2 Qf5 23. Rfd1 Rxd1+ 24. Qxd1 Qf8 25. Qd7 Rc5 26. Qd3 Qf7 27. Nd4 Qf4 28. Rd1 Rd5 29. g3 Qf7 30. f4 e6 31. Ne3 Rd7 32. Qc4 b5 33. Qc6 b4 34. Qxa6 c5 35. Qb6+ Ka8 36. Qc6+ Kb8 37. Qxc5 Qe8 38. Qxb4+ Ka8 39. Qa4+ Kb7 40. Qc6+ Kb8 41. a4 Qd8 42. Qb5+ Ka8 43. Qa6+ Ra7 44. Qxa7+ Kxa7 45. Nc6+ Kb6 46. Nxd8 g5 47. fxg5 Ka5 48. g6 h4 49. g7 hxg3 50. g8=Q gxh2+ 51. Kxh2 Kxa4 52. Qxe6 Ka5 53. Ra1+ Kb5 54. Qc6+ Kb4 55. Qc4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Nc6 4. Nf3 d5 5. e3 Bg7 6. c5 Ne4 7. Bb5 Nxc3 8. bxc3 Bg4 9. O-O Qd7 10. Be2 a5 11. Qb3 O-O 12. Rb1 e5 13. g3 e4 14. Bd2 Bf6 15. Ne5 Nxe5 16. dxe5 Bxe2 17. exf6 Bxf1 18. Rxf1 Rfb8 19. Rd1 a4 20. Qb4 Qe6 21. Bc1 c6 22. Qd4 a3 23. Bd2 Ra7 24. Rb1 g5 25. Rb3 Rba8 26. Rb4 Qg4 27. c4 Qd1+ 28. Kg2 Rd8 29. Rb6 Qc2 30. Qe5 h6 31. Qe7 Rf8 32. cxd5 cxd5 33. Rd6 Qxd2 34. Qxf8+ Kxf8 35. Rd8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ne4 4. Nc3 Nxc3 5. Qc2 Nc6 6. Nf3 Nxa2 7. Bd2 Nab4 8. Qa4 Na6 9. Qa2 Nab8 10. e3 Qe7 11. Bc3 h5 12. Bd3 Nb4 13. Bxb4 Qxb4+ 14. Kf1 Nc6 15. Kg1 Qe7 16. e4 Qe6 17. h4 Bc5 18. Bc2 a5 19. Qb3 Nxe5 20. Nxe5 Qxe5 21. Rh3 Bd4 22. Rb1 d5 23. cxd5 Bxh3 24. gxh3 O-O-O 25. Ra1 Qf4 26. Rf1 Rh6 27. Bd1 Rg6+ 28. Kh1 Be5 29. Qg3 Rxg3 30. fxg3 Qxf1+ 31. Kh2 Bd4 32. Bg4+ hxg4 33. hxg4 Qg1+ 34. Kh3 Qh1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 h6 4. exf6 Qxf6 5. Nc3 Bb4 6. Qd3 Nc6 7. Nf3 d6 8. e4 Bg4 9. h3 Bxc3+ 10. Qxc3 Qxc3+ 11. bxc3 Bxf3 12. gxf3 Ne5 13. f4 Nd7 14. Rb1 Nc5 15. e5 Ke7 16. Be3 Rab8 17. Rb5 a6 18. Rb2 Na4 19. Rc2 Rhg8 20. Bg2 Rgd8 21. O-O dxe5 22. fxe5 Nb6 23. Bxb6 cxb6 24. Rb1 b5 25. cxb5 Ke6 26. Rcb2 a5 27. b6 Rd3 28. Rb5 a4 29. Rc5 f6 30. Rc7 fxe5 31. Bxb7 Kd6 32. c4 Rd2 33. c5+ Ke6 34. Bc8+ Kf6 35. b7 g6 36. h4 e4 37. Rb6+ Ke5 38. Re6+ Kd4 39. Rd7+ Kc3 40. Rxd2 Kxd2 41. Rxe4 g5 42. c6 g4 43. c7 Rxb7 44. Bxb7 Kc3 45. c8=Q+ Kb2 46. Re2+ Kb1 47. Be4+ Ka1 48. Qc1# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 e6 5. Nf3 d5 6. O-O Bd6 7. Ng5 h6 8. Nf3 O-O 9. Qd3 Nb4 10. Qd1 Ne4 11. Nb5 Nc6 12. Nxd6 Qxd6 13. Bf4 Qb4 14. Rb1 Qa4 15. Bxc7 Qxa2 16. Nd2 Bd7 17. e3 Rac8 18. Bf4 Qa5 19. Nxe4 fxe4 20. Bd6 Rf7 21. h4 Qb6 22. Bc5 Qc7 23. c4 b6 24. Ba3 Na5 25. Qe1 Nxc4 26. Qc3 Nxa3 27. Qxc7 Rxc7 28. bxa3 Rc3 29. Ra1 Rc2 30. a4 Rf8 31. f3 exf3 32. Rxf3 Rfc8 33. Bf1 Rc1 34. Ra2 Be8 35. Rff2 R8c3 36. a5 b5 37. Rae2 Ra1 38. Rb2 Rxe3 39. Rf4 Rc3 40. Kf2 Rxa5 41. g4 Rca3 42. Be2 Rh3 43. g5 hxg5 44. hxg5 Raa3 45. Bf1 Rh1 46. Bg2 Rc1 47. Re2 Bf7 48. Rb2 a6 49. Bf3 Rac3 50. Ra2 R1c2+ 51. Rxc2 Rxc2+ 52. Ke3 Rc3+ 53. Kd2 b4 54. Bg4 Rc6 55. Bd1 Bg6 56. Ba4 Rc7 57. Rf3 Be4 58. Rb3 Rc4 59. Ke3 Bc2 60. Rxb4 Bxa4 61. Rb6 Rc6 62. Rb2 Bc2 63. Rb8+ Kf7 64. Ra8 Bf5 65. Kf4 Kg6 66. Ke5 Rc2 67. Rxa6 Kxg5 68. Ra7 Re2+ 69. Kd6 Kf4 70. Rxg7 Ke4 71. Ra7 Kxd4 72. Ra1 Ke3 73. Ra5 d4 74. Ra7 d3 75. Ra3 Rb2 76. Ke5 Ke2 77. Kf4 Rb4+ 78. Ke5 d2 79. Ra2 Ke1 80. Rxd2 Kxd2 81. Kd6 Ke3 82. Kc5 Rd4 83. Kb5 e5 84. Kc5 Kd3 85. Kc6 e4 86. Kc5 e3 87. Kc6 e2 88. Kc5 Rc4+ 89. Kb5 e1=Q 90. Kb6 Qb4+ 91. Ka6 Bc8+ 92. Ka7 Qb7# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 Nc6 4. Nc3 Rb8 5. Bf4 d6 6. d5 e5 7. Ne4 fxe4 8. Be3 Nd4 9. Bxd4 exd4 10. Qxd4 Bf5 11. O-O-O Be7 12. Bh3 Qc8 13. Qa4+ Kf7 14. Bg2 Bd7 15. Qd4 Kg8 16. Bxe4 Nxe4 17. Qxe4 Bg5+ 18. f4 Bf6 19. Nf3 Bf5 20. Qa4 b5 21. Qb3 Qe8 22. Rd2 Qe4 23. Qa3 Bg4 24. h3 Bc8 25. Qxa7 Rb7 26. Qa8 Kf7 27. Rf1 Qe3 28. Ng5+ Ke7 29. Qa3 Qxa3 30. bxa3 h6 31. Ne6 Ra7 32. Rd3 Bxe6 33. Re3 Rxa3 34. Rxa3 Bxd5 35. Rd1 Bc6 36. Rb3 Kd7 37. e4 Bxe4 38. Rxb5 Ra8 39. Kb1 c5 40. g4 Rf8 41. a4 Bc6 42. Rxc5 Rb8+ 43. Ka2 Bxa4 44. g5 Ra8 45. Kb1 hxg5 46. fxg5 Rb8+ 47. Ka2 Be7 48. h4 Rb4 49. h5 Bc6 50. c3 Rh4 51. Ra5 Rxh5 52. Ra7+ Kd8 53. Rb1 Rh2+ 54. Ka1 Rh1 55. Rxh1 Bxh1 56. Ra5 Be4 57. Kb2 g6 58. Kb3 Kd7 59. Kc4 Bd8 60. Rb5 Kc6 61. Rb8 d5+ 62. Kd4 Bb6+ 63. Rxb6+ Kxb6 64. c4 Kc6 65. cxd5+ Bxd5 66. Ke5 Kc5 67. Kf6 Be4 68. Ke5 Bc2 69. Ke6 Kd4 70. Kd7 Ke5 71. Kc6 Kf5 72. Kd5 Kxg5 73. Ke5 Bf5 74. Kd4 Kf4 75. Kc3 g5 76. Kd2 g4 77. Ke2 g3 78. Kf1 Bd3+ 79. Kg2 Bg6 80. Kg1 Kf3 81. Kf1 Bd3+ 82. Kg1 Bb5 83. Kh1 g2+ 84. Kg1 Bc4 85. Kh2 Kf2 86. Kh3 g1=Q 87. Kh4 Qg3+ 88. Kh5 Bf7+ 89. Kh6 Qg6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. d5 exf3 6. dxc6 fxg2 7. cxd7+ Qxd7 8. Qxd7+ Bxd7 9. Bxg2 O-O-O 10. Be3 Be6 11. Bxa7 Bxc4 12. Bh3+ Be6 13. Bxe6+ fxe6 14. Rg1 Rg8 15. Be3 Bb4 16. Rd1 Ne4 17. Bd2 Bxc3 18. Bxc3 Nxc3 19. bxc3 g5 20. e4 Rxd1+ 21. Kxd1 Kd7 22. Ke2 e5 23. a4 Ke6 24. Ke3 h5 25. a5 Rg7 26. c4 h4 27. h3 Kf6 28. c5 Rd7 29. c6 bxc6 30. a6 c5 31. a7 Rd8 32. Rb1 Ra8 33. Rb7 Ke6 34. Rxc7 Kd6 35. Rg7 Kc6 36. Kd3 Kb6 37. Kc4 Rxa7 38. Rg6+ Kc7 39. Rxg5 Ra4+ 40. Kd5 c4 41. Rg6 Kb7 42. Rc6 Ra5+ 43. Kd6 Ra6 44. Rxa6 Kxa6 45. f4 c3 46. fxe5 c2 47. e6 c1=Q 48. e7 Qa3+ 49. Ke6 Qxh3+ 50. Kf6 Qf3+ 51. Ke5 Qh5+ 52. Kd6 h3 53. Kd7 h2 54. e8=Q Qxe8+ 55. Kxe8 h1=Q 56. Ke7 Qxe4+ 57. Kf7 Kb6 58. Kf6 Kc5 59. Kg5 Kd6 60. Kh5 Ke5 61. Kh6 Qg2 62. Kh5 Kf5 63. Kh4 Qh2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Bc5 6. Be3 Ne5 7. Qb3 O-O 8. Nc6 Nxc6 9. Bxc5 d6 10. Rd1 Re8 11. Qc2 Qe7 12. Be3 Qe5 13. Qb3 Ng4 14. Rd5 Qf6 15. Nb5 Nxe3 16. fxe3 Qh4+ 17. g3 Qe7 18. Bg2 a6 19. Nd4 Nxd4 20. Rxd4 Kf8 21. Kd2 c6 22. Rf1 Be6 23. Qd3 g6 24. Kc1 Bf5 25. e4 Bc8 26. e3 Kg8 27. Rf2 b5 28. Kb1 Be6 29. Rxd6 Bxc4 30. Qa3 Rac8 31. Rfd2 Qg5 32. Rd7 Be6 33. Ra7 Rcd8 34. Re7 Bxa2+ 35. Kxa2 Kg7 36. Qc3+ Qf6 37. Rxe8 Rxe8 38. Qa3 Ra8 39. Rd6 Qf2 40. Qc3+ Kh6 41. Qxc6 Rg8 42. e5 Qxe3 43. Qd5 Rc8 44. Rd7 Rc4 45. Rxf7 Ra4+ 46. Kb1 Qe1+ 47. Kc2 Rc4+ 48. Kd3 Qd1+ 49. Ke3 Qb3+ 50. Qd3 Qxb2 51. Bf3 Rc3 52. Rf6 Rxd3+ 53. Kxd3 a5 54. Ke4 Qxh2 55. g4 b4 56. Rf4 b3 57. g5+ Kxg5 58. Rg4+ Kh6 59. Rg2 Qh3 60. Rf2 Qh4+ 61. Ke3 g5 62. Be4 Qg3+ 63. Rf3 Qxe5 64. Rh3+ Kg7 65. Rxh7+ Kg8 66. Rd7 b2 67. Rd1 Qb5 68. Kf2 a4 69. Rd5 b1=Q 70. Rd8+ Kf7 71. Bxb1 Qb6+ 72. Kf3 Qxd8 73. Be4 Qd2 74. Bc6 a3 75. Kg4 a2 76. Ba4 Qf4+ 77. Kh3 Qf3+ 78. Kh2 a1=Q 79. Bb3+ Qxb3 80. Kg2 Qab2+ 81. Kg1 Qd1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Be3 Qb6 5. Qc1 d5 6. Nbd2 h6 7. Qc3 Qb4 8. Qxb4 cxb4 9. cxd5 Nxd5 10. Rc1 Nc6 11. Ne4 Nxe3 12. fxe3 f5 13. Nc5 Bd6 14. Kf2 O-O 15. g3 Rd8 16. Bg2 Be7 17. Ne5 Nxe5 18. dxe5 Rb8 19. Nd3 Kf7 20. Rc7 a5 21. Rhc1 b6 22. e4 fxe4 23. Bxe4 g5 24. R1c4 Ba6 25. R4c6 Kg8 26. Rxe7 Rb7 27. Bh7+ Kh8 28. Rcxe6 Rxe7 29. Rxe7 Bc4 30. b3 Rf8+ 31. Ke3 Rf7 32. Rxf7 Bxf7 33. Bf5 Be8 34. Kd4 Kg7 35. e4 Bb5 36. h4 Ba6 37. h5 Bb5 38. Bg4 Kf7 39. e6+ Ke7 40. Ne5 Be8 41. Kd5 a4 42. Nc6+ Bxc6+ 43. Kxc6 Kf6 44. Kd6 Kg7 45. e7 Kg8 46. e8=Q+ Kg7 47. Qg6+ Kf8 48. Qxh6+ Kf7 49. Be6+ Ke8 50. Qh8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 e6 4. Nc3 Nc6 5. d5 exd5 6. cxd5 Nb4 7. Be3 Ng4 8. Bg5 Be7 9. Bf4 g5 10. Bd2 a6 11. a3 Qb6 12. axb4 cxb4 13. Ne4 f5 14. Nfxg5 Bxg5 15. Bxg5 h6 16. Bf4 fxe4 17. e3 d6 18. Be2 Rg8 19. O-O Bf5 20. Qa4+ Ke7 21. Rfc1 h5 22. h3 Nf6 23. h4 Nxd5 24. Bh6 Bg4 25. f3 exf3 26. Bc4 Be6 27. Ra2 Rxg2+ 28. Kh1 Nxe3 29. Bxe6 Kxe6 30. Qb3+ d5 31. Bxe3 Qd6 32. Bg1 Qf4 33. Qe3+ Qxe3 34. Bxe3 b3 35. Ra3 Rxb2 36. Bd4 Rd2 37. Bc3 b2 38. Rb1 Rd3 39. Rxb2 Rc8 40. Bb4 Rxa3 41. Bxa3 b5 42. Rb3 f2 43. Re3+ Kd7 44. Kg2 b4 45. Bxb4 Rc4 46. Bd2 Rd4 47. Re2 Rxh4 48. Rxf2 Ke6 49. Kf3 Rh3+ 50. Kf4 h4 51. Be3 Rh1 52. Ra2 h3 53. Rxa6+ Kf7 54. Rh6 h2 55. Bf2 d4 56. Rh7+ Kg6 57. Rh3 Kf7 58. Rh7+ Kg8 59. Rh3 d3 60. Ke3 Kf7 61. Bg3 Rg1 62. Bxh2 Rd1 63. Bf4 Ke6 64. Rh5 Kf7 65. Rh8 Kf6 66. Rd8 Kf5 67. Rd4 Rg1 68. Rd5+ Ke6 69. Rxd3 Rg2 70. Rb3 Kd5 71. Rb7 Ra2 72. Kf3 Kc6 73. Rc7+ Kd5 74. Rh7 Rb2 75. Rg7 Rc2 76. Rb7 Ra2 77. Be3 Rc2 78. Rb5+ Kc6 79. Rg5 Rc4 80. Bf4 Rc2 81. Ke4 Rc4+ 82. Kf5 Rc2 83. Ke6 Ra2 84. Be3 Rc2 85. Rd5 Kc7 86. Bf4+ Kc6 87. Rd8 Kb5 88. Kf5 Kb4 89. Rd7 Re2 90. Rc7 Kb3 91. Be5 Rc2 92. Rg7 Kc4 93. Ke6 Ra2 94. Rc7+ Kd3 95. Kf5 Rf2+ 96. Bf4 Re2 97. Rd7+ Kc4 98. Be5 Rf2+ 99. Ke6 Ra2 100. Re7 Ra6+ 101. Bd6 Ra8 102. Rc7+ Kd3 103. Kd5 Ra4 104. Rb7 Rd4+ 105. Ke5 Re4+ 106. Kf5 Re2 107. Be5 Ra2 108. Ke6 Ra6+ 109. Bd6 Ra5 110. Rh7 Ke4 111. Rh4+ Kd3 112. Rg4 Rb5 113. Be5 Rb1 114. Ra4 Rb7 115. Rd4+ Ke3 116. Rd1 Rb6+ 117. Kd5 Rb5+ 118. Ke6 Rb6+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 e5 4. Nf3 Nc6 5. d4 exd4 6. Nxd4 Bb4 7. Nxc6 dxc6 8. Qxd8+ Kxd8 9. Bd3 Re8 10. Bg5 Bg4 11. h3 Bd7 12. Rd1 a5 13. a3 Bd6 14. O-O Kc8 15. Rfe1 a4 16. Rd2 Kd8 17. Bc2 h5 18. Bxa4 Ra5 19. Bxf6+ gxf6 20. b4 Rg5 21. c5 Bf4 22. Rd3 Reg8 23. g3 Kc8 24. Nb5 cxb5 25. Bb3 R5g7 26. Kh2 Be5 27. Bd5 Rg6 28. Bxf7 h4 29. Kg2 hxg3 30. Bxg6 gxf2 31. Red1 f5 32. Kxf2 Bf6 33. Rxd7 Rxg6 34. exf5 Rg5 35. R7d3 Rxf5+ 36. Rf3 Bh4+ 37. Ke2 Rxf3 38. Kxf3 c6 39. Kg4 Bf6 40. h4 Bg7 41. h5 Kc7 42. Kf5 Bb2 43. h6 Bxa3 44. Rb1 Bxb4 45. Rxb4 b6 46. Rb1 bxc5 47. h7 Kb7 48. h8=Q b4 49. Qe5 Kc8 50. Qxc5 Kd8 51. Qxc6 b3 52. Rd1+ Ke7 53. Rd7+ Kf8 54. Qa8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. Nf3 Bb4 5. Bd3 O-O 6. a3 Bc5 7. b4 Bd6 8. c5 Ne5 9. Bb5 Nxf3+ 10. gxf3 Be7 11. d4 a6 12. Bd3 d6 13. e5 dxe5 14. dxe5 Nd5 15. Bd2 a5 16. Qb3 Nxc3 17. Qxc3 axb4 18. Qc2 bxa3 19. Bxh7+ Kh8 20. Bd3 Qd5 21. Qc3 Bxc5 22. Bb1 Bd7 23. Be4 Qd4 24. O-O Bc6 25. Qxd4 Bxd4 26. Bxc6 bxc6 27. Ra2 Rfd8 28. Bb4 c5 29. Bxa3 Bxe5 30. Rc1 Rd5 31. Kg2 Ra4 32. Rb1 c4 33. Rb4 Rda5 34. Rxa4 Rxa4 35. Re2 Bxh2 36. Bb2 Bd6 37. Re4 Kh7 38. Rd4 g5 39. Rd1 Kg6 40. Rh1 Ra2 41. Rb1 Kf5 42. Bc3 Ra3 43. Rc1 c5 44. Be1 Ra4 45. Bc3 Be5 46. Bxe5 Kxe5 47. Re1+ Kf4 48. Re4+ Kf5 49. Re3 e5 50. Rc3 Ke6 51. Rc1 f5 52. Kh3 Kf6 53. Rc2 Rb4 54. Rc1 Ke7 55. Kg3 Ke6 56. Rc2 Kf7 57. Rc3 Ra4 58. Rc1 Kf6 59. Rd1 c3 60. Rd6+ Kf7 61. Rd5 Rc4 62. Rd1 c2 63. Rc1 Kf6 64. Kg2 Rc3 65. Kf1 Ke6 66. Ke1 c4 67. Kd2 Rxf3 68. Ke2 Rc3 69. Kd2 Rd3+ 70. Kxc2 Rf3 71. Rg1 Rxf2+ 72. Kc3 g4 73. Kxc4 e4 74. Rg3 Rf3 75. Rg2 g3 76. Rb2 Rf2 77. Rb6+ Ke5 78. Rb7 g2 79. Rg7 e3 80. Kd3 e2 81. Kd2 Kf6 82. Rg8 Kf7 83. Rg5 f4 84. Rf5+ Kg6 85. Rc5 e1=Q+ 86. Kd3 Qe3+ 87. Kc4 Rc2+ 88. Kb4 Qxc5+ 89. Kb3 g1=Q 90. Ka4 Qgd4+ 91. Kb3 Rb2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. O-O Nb4 6. Na3 Nd7 7. c3 Nc6 8. Qb3 Nb6 9. Bg5 h6 10. Bf4 g5 11. Bd2 g4 12. Nh4 Bh7 13. Bf4 a6 14. Nc2 Na5 15. Qa3 e5 16. Nb4 Nac4 17. Qb3 exf4 18. Nxd5 Nxd5 19. Qxc4 Ke7 20. Bxd5 Rb8 21. Bxf7 Qd6 22. Bh5 Kd8 23. gxf4 Qxf4 24. Ng2 Qe4 25. Ne3 Bg8 26. Qa4 b5 27. Qxa6 Rb6 28. Qa5 Be6 29. d5 Bxd5 30. Nxd5 Qxd5 31. Rfd1 Qd6 32. Rxd6+ Rxd6 33. Qxb5 Bg7 34. Bxg4 Ke7 35. Qb7 Rdd8 36. Qxc7+ Kf6 37. e4 Kg6 38. Bf5+ Kf6 39. Qc6+ Ke7 40. Qe6+ Kf8 41. Bg6 Rd1+ 42. Rxd1 Rg8 43. Rd8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 d5 2. g3 Nf6 3. Bg2 Nc6 4. d4 Bf5 5. Nh4 Bg4 6. Nf3 e6 7. Nc3 Bd6 8. Qd3 Qd7 9. Bd2 Nb4 10. Ne5 Nxd3+ 11. cxd3 Bxe5 12. dxe5 Ng8 13. e3 O-O-O 14. d4 Bh5 15. O-O h6 16. Bc1 Re8 17. Re1 Qe7 18. e4 Qb4 19. exd5 exd5 20. a4 Qxd4 21. Bxd5 Nf6 22. Bg2 Rxe5 23. Rd1 Bxd1 24. Be3 Rxe3 25. fxe3 Qxe3+ 26. Kf1 Bb3 27. Bh3+ Kb8 28. Rb1 Qd3+ 29. Kg1 Qd4+ 30. Kh1 Bxa4 31. Bg2 Bb3 32. Ne2 Qf2 33. Nc3 Re8 34. h3 Qxg3 35. Rf1 Be6 36. Rf3 Qe1+ 37. Rf1 Qd2 38. Rb1 Bf5 39. Rf1 Qxb2 40. Rxf5 Qxc3 41. Kh2 c5 42. Rf1 Qe5+ 43. Kg1 Qd4+ 44. Kh2 Qd6+ 45. Kg1 c4 46. Rb1 Ne4 47. Bf1 Nd2 48. Rc1 Nf3+ 49. Kf2 Qd2+ 50. Kg3 Qg5+ 51. Kf2 Qg1+ 52. Kxf3 Re3+ 53. Kf4 Qg5# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d5 5. Qa4 Bg4 6. Ne5 Bd7 7. Nxd7 Qxd7 8. Nxd5 Nxd5 9. cxd5 Qxd5 10. Be3 e5 11. O-O-O exd4 12. Rxd4 Qf5 13. g4 Qf6 14. Bg2 a5 15. Rc4 Ba3 16. Bxc6+ bxc6 17. Qxa3 Rg8 18. Re4+ Kd7 19. Rd1+ Kc8 20. Qe7 Qxe7 21. Rxe7 f5 22. Rdd7 h5 23. Rxc7+ Kb8 24. Rb7+ Kc8 25. Bg5 Rg7 26. Rxg7 hxg4 27. Rgc7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Nc6 4. d4 d5 5. cxd5 Nxd5 6. Nxd5 Qxd5 7. Bf4 e5 8. dxe5 Qe4 9. e3 Bb4+ 10. Nd2 Be6 11. a3 Bxd2+ 12. Qxd2 Rd8 13. Qc3 Bg4 14. f3 Bxf3 15. gxf3 Qxf3 16. Rg1 Qe4 17. Kf2 Qd5 18. Rc1 a5 19. e6 Rf8 20. Bxc7 Qd2+ 21. Be2 fxe6+ 22. Bf4 e5 23. Qxd2 Rxd2 24. Ke1 Rxb2 25. Bh6 Rf7 26. Rg4 Rd7 27. Bg5 Rdd2 28. Rg2 Rdc2 29. Rd1 a4 30. Bf6 Rc3 31. Rd2 Rxd2 32. Kxd2 Rxa3 33. Bc4 Kd7 34. Rg1 Kd6 35. Rb1 Nd4 36. exd4 exd4 37. Bxd4 Rh3 38. Bg1 Rh4 39. Kd3 Kc6 40. Rb4 Rh3+ 41. Be3 a3 42. Bb5+ Kd5 43. Ra4 Rxh2 44. Rxa3 Rb2 45. Bc4+ Kd6 46. Ra5 Rb1 47. Kc2 Re1 48. Bd2 Re4 49. Bd5 b6 50. Bxe4 bxa5 51. Bxa5 Ke6 52. Kd3 Kf7 53. Bd5+ Ke7 54. Bb4+ Kf6 55. Bc3+ Kg5 56. Be5 h5 57. Be6 h4 58. Ke4 Kh6 59. Kf4 g5+ 60. Kg4 Kg6 61. Bf5+ Kh6 62. Bf6 h3 63. Bxg5+ Kg7 64. Kxh3 Kf8 65. Be6 Kg7 66. Kg4 Kf8 67. Bf6 Ke8 68. Kf4 Kf8 69. Ke4 Ke8 70. Kd3 Kf8 71. Kd4 Ke8 72. Kc5 Kf8 73. Bd5 Ke8 74. Kd6 Kf8 75. Be5 Ke8 76. Bb2 Kd8 77. Bd4 Kc8 78. Ba7 Kd8 79. Bb6+ Ke8 80. Ke6 Kf8 81. Kf6 Ke8 82. Bc6+ Kf8 83. Bc5+ Kg8 84. Be4 Kh8 85. Kg6 Kg8 86. Bd5+ Kh8 87. Bd4# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 d5 5. Qxf4 Bd6 6. Qf2 dxe4 7. Nxe4 Be6 8. Bb5 Ne7 9. Nxd6+ Qxd6 10. Nf3 O-O-O 11. Kd1 a6 12. Be2 Nb4 13. Qa7 Nf5 14. d3 c5 15. Bg5 f6 16. Bd2 Nxa2 17. b3 Nb4 18. Bxb4 cxb4 19. Re1 h6 20. Ra5 Bd5 21. g4 Ne7 22. h3 Qc7 23. Ng5 Qxa5 24. Nf3 Qa1+ 25. Kd2 Qc3+ 26. Kd1 Nc6 27. Qe3 Qa1+ 28. Kd2 Qb2 29. Qg1 Qc3+ 30. Kd1 Rhe8 31. Qf2 Qb2 32. Qc5 Re7 33. h4 Kb8 34. Rf1 Bxb3 35. Rg1 Rd5 36. Qxe7 Bxc2+ 37. Ke1 Nxe7 38. d4 Qc3+ 39. Kf2 b3 40. h5 b2 41. Rh1 Rxd4 42. Rg1 Rd8 43. Nh2 Qc5+ 44. Kg2 Qxg1+ 45. Kxg1 b1=Q+ 46. Nf1 Bf5 47. gxf5 Nxf5 48. Kf2 Qe4 49. Bf3 Qc2+ 50. Kg1 Nh4 51. Ng3 Nxf3+ 52. Kf1 Rd1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. f4 Nc6 3. Nc3 exf4 4. Qg4 Nf6 5. Qxf4 Bd6 6. Qg5 Kf8 7. Nf3 a5 8. Bc4 Nb4 9. Kd1 h6 10. Qf5 g6 11. Qb5 Ng4 12. Rf1 c6 13. Rb1 cxb5 14. Nxb5 Bb8 15. h3 d5 16. exd5 Nxd5 17. Nfd4 Ne5 18. Bb3 a4 19. Bxd5 Qxd5 20. Re1 Bd7 21. b4 Bxb5 22. Nxb5 Qxb5 23. a3 Nc6 24. Bb2 Rg8 25. d3 Qh5+ 26. Re2 Ba7 27. Bc3 Re8 28. g4 Qxh3 29. Rxe8+ Kxe8 30. Kc1 Qxg4 31. Kb2 Be3 32. Re1 Qe6 33. Bd2 Bd4+ 34. Kb1 Ne5 35. Re4 Qd6 36. Be3 Bxe3 37. Rxe3 Kd7 38. Rh3 Rh8 39. Kc1 Ke6 40. Re3 Rc8 41. Kd2 Qd4 42. b5 Qc3+ 43. Ke2 Qxc2+ 44. Kf1 Qd1+ 45. Re1 Qxd3+ 46. Kg1 Qg3+ 47. Kh1 Qxe1+ 48. Kg2 Rc3 49. b6 Qd2+ 50. Kg1 Rc1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. Nge2 Rb8 5. d4 d6 6. Qd3 Nb4 7. Qd2 Be7 8. a3 Nc6 9. d5 Na5 10. Bb5+ c6 11. dxc6 bxc6 12. Bd3 Be6 13. Qe3 Nb7 14. b4 Qb6 15. O-O Ra8 16. Qxb6 axb6 17. Be3 Nd7 18. Ng3 O-O 19. Nf5 Bxf5 20. exf5 b5 21. Kh1 d5 22. Rfe1 e4 23. Be2 Bf6 24. Bd2 Nd6 25. g4 d4 26. Bf4 Be5 27. Bxe5 Nxe5 28. Red1 dxc3 29. Rxd6 Rfd8 30. Rad1 Rxd6 31. Rxd6 g5 32. Rd4 Rxa3 33. Rxe4 f6 34. Re3 Ra4 35. Rxc3 Rxb4 36. Kg2 Rd4 37. Bf3 Kf7 38. Kg3 Rf4 39. h3 Nxf3 40. Rxf3 Rc4 41. c3 c5 42. Rd3 Ke7 43. Re3+ Kd6 44. h4 h6 45. h5 Kd5 46. Re6 Rxc3+ 47. f3 b4 48. Rxf6 b3 49. Rxh6 Rc4 50. f6 b2 51. f7 b1=Q 52. Rd6+ Ke5 53. f4+ Rxf4 54. f8=Q Qg1+ 55. Kh3 Qxg4+ 56. Kh2 Qh4+ 57. Kg1 Qf2+ 58. Kh1 Rh4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nc6 4. Kf1 Bb4 5. d3 Bxc3 6. bxc3 d5 7. exd5 Nxd5 8. Qf3 Nf6 9. h3 Qd7 10. Ne2 e4 11. Qe3 Ne5 12. g3 Nxd3 13. cxd3 b5 14. Bb3 Qxd3 15. Qc5 Bd7 16. Ba3 O-O-O 17. Qxa7 Be6 18. Qa6+ Kb8 19. Bc5 b4 20. Qa7+ Kc8 21. Qa8+ Kd7 22. Ba4+ Qb5 23. Bxb5+ c6 24. Qxc6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. Na3 a6 6. Be2 d5 7. d3 O-O 8. Be3 Bxe3 9. fxe3 Be6 10. Ng5 Qd6 11. Qd2 d4 12. Nc4 Bxc4 13. dxc4 h6 14. Nf3 Rae8 15. a4 dxe3 16. Qxe3 Qb4 17. Qa3 Qxa3 18. Rxa3 f5 19. Re3 Rd8 20. c5 Kh7 21. Bc4 fxe4 22. Rxe4 Rf4 23. Rxf4 exf4 24. Re1 g5 25. Bd3+ Kg7 26. Re6 Rd5 27. b4 g4 28. Nd2 Re5 29. Rxe5 Nxe5 30. b5 axb5 31. axb5 Kf6 32. Ne4+ Ke6 33. b6 cxb6 34. cxb6 Nxd3 35. cxd3 Nd5 36. Nc5+ Ke5 37. Nxb7 Nxb6 38. Nc5 Nd5 39. Nb3 Nb4 40. Nc5 h5 41. Kf1 Kd5 42. Nd7 Nxd3 43. Ke2 Ne5 44. Nf6+ Kd4 45. Nxh5 f3+ 46. gxf3 gxf3+ 47. Kf2 Ke4 48. Nf6+ Kf4 49. Nd5+ Kf5 50. Ke3 Kg5 51. Nc3 Kg4 52. Ne4 Nc4+ 53. Kd4 Na3 54. Nf2+ Kf4 55. Nd3+ Kg4 56. Ke4 Kh3 57. Kxf3 Kxh2 58. Nf4 Nc4 59. Ne2 Nd6 60. Nc3 Nc4 61. Nb5 Na3 62. Nc7 Nc4 63. Ne6 Ne5+ 64. Kf4 Nd3+ 65. Kf5 Kg2 66. Nd4 Kf2 67. Ke4 Nc5+ 68. Kd5 Ke3 69. Nc2+ Kf4 70. Nd4 Ke3 71. Ke5 Nd3+ 72. Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. Bxc6 dxc6 6. Nc3 Bc5 7. O-O Be6 8. d3 O-O 9. Be3 Qd6 10. Bxc5 Qxc5 11. d4 Qb4 12. Nxe5 Rfd8 13. a3 Qb6 14. d5 cxd5 15. Na4 Qa5 16. exd5 Rxd5 17. Qf3 Qxa4 18. Qc3 Qd4 19. Qxd4 Rxd4 20. Rad1 Rad8 21. Rxd4 Rxd4 22. Nf3 Rd8 23. Re1 b5 24. c3 c5 25. b4 Rc8 26. Ng5 cxb4 27. cxb4 Bd5 28. h3 h6 29. Nf3 Bxf3 30. gxf3 g5 31. Rd1 Rc3 32. Rd6 Rxf3 33. Rxa6 Nd5 34. Kg2 Rd3 35. f3 h5 36. Kg3 h4+ 37. Kg4 f6 38. Ra7 Kf8 39. Rb7 Nc3 40. Rc7 Nd1 41. f4 Ne3+ 42. Kh5 gxf4 43. Kxh4 f3 44. Kg3 Nf5+ 45. Kf2 Nd6 46. Kg3 Rxa3 47. Rc1 f5 48. h4 Ne4+ 49. Kf4 f2 50. Rf1 Ke7 51. h5 Ke6 52. h6 Rh3 53. Rd1 Nd2 54. Kg5 Rh2 55. Ra1 f1=Q 56. Rxf1 Nxf1 57. Kg6 Rg2+ 58. Kh7 Kf7 59. Kh8 Rg8+ 60. Kh7 Rg6 61. Kh8 Rxh6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bb3 h6 5. Nc3 Nf6 6. d3 Rh7 7. h3 d6 8. O-O Rh8 9. Bd2 Qe7 10. Qe2 Be6 11. Nd5 Nxd5 12. exd5 Nd4 13. Nxd4 Bxd4 14. dxe6 fxe6 15. c3 Bc5 16. Qh5+ Qf7 17. Qh4 Kd7 18. d4 exd4 19. cxd4 Bb6 20. Rfe1 d5 21. Qg4 h5 22. Qh4 Qf6 23. Qxf6 gxf6 24. Be3 Rhg8 25. Rac1 a6 26. Ba4+ Ke7 27. Rc3 Rac8 28. Bb3 Ba5 29. Bf4 Bxc3 30. bxc3 Kf7 31. Bd1 Rh8 32. Be2 a5 33. Rb1 b6 34. Ba6 Ra8 35. Bd3 Rac8 36. a4 Rhg8 37. Ba6 Ra8 38. Be2 h4 39. Bxc7 Rgc8 40. Bd6 Rc6 41. Bh5+ Kg7 42. Bf4 Rh8 43. Be2 Kg6 44. Bd3+ Kf7 45. Rb3 Rhc8 46. Be2 f5 47. Bg5 Rh8 48. Bb5 Rc7 49. Bd3 Rc6 50. Be2 Kg6 51. f4 Kg7 52. Kf2 Kg6 53. Bb5 Rc7 54. Bd3 Rc6 55. Be2 Kf7 56. Ke3 Rhc8 57. Bd3 Rg8 58. Rb2 Rh8 59. Rb1 Rg8 60. Rb3 Rh8 61. Bb5 Rc7 62. Kd2 Rcc8 63. Rb1 Rc7 64. Ba6 Rc6 65. Be2 Kg6 66. Bf3 Kg7 67. Rb2 Kg6 68. Kd3 Kf7 69. Rb3 Kg6 70. Rb1 Rhc8 71. Rc1 Rh8 72. Re1 Rhc8 73. Kd2 Kf7 74. Bh5+ Kg7 75. Bxh4 Rxc3 76. Rxe6 Rc2+ 77. Kd1 Kg8 78. Rxb6 R2c4 79. Bf6 Rxa4 80. Be2 Rb4 81. Ra6 Rb1+ 82. Kd2 Rb2+ 83. Ke1 Rcc2 84. Bf3 Rb1+ 85. Bd1 Rxg2 86. Rxa5 Rg1+ 87. Kf2 Rgxd1 88. Be5 Rd3 89. Ra8+ Kf7 90. h4 Rh3 91. Ra7+ Ke6 92. Ra6+ Kd7 93. Ra7+ Kc6 94. Rc7+ Kb6 95. Rc8 Ra1 96. Bf6 Ra2+ 97. Kg1 Rg3+ 98. Kh1 Rf3 99. Rc1 Rxf4 100. h5 Rf3 101. Kg1 Rg3+ 102. Kh1 Rh3+ 103. Kg1 Rxh5 104. Be5 Rg5+ 105. Kh1 Re2 106. Rb1+ Ka5 107. Rb7 Re4 108. Rb2 f4 109. Ra2+ Kb4 110. Bd6+ Kc4 111. Rf2 Rf5 112. Rd2 f3 113. Kg1 Rxd4 114. Rc2+ Kb3 115. Rh2 Rd1+ 116. Kf2 Rd2+ 117. Ke1 f2+ 118. Kxd2 f1=Q 119. Re2 d4 120. Bg3 Qa1 121. Rf2 Qb2+ 122. Ke1 Qc3+ 123. Kf1 Qxg3 124. Rxf5 Qd3+ 125. Kg1 Qxf5 126. Kg2 d3 127. Kh1 d2 128. Kg1 d1=Q+ 129. Kh2 Qd2+ 130. Kg1 Qb1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Qe2 d6 5. Nc3 Nf6 6. a3 Qe7 7. b4 Nd4 8. Nxd4 Bxd4 9. O-O Bg4 10. Qe1 Be6 11. Bxe6 Qxe6 12. d3 O-O 13. Bg5 a5 14. Qd2 axb4 15. axb4 Ng4 16. Ra5 Rxa5 17. bxa5 f6 18. Be3 f5 19. Rb1 Bxe3 20. fxe3 Qh6 21. h3 Nxe3 22. Rxb7 fxe4 23. Nxe4 Rf1+ 24. Kh2 d5 25. c3 Rf8 26. Qe2 dxe4 27. dxe4 Qf4+ 28. Kg1 Nf1 29. g4 Nd2 30. Kg2 Nxe4 31. Qe1 Qf3+ 32. Kh2 Nf2 33. Qf1 Nxg4+ 34. hxg4 Qxf1 35. Rb2 Qc1 36. Ra2 Rf6 37. Kg3 Qg1+ 38. Kh4 Qh1+ 39. Rh2 Qxh2+ 40. Kg5 h6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Nb4 5. a3 Na6 6. Nc3 Nc5 7. Be3 Nfxe4 8. Ba6 Nxc3 9. bxc3 bxa6 10. Nxe5 Qf6 11. Qd4 d6 12. Nc6 Bf5 13. Rd1 Bxc2 14. Qxf6 gxf6 15. Rd2 Bf5 16. Bxc5 dxc5 17. O-O Bd6 18. Re2+ Kd7 19. Rfe1 Rhe8 20. Re3 Rxe3 21. Rxe3 c4 22. Nd4 Rb8 23. g3 Bh3 24. Re1 Bxa3 25. Ra1 Bb2 26. Rb1 Kd6 27. Ne2 Bg4 28. Kf1 Kxd5 29. h4 Rb3 30. Rd1+ Kc5 31. f3 Bxf3 32. Rd7 Bxc3 33. Rxc7+ Bc6 34. Nxc3 Rxc3 35. g4 Rg3 36. Rxa7 c3 37. Rxa6 c2 38. Ra1 Rxg4 39. h5 Rb4 40. Rc1 Rb1 41. Ke1 Rxc1+ 42. Kd2 Rh1 43. Kxc2 Rxh5 44. Kd2 Rh2+ 45. Kd3 h5 46. Ke3 Rg2 47. Kd3 h4 48. Ke3 h3 49. Kf4 h2 50. Kf5 Rf2+ 51. Kg4 h1=Q 52. Kg3 Qg1+ 53. Kh4 Rh2# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Nb4 5. a3 Na6 6. Nc3 Nc5 7. Be3 Nfxe4 8. Ba6 Nxc3 9. bxc3 bxa6 10. Nxe5 Qf6 11. Qd4 Bd6 12. Nc4 Qxd4 13. Nxd6+ cxd6 14. cxd4 Ne4 15. Bf4 O-O 16. Rb1 Nc3 17. Rb3 Re8+ 18. Kd2 Ne4+ 19. Kc1 Nxf2 20. Rf1 Re2 21. a4 a5 22. Re3 Rxe3 23. Bxe3 Ne4 24. Re1 Bb7 25. Bd2 Nxd2 26. Kxd2 Bxd5 27. g4 Rb8 28. Kc3 Bc6 29. Kd3 Bxa4 30. d5 f6 31. Re4 Rb4 32. c4 Rb2 33. Re8+ Kf7 34. Ra8 Bd1 35. h3 Rh2 36. g5 Rxh3+ 37. Kd2 Bb3 38. Rxa7 Bxc4 39. Rxd7+ Kg6 40. gxf6 gxf6 41. Rxd6 Rd3+ 42. Kc2 Rxd5 43. Rb6 Bd3+ 44. Kc3 h5 45. Rb2 h4 46. Rh2 Kg5 47. Rg2+ Kf4 48. Rh2 Kg3 49. Rh1 h3 50. Rg1+ Kh4 51. Rh1 f5 52. Rh2 Kg3 53. Rh1 h2 54. Re1 Kg2 55. Rd1 h1=Q 56. Rxh1 Kxh1 57. Kd2 Be4+ 58. Ke3 a4 59. Kf4 a3 60. Kg5 a2 61. Kf6 a1=Q+ 62. Ke7 Qe5+ 63. Kf7 Rd7+ 64. Kg6 f4+ 65. Kh6 Rd6# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "hand"]
+[Black "distill-nnue"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Nb4 6. a3 Na6 7. Bc4 Qb6 8. e5 dxe5 9. Nxe5 Nc7 10. Bb3 Nb5 11. d6 Nxd6 12. O-O Be6 13. Bxe6 fxe6 14. Qf3 O-O-O 15. Re1 Kb8 16. b3 h6 17. Ng6 Rg8 18. Rxe6 Nd7 19. a4 Re8 20. Be3 Rd8 21. Nd5 Qc6 22. Rd1 Nb6 23. Ne5 Qc8 24. Rg6 Nxd5 25. Qxd5 Rh8 26. Bxc5 h5 27. Re6 Re8 28. Nf3 Nf7 29. Qf5 Nd6 30. Qe5 g5 31. Nxg5 a5 32. Bxd6+ exd6 33. Qxh8 Rxe6 34. Nxe6 Qxe6 35. Qxf8+ Kc7 36. Qg7+ Kc6 37. Qc3+ Kb6 38. Qd3 Kc7 39. Qh7+ Kc6 40. Qxh5 d5 41. h4 Qe4 42. Qf7 Qe5 43. h5 b6 44. h6 Kd6 45. Qf8+ Kc6 46. Qc8+ Kd6 47. Qb8+ Ke6 48. Qxe5+ Kxe5 49. h7 Kd6 50. h8=Q Ke6 51. Qh6+ Ke7 52. Rxd5 b5 53. Qg7+ Ke6 54. Qd7+ Kf6 55. Qc6+ Kf7 56. Rd7+ Kg8 57. Qa8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "distill-nnue"]
+[Black "hand"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.06"]
+[Event "Catfish arena"]
+[Match "20261206-020314-distill-vs-hand"]
+[CatfishCommit "f575784"]
+
+1. e4 c5 2. Nf3 d6 3. d4 Nf6 4. Nc3 Nc6 5. d5 Ne5 6. Be3 Qb6 7. Rb1 Bd7 8. Nxe5 dxe5 9. b4 e6 10. bxc5 Qa5 11. Qd2 exd5 12. exd5 Bxc5 13. Bxc5 Qxc5 14. Be2 O-O-O 15. Qe3 Qxe3 16. fxe3 Be8 17. e4 Kc7 18. O-O Bd7 19. a4 h5 20. Bc4 Kb8 21. Ba6 Bc8 22. a5 Rh6 23. Bc4 Bg4 24. h3 Bf5 25. Rxf5 Rg6 26. Nb5 Rg4 27. hxg4 hxg4 28. Rxe5 a6 29. Nc3 Ka8 30. Re7 Rd7 31. Rxd7 Nxd7 32. d6 f6 33. Be6 Ne5 34. Bd5 g6 35. Rxb7 Nf3+ 36. gxf3 gxf3 37. d7 f2+ 38. Kxf2 f5 39. d8=R# 1-0
+
