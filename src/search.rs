@@ -42,6 +42,8 @@ pub struct Searcher {
     lmr: [[i32; 64]; 64],
     /// Learned evaluation: on/off, per-ply accumulators, per-ply board copies.
     nnue_on: bool,
+    /// Average the learned and hand-written evaluations instead of picking one.
+    blend: bool,
     acc: Vec<i32>,
     snap: Vec<[u8; 64]>,
     pv_table: [[Move; MAX_PLY]; MAX_PLY],
@@ -91,6 +93,7 @@ impl Searcher {
             // The learned evaluation is opt-in: it is only enabled when a net
             // has been shown to beat the hand-written one in a match.
             nnue_on: false,
+            blend: false,
             acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
             snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
@@ -692,6 +695,7 @@ impl Searcher {
             static_stack: [0; MAX_PLY + 2],
             lmr: self.lmr,
             nnue_on: self.nnue_on,
+            blend: self.blend,
             acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
             snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
@@ -724,6 +728,11 @@ impl Searcher {
     /// Use the learned evaluation when a network file was found.
     pub fn set_nnue(&mut self, on: bool) {
         self.nnue_on = on && crate::nnue::net().is_some();
+    }
+
+    /// Combine both evaluations instead of replacing the hand-written one.
+    pub fn set_blend(&mut self, on: bool) {
+        self.blend = on;
     }
 
     fn acc_refresh(&mut self, pos: &Position) {
@@ -767,8 +776,14 @@ impl Searcher {
         if self.nnue_on {
             if let Some(net) = crate::nnue::net() {
                 let h = crate::nnue::HIDDEN;
-                let off = (ply * 2 + pos.side as usize) * h;
-                return net.eval(&self.acc[off..off + h]);
+                let off = ply * 2 * h;
+                let learned = net.eval(&self.acc[off..off + 2 * h], pos.side as usize);
+                // Two estimates with different blind spots: averaging them
+                // cancels part of each one's error.
+                if self.blend {
+                    return (learned + crate::eval::evaluate(pos)) / 2;
+                }
+                return learned;
             }
         }
         crate::eval::evaluate(pos)

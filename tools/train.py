@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Train Catfish's learned evaluation.
 
-Reads the position files written by `catfish datagen`, fits a
-16 king buckets x 768 -> H -> K -> 1 network to the search scores, and writes quantised integer weights that the
-engine loads directly.
+Reads labelled position files (`catfish datagen` search scores, or Stockfish
+static evaluations from `tools/label_sfeval.py`), fits a
+32 king buckets x 768 -> H -> K -> 1 network (both perspectives feeding the
+output layer) and writes quantised integer weights the engine loads directly.
 
 Input lines look like:
-    RNBQKBNR/board as 64 squares, a1 first   w|b   score_in_centipawns
+    64 squares, a1 first   w|b   score_in_centipawns
 """
 
 import argparse
@@ -16,22 +17,28 @@ import struct
 import numpy as np
 
 PIECES = b"PNBRQKpnbrqk"
-BUCKETS = 16
-HIDDEN = 128
+BUCKETS = 32
+HIDDEN = 256
 OUT = 16
 OUTPUT_SCALE = 2000.0  # network output unit -> centipawns
-# The output is clamped to +/-1 unit, so the old 600 cp unit made the net
-# unable to tell a queen up (950) from a rook up (500): every score past 600
-# was flattened onto the same saturated output. 2000 cp keeps material honest.
-# Integer inference divides the raw output by this to get centipawns.
 OUT_DIV = int(round(1024 * 255 / OUTPUT_SCALE))
 
 PMAP = np.full(256, 255, dtype=np.uint8)
 for i, ch in enumerate(PIECES):
     PMAP[ch] = i
 
+KING_W = PIECES.index(ord("K"))
+KING_B = PIECES.index(ord("k"))
 
-def load(paths, limit=None):
+
+def _bucket_of(ks, buckets):
+    """King bucket: 32 = exact file x rank pair; 16 = 4x4 region."""
+    if buckets == 16:
+        return ((ks & 7) // 2 + 4 * ((ks >> 3) // 2)).astype(np.uint8)
+    return ((ks & 7) + 8 * ((ks >> 3) // 2)).astype(np.uint8)
+
+
+def load(paths, limit=None, buckets=BUCKETS):
     lines = []
     for p in paths:
         with open(p, "rb") as f:
@@ -50,49 +57,56 @@ def load(paths, limit=None):
 
     pidx = PMAP[boards]  # (n, 64) piece index or 255
     sq = np.arange(64, dtype=np.uint32)
-    feats = np.full((n, 64), 0xFFFF, dtype=np.uint16)
-
     black = stm == ord("b")
-    for is_black, sel in ((False, ~black), (True, black)):
-        pi = pidx[sel]
-        s = (sq ^ 56) if is_black else sq
-        f = pi.astype(np.uint32) * 64 + s
+
+    # One feature row per perspective, mirrored like nnue::feature.
+    feats = np.full((2, n, 64), 0xFFFF, dtype=np.uint16)
+    bkt = np.zeros((2, n), dtype=np.uint8)
+    for persp in (0, 1):
+        mirror = persp == 1
+        s = (sq ^ 56) if mirror else sq
+        pi = pidx.astype(np.int64)
+        if mirror:
+            pi = np.where(pi == 255, 255, (pi + 6) % 12)
+        f = (pi.astype(np.uint32) * 64 + s).astype(np.uint16)
         f[pi == 255] = 0xFFFF
-        feats[sel] = f.astype(np.uint16)
+        feats[persp] = f
+        want = KING_B if mirror else KING_W
+        is_king = pidx == want
+        ks = np.where(is_king.any(axis=1), is_king.argmax(axis=1), 0).astype(np.uint32)
+        ks = np.where(mirror, ks ^ 56, ks)
+        bkt[persp] = _bucket_of(ks, buckets)
 
-    # King bucket from the side-to-move king, mirrored like the features.
-    king_w = PIECES.index(ord("K"))
-    king_b = PIECES.index(ord("k"))
-    want = np.where(black, king_b, king_w)[:, None]
-    is_king = pidx == want
-    ks = np.where(is_king.any(axis=1), is_king.argmax(axis=1), 0).astype(np.uint32)
-    ks = np.where(black, ks ^ 56, ks)
-    bkt = ((ks & 7) // 2 + 4 * ((ks >> 3) // 2)).astype(np.uint8)
-
-    # Mirror for black already done, so the target stays side-to-move relative.
-    return feats, bkt, score.astype(np.float32)
+    # Targets stay side-to-move relative, which is what both perspectives
+    # together are trained to produce.
+    return feats, bkt, black.astype(np.int64), score.astype(np.float32)
 
 
-def batches(feats, bkt, target, bs, rng):
-    n = feats.shape[0]
+def dense(f):
+    x = np.zeros((f.shape[0], 768), dtype=np.float32)
+    rows = np.repeat(np.arange(f.shape[0]), 64)
+    cols = f.ravel()
+    ok = cols != 0xFFFF
+    x[rows[ok], cols[ok]] = 1.0
+    return x
+
+
+def batches(feats, bkt, stm, target, bs, rng, buckets=BUCKETS):
+    n = feats.shape[1]
     order = rng.permutation(n)
     for i in range(0, n, bs):
         sel = order[i : i + bs]
-        f = feats[sel]
-        x = np.zeros((f.shape[0], 768), dtype=np.float32)
-        rows = np.repeat(np.arange(f.shape[0]), 64)
-        cols = f.ravel()
-        ok = cols != 0xFFFF
-        x[rows[ok], cols[ok]] = 1.0
-        yield x, bkt[sel], target[sel]
+        xs = np.stack([dense(feats[p][sel]) for p in (0, 1)])
+        yield xs, bkt[:, sel], stm[sel], target[sel]
 
 
 class Net:
-    def __init__(self, seed=0):
+    def __init__(self, seed=0, hidden=HIDDEN):
         rng = np.random.default_rng(seed)
-        self.w1 = (rng.standard_normal((BUCKETS, 768, HIDDEN)) * (1.0 / np.sqrt(768))).astype(np.float32)
-        self.b1 = np.zeros(HIDDEN, np.float32)
-        self.w2 = (rng.standard_normal((HIDDEN, OUT)) * (1.0 / np.sqrt(HIDDEN))).astype(np.float32)
+        self.hidden = hidden
+        self.w1 = (rng.standard_normal((BUCKETS, 768, hidden)) * (1.0 / np.sqrt(768))).astype(np.float32)
+        self.b1 = np.zeros(hidden, np.float32)
+        self.w2 = (rng.standard_normal((2 * hidden, OUT)) * (1.0 / np.sqrt(2 * hidden))).astype(np.float32)
         self.b2 = np.zeros(OUT, np.float32)
         self.w3 = (rng.standard_normal(OUT) * (1.0 / np.sqrt(OUT))).astype(np.float32)
         self.b3 = np.float32(0.0)
@@ -101,19 +115,23 @@ class Net:
         self.v = {p: np.zeros_like(getattr(self, p)) for p in self.params}
         self.t = 0
 
-    def forward(self, x, bkt):
-        h = np.empty((x.shape[0], HIDDEN), np.float32)
-        for b in range(BUCKETS):
-            sel = bkt == b
-            if not sel.any():
-                continue
-            h[sel] = np.clip(x[sel] @ self.w1[b] + self.b1, 0.0, 1.0)
-        y = np.clip(h @ self.w2 + self.b2, 0.0, 1.0)
+    def forward(self, xs, bkt, stm):
+        h = []
+        for p in (0, 1):
+            acc = np.tile(self.b1, (xs.shape[1], 1))
+            for b in range(BUCKETS):
+                sel = bkt[p] == b
+                if sel.any():
+                    acc[sel] += xs[p][sel] @ self.w1[b]
+            h.append(np.clip(acc, 0.0, 1.0))
+        lead = stm == 0
+        hs = np.where(lead[:, None], np.hstack(h), np.hstack(h[::-1]))
+        y = np.clip(hs @ self.w2 + self.b2, 0.0, 1.0)
         o = y @ self.w3 + self.b3
-        return h, y, o
+        return h, hs, y, o
 
-    def predict(self, x, bkt):
-        return self.forward(x, bkt)[2] * OUTPUT_SCALE
+    def predict(self, xs, bkt, stm):
+        return self.forward(xs, bkt, stm)[3] * OUTPUT_SCALE
 
     def step(self, grads, lr, b1=0.9, b2=0.999, eps=1e-8):
         self.t += 1
@@ -125,41 +143,43 @@ class Net:
             setattr(self, p, getattr(self, p) - lr * mhat / (np.sqrt(vhat) + eps))
 
 
-def train(net, feats, bkt, target, epochs, lr, bs, seed=0, wd=1e-6):
+def train(net, feats, bkt, stm, target, epochs, lr, bs, seed=0, wd=1e-6):
     rng = np.random.default_rng(seed)
-    t = np.clip(target / OUTPUT_SCALE, -1.0, 1.0)
-    n = feats.shape[0]
+    n = feats.shape[1]
     steps_per_epoch = max(1, (n + bs - 1) // bs)
     total_steps = steps_per_epoch * epochs
     step = 0
     for ep in range(epochs):
         total = 0.0
         seen = 0
-        for x, bb, tb in batches(feats, bkt, target, bs, rng):
+        for xs, bb, ss, tb in batches(feats, bkt, stm, target, bs, rng):
             tt = np.clip(tb / OUTPUT_SCALE, -1.0, 1.0)
-            h, y, o = net.forward(x, bb)
+            h, hs, y, o = net.forward(xs, bb, ss)
             oc = np.clip(o, -1.0, 1.0)
             diff = oc - tt
             total += float((diff * diff).sum())
-            seen += x.shape[0]
-            d_o = 2.0 * diff / x.shape[0]
+            seen += xs.shape[1]
+            d_o = 2.0 * diff / xs.shape[1]
             d_o[(o < -1.0) | (o > 1.0)] = 0.0
             g = {}
             g["w3"] = y.T @ d_o
             g["b3"] = np.float32(d_o.sum())
             d_y = np.outer(d_o, net.w3) * ((y > 0.0) & (y < 1.0))
-            g["w2"] = h.T @ d_y
+            g["w2"] = hs.T @ d_y
             g["b2"] = d_y.sum(axis=0)
-            d_h = (d_y @ net.w2.T) * ((h > 0.0) & (h < 1.0))
+            d_hs = (d_y @ net.w2.T) * ((hs > 0.0) & (hs < 1.0))
+            lead = ss == 0
+            d_h = [np.where(lead[:, None], d_hs[:, : net.hidden], d_hs[:, net.hidden :]),
+                   np.where(lead[:, None], d_hs[:, net.hidden :], d_hs[:, : net.hidden])]
             g["w1"] = np.zeros_like(net.w1)
-            for b in range(BUCKETS):
-                sel = bb == b
-                if sel.any():
-                    g["w1"][b] = x[sel].T @ d_h[sel]
-            g["b1"] = d_h.sum(axis=0)
+            for p in (0, 1):
+                for b in range(BUCKETS):
+                    sel = bb[p] == b
+                    if sel.any():
+                        g["w1"][b] += xs[p][sel].T @ d_h[p][sel]
+            g["b1"] = d_h[0].sum(axis=0) + d_h[1].sum(axis=0)
             for k in ("w1", "w2", "w3"):
                 g[k] = g[k] + wd * getattr(net, k)
-            # cosine decay to 10% of the starting rate
             cur_lr = lr * (0.1 + 0.9 * 0.5 * (1 + np.cos(np.pi * step / total_steps)))
             net.step(g, cur_lr)
             step += 1
@@ -183,7 +203,7 @@ def save(path, net):
     w1i, b1i, w2i, b2i, w3i, b3i = quantise(net)
     with open(path, "wb") as f:
         f.write(b"CFNN")
-        f.write(struct.pack("<IIII", 2, HIDDEN, OUT, OUT_DIV))
+        f.write(struct.pack("<IIII", 3, net.hidden, OUT, OUT_DIV))
         f.write(w1i.astype("<i2").tobytes())
         f.write(b1i.astype("<i4").tobytes())
         f.write(w2i.astype("<i2").tobytes())
@@ -208,32 +228,24 @@ def main():
     if not paths:
         raise SystemExit(f"no data files match {args.data}")
     print("files:", paths)
-    feats, bkt, target = load(paths, args.limit)
-    print(f"positions: {feats.shape[0]}")
+    feats, bkt, stm, target = load(paths, args.limit)
+    print(f"positions: {feats.shape[1]}")
 
-    n = feats.shape[0]
+    n = feats.shape[1]
     cut = int(n * 0.97)
     split = np.random.default_rng(7).permutation(n)
     tr, va = split[:cut], split[cut:]
 
     net = Net()
-    for ep in train(net, feats[tr], bkt[tr], target[tr], args.epochs, args.lr, args.batch):
+    for ep in train(net, feats[:, tr], bkt[:, tr], stm[tr], target[tr], args.epochs, args.lr, args.batch):
         if ep % 3 == 2:
-            pred = net.predict(_dense(feats[va]), bkt[va]) * 1.0
+            xs = np.stack([dense(feats[p][va]) for p in (0, 1)])
+            pred = net.predict(xs, bkt[:, va], stm[va])
             err = pred - target[va]
             print(f"          val rmse {np.sqrt((err**2).mean()):6.1f} cp  "
-                  f"sign {int((np.sign(pred)==np.sign(target[va])).mean()*100)}%", flush=True)
+                  f"corr {np.corrcoef(pred, target[va])[0,1]:.4f}", flush=True)
             _save_npz(net, args.save)
     save(args.out, net)
-
-
-def _dense(f):
-    x = np.zeros((f.shape[0], 768), np.float32)
-    rows = np.repeat(np.arange(f.shape[0]), 64)
-    cols = f.ravel()
-    ok = cols != 0xFFFF
-    x[rows[ok], cols[ok]] = 1.0
-    return x
 
 
 def _save_npz(net, path):

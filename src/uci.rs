@@ -22,6 +22,7 @@ enum Cmd {
     SetHash(usize),
     SetThreads(usize),
     SetEval(bool),
+    SetBlend(bool),
     ClearHash,
     Quit,
 }
@@ -64,6 +65,7 @@ impl Uci {
                     Cmd::SetHash(mb) => searcher.set_hash(mb),
                     Cmd::SetThreads(n) => searcher.set_threads(n),
                     Cmd::SetEval(on) => searcher.set_nnue(on),
+                    Cmd::SetBlend(on) => searcher.set_blend(on),
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,
                 }
@@ -108,7 +110,7 @@ impl Uci {
                 println!("id author {}", ENGINE_AUTHOR);
                 println!("option name Hash type spin default 64 min 1 max 4096");
                 println!("option name Threads type spin default 1 min 1 max 32");
-                println!("option name EvalType type combo default Hand var NNUE var Hand");
+                println!("option name EvalType type combo default Hand var NNUE var Blend var Hand");
                 println!("option name Clear Hash type button");
                 println!("uciok");
             }
@@ -164,11 +166,12 @@ impl Uci {
                             let _ = self.tx.send(Cmd::SetThreads(t));
                         }
                     } else if n.eq_ignore_ascii_case("EvalType") {
-                        let on = value
-                            .as_ref()
-                            .map(|v| !v.eq_ignore_ascii_case("Hand"))
-                            .unwrap_or(false);
+                        let mode = value.clone().unwrap_or_default();
+                        let on = !mode.eq_ignore_ascii_case("Hand");
                         let _ = self.tx.send(Cmd::SetEval(on));
+                        let _ = self
+                            .tx
+                            .send(Cmd::SetBlend(mode.eq_ignore_ascii_case("Blend")));
                     } else if n.eq_ignore_ascii_case("Clear Hash") {
                         let _ = self.tx.send(Cmd::ClearHash);
                     }

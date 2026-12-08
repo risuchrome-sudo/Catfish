@@ -1,25 +1,27 @@
 //! Learned evaluation (small NNUE-style network).
 //!
-//! Layout: 16 king buckets x 768 inputs (12 piece types x 64 squares, mirrored
-//! for the side to move) -> 128 clipped-ReLU -> 16 clipped-ReLU -> 1, all
-//! integer at inference time. The bucket comes from the side-to-move king's 4x4
-//! region, so a piece is worth different things depending on where the king
-//! stands. The first layer is folded into an incrementally updated accumulator,
-//! one per perspective; a king move rebuilds that perspective's accumulator.
+//! Layout: 32 king buckets x 768 inputs (12 piece types x 64 squares, mirrored
+//! for the perspective's side) -> 256 clipped-ReLU -> 16 clipped-ReLU -> 1, all
+//! integer at inference time. Both perspectives feed the output layer, the side
+//! to move's half first, so the network sees the opponent's king position too.
+//! The bucket comes from each perspective's own king (file x rank pair), so a
+//! piece is worth different things depending on where that king stands. The
+//! first layer is folded into an incrementally updated accumulator per
+//! perspective; a king move rebuilds that perspective's accumulator.
 
 use crate::types::*;
 use std::sync::OnceLock;
 
-pub const HIDDEN: usize = 128;
+pub const HIDDEN: usize = 256;
 pub const N_OUT: usize = 16;
 pub const PERSP: usize = 2;
-pub const BUCKETS: usize = 16;
+pub const BUCKETS: usize = 32;
 pub const N_IN: usize = BUCKETS * 768;
 
-/// King's 4x4 region: files paired, ranks paired, a1 first.
+/// King's bucket: exact file, rank pair, a1 first (own side of the board).
 #[inline(always)]
 pub fn bucket_of(sq: usize) -> usize {
-    (sq & 7) / 2 + 4 * ((sq >> 3) / 2)
+    (sq & 7) + 8 * ((sq >> 3) / 2)
 }
 
 /// Square of `persp`'s king, 0 if the board holds no king of that colour.
@@ -58,14 +60,12 @@ pub struct Nnue {
     /// [BUCKETS * 768 * HIDDEN], feature-major.
     pub w1: Vec<i16>,
     pub b1: Vec<i32>,
-    /// [HIDDEN * N_OUT], hidden-major.
+    /// [N_OUT * 2 * HIDDEN], side-to-move half first.
     pub w2: Vec<i16>,
     pub b2: Vec<i32>,
     pub w3: Vec<i16>,
     pub b3: i32,
     pub out_div: i32,
-    /// 16 for king-bucketed nets, 1 for the older flat layout.
-    pub buckets: usize,
 }
 
 impl Nnue {
@@ -79,14 +79,9 @@ impl Nnue {
         let hidden = rd(8);
         let n_out = rd(12);
         let out_div = rd(16) as i32;
-        if hidden != HIDDEN || n_out != N_OUT {
+        if version != 3 || hidden != HIDDEN || n_out != N_OUT {
             return None;
         }
-        let buckets = match version {
-            1 => 1,
-            2 => BUCKETS,
-            _ => return None,
-        };
         let mut off = 20;
         let i16s = |n: usize, off: &mut usize, bytes: &[u8]| -> Option<Vec<i16>> {
             let end = *off + n * 2;
@@ -112,9 +107,9 @@ impl Nnue {
             *off = end;
             Some(v)
         };
-        let w1 = i16s(buckets * 768 * HIDDEN, &mut off, &bytes)?;
+        let w1 = i16s(BUCKETS * 768 * HIDDEN, &mut off, &bytes)?;
         let b1 = i32s(HIDDEN, &mut off, &bytes)?;
-        let w2 = i16s(HIDDEN * N_OUT, &mut off, &bytes)?;
+        let w2 = i16s(N_OUT * 2 * HIDDEN, &mut off, &bytes)?;
         let b2 = i32s(N_OUT, &mut off, &bytes)?;
         let w3 = i16s(N_OUT, &mut off, &bytes)?;
         let b3 = i32s(1, &mut off, &bytes)?[0];
@@ -126,7 +121,6 @@ impl Nnue {
             w3,
             b3,
             out_div: if out_div == 0 { 653 } else { out_div },
-            buckets,
         })
     }
 
@@ -140,22 +134,12 @@ impl Nnue {
         }
     }
 
-    /// King bucket to use for `persp` on `board` with this net's layout.
-    #[inline(always)]
-    fn bucket_for(&self, persp: usize, board: &[u8; 64]) -> usize {
-        if self.buckets == 1 {
-            0
-        } else {
-            bucket(persp, board)
-        }
-    }
-
     /// Fully rebuild the accumulator for `persp` from the board.
     pub fn refresh(&self, acc: &mut [i32], persp: usize, board: &[u8; 64]) {
         for h in 0..HIDDEN {
             acc[h] = self.b1[h];
         }
-        let bkt = self.bucket_for(persp, board);
+        let bkt = bucket(persp, board);
         for sq in 0..64 {
             let p = board[sq];
             if p != EMPTY {
@@ -174,14 +158,14 @@ impl Nnue {
             let (a, b) = (before[sq], after[sq]);
             a != b && (a == KING as u8 || a == (KING + 6) as u8 || b == KING as u8 || b == (KING + 6) as u8)
         });
-        if king_moved && self.buckets > 1 {
+        if king_moved {
             for persp in 0..2 {
                 self.refresh(&mut out[persp * HIDDEN..(persp + 1) * HIDDEN], persp, after);
             }
             return;
         }
-        let b0 = self.bucket_for(0, after);
-        let b1 = self.bucket_for(1, after);
+        let b0 = bucket(0, after);
+        let b1 = bucket(1, after);
         for sq in 0..64 {
             let a = before[sq];
             let b = after[sq];
@@ -201,20 +185,25 @@ impl Nnue {
         }
     }
 
-    /// Evaluate from the side to move's accumulator (HIDDEN ints).
-    pub fn eval(&self, acc: &[i32]) -> i32 {
+    /// Evaluate from the side to move's point of view. `acc` holds both
+    /// perspectives (2 * HIDDEN ints), `stm` selects which one leads.
+    pub fn eval(&self, acc: &[i32], stm: usize) -> i32 {
         // Activations stay in 0..255 so the second layer can run as packed
         // 16-bit multiply-adds instead of 32-bit multiplies.
-        let mut a1 = [0i16; HIDDEN];
-        for h in 0..HIDDEN {
-            a1[h] = (((acc[h] * 255) >> 10).clamp(0, 255)) as i16;
+        let mut a1 = [0i16; 2 * HIDDEN];
+        for p in 0..2 {
+            let src = &acc[p * HIDDEN..(p + 1) * HIDDEN];
+            let dst = if p == stm { 0 } else { HIDDEN };
+            for h in 0..HIDDEN {
+                a1[dst + h] = (((src[h] * 255) >> 10).clamp(0, 255)) as i16;
+            }
         }
         let mut y2 = [0i32; N_OUT];
         for k in 0..N_OUT {
             let mut s = self.b2[k];
-            let col = &self.w2[k * HIDDEN..k * HIDDEN + HIDDEN];
-            for h in 0..HIDDEN {
-                s += (col[h] as i32) * (a1[h] as i32);
+            let col = &self.w2[k * 2 * HIDDEN..(k + 1) * 2 * HIDDEN];
+            for i in 0..2 * HIDDEN {
+                s += (col[i] as i32) * (a1[i] as i32);
             }
             y2[k] = (s >> 10).clamp(0, 255);
         }

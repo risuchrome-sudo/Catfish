@@ -97,8 +97,10 @@ fn rust_matches_python_reference() {
 
         let board = parse_board(board_s);
         let persp = if side == "b" { 1 } else { 0 };
-        let mut acc = vec![0i32; HIDDEN];
-        net.refresh(&mut acc, persp, &board);
-        assert_eq!(net.eval(&acc), want, "board {}", board_s);
+        let mut acc = vec![0i32; 2 * HIDDEN];
+        for p in 0..2 {
+            net.refresh(&mut acc[p * HIDDEN..(p + 1) * HIDDEN], p, &board);
+        }
+        assert_eq!(net.eval(&acc, persp), want, "board {}", board_s);
     }
 }
