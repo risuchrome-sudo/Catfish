@@ -25,9 +25,66 @@ pub struct Limits {
     pub infinite: bool,
 }
 
+/// Search constants that were originally tuned against the hand-written
+/// evaluation. The ported net scores on Stockfish's own scale, so these are
+/// overridable at runtime through the `Tune` UCI option, which lets a sweep
+/// test margins without a rebuild per configuration.
+#[derive(Clone, Copy)]
+pub struct Tune {
+    pub rfp_imp: i32,
+    pub rfp: i32,
+    pub razor: i32,
+    pub fut: i32,
+    pub lmp_imp: i32,
+    pub lmp: i32,
+    pub lmr_num: f32,
+    pub lmr_den: f32,
+    pub nmp_base: i32,
+    pub nmp_div: i32,
+    pub hist_div: i32,
+    /// Opt-in search features that measured no gain on 800 and 200 games
+    /// respectively, so they stay off unless a sweep switches them on.
+    pub iir: bool,
+    pub se: bool,
+}
+
+impl Default for Tune {
+    fn default() -> Tune {
+        Tune {
+            rfp_imp: 70,
+            rfp: 90,
+            razor: 300,
+            fut: 100,
+            lmp_imp: 6,
+            lmp: 4,
+            lmr_num: 0.75,
+            lmr_den: 2.25,
+            nmp_base: 3,
+            nmp_div: 6,
+            hist_div: 8_000,
+            iir: false,
+            se: false,
+        }
+    }
+}
+
+impl Tune {
+    fn lmr_table(&self) -> [[i32; 64]; 64] {
+        let mut lmr = [[0i32; 64]; 64];
+        for d in 1..64 {
+            for m in 1..64 {
+                lmr[d][m] =
+                    (self.lmr_num + (d as f32).ln() * (m as f32).ln() / self.lmr_den).round() as i32;
+            }
+        }
+        lmr
+    }
+}
+
 pub struct Searcher {
     pub tt: Arc<TT>,
     threads: usize,
+    tune: Tune,
     killers: [[Move; 2]; MAX_PLY + 2],
     history: [[[i32; 64]; 64]; 2],
     counter: [[Move; 64]; 64],
@@ -36,6 +93,8 @@ pub struct Searcher {
     /// Continuation history, indexed [prev piece][prev to][piece][to]. Rewards a
     /// quiet move that has often been good right after the same opponent reply.
     cont_hist: Box<[i32; 6 * 64 * 6 * 64]>,
+    /// Move excluded at each ply, used by the singular-extension probe.
+    excl: [Move; MAX_PLY + 2],
     /// Static eval of the position at each ply, so a node knows whether the
     /// side to move is improving (eval up relative to its own previous turn).
     static_stack: [i32; MAX_PLY + 2],
@@ -84,23 +143,20 @@ const MVV: [i32; 6] = [100, 320, 330, 500, 950, 20000];
 
 impl Searcher {
     pub fn new(hash_mb: usize) -> Searcher {
-        let mut lmr = [[0i32; 64]; 64];
-        for d in 1..64 {
-            for m in 1..64 {
-                lmr[d][m] = (0.75 + (d as f32).ln() * (m as f32).ln() / 2.25).round() as i32;
-            }
-        }
+        let tune = Tune::default();
         Searcher {
             tt: Arc::new(TT::new(hash_mb)),
             threads: 1,
+            tune,
             killers: [[Move::NULL; 2]; MAX_PLY + 2],
             history: [[[0i32; 64]; 64]; 2],
             counter: [[Move::NULL; 64]; 64],
             prev_moves: [Move::NULL; MAX_PLY + 2],
             prev_pieces: [0; MAX_PLY + 2],
             cont_hist: Box::new([0; 6 * 64 * 6 * 64]),
+            excl: [Move::NULL; MAX_PLY + 2],
             static_stack: [0; MAX_PLY + 2],
-            lmr,
+            lmr: tune.lmr_table(),
             // The learned evaluation is opt-in: it is only enabled when a net
             // has been shown to beat the hand-written one in a match.
             nnue_on: false,
@@ -301,6 +357,9 @@ impl Searcher {
         let mut tried = 0;
         for i in 0..list.len {
             let mv = Self::pick_next(&mut list, &mut scores, i);
+            if mv == self.excl[ply] {
+                continue;
+            }
             if !in_check && !is_capture_or_promo(mv) {
                 continue;
             }
@@ -408,10 +467,14 @@ impl Searcher {
         }
 
         let mut tt_move = Move::NULL;
+        let is_excluded = self.excl[ply] != Move::NULL;
         if let Some(d) = self.tt.probe(pos.key) {
             tt_move = d.mv;
+            if is_excluded {
+                tt_move = Move::NULL;
+            }
             let tt_score = d.score;
-            if !pv_node && !root && d.depth >= depth {
+            if !pv_node && !root && !is_excluded && d.depth >= depth {
                 let score = if tt_score > MATE_THRESHOLD {
                     tt_score - ply as i32
                 } else if tt_score < -MATE_THRESHOLD {
@@ -428,6 +491,39 @@ impl Searcher {
             }
         }
 
+        // Singular extension: when the hash move beats every alternative by a
+        // clear margin, it is extended. The probe re-searches this position
+        // with the hash move excluded, at reduced depth.
+        let mut extension = 0;
+        if self.tune.se && !root && depth >= 8 && !in_check && !is_excluded && tt_move != Move::NULL {
+            if let Some(d) = self.tt.probe(pos.key) {
+                if d.depth >= depth - 3 {
+                    let tt_score = if d.score > MATE_THRESHOLD {
+                        d.score - ply as i32
+                    } else if d.score < -MATE_THRESHOLD {
+                        d.score + ply as i32
+                    } else {
+                        d.score
+                    };
+                    let singular = tt_score - 2 * depth;
+                    let se_depth = ((depth - 1) / 2).max(1);
+                    self.excl[ply] = tt_move;
+                    let v = self.negamax(pos, se_depth, singular - 1, singular, ply, false, false);
+                    self.excl[ply] = Move::NULL;
+                    if v < singular {
+                        extension = 1;
+                    }
+                }
+            }
+        }
+        depth += extension;
+
+        // Internal iterative reduction: with no hash move the move loop has to
+        // guess, so search a ply shallower first and let that fill the table.
+        if self.tune.iir && depth >= 4 && tt_move == Move::NULL && !in_check && pv_node {
+            depth -= 1;
+        }
+
         let static_eval = if in_check { -INF } else { self.eval_pos(pos, ply) };
         let in_check_now = in_check;
         self.static_stack[ply] = static_eval;
@@ -439,14 +535,18 @@ impl Searcher {
 
         // Reverse futility pruning.
         if !pv_node && !in_check && depth <= 6 {
-            let margin = if improving { 70 * depth } else { 90 * depth };
+            let margin = if improving {
+                self.tune.rfp_imp * depth
+            } else {
+                self.tune.rfp * depth
+            };
             if static_eval - margin >= beta {
                 return static_eval - margin;
             }
         }
 
         // Razoring.
-        if !pv_node && !in_check && depth <= 3 && static_eval + 300 * depth < alpha {
+        if !pv_node && !in_check && depth <= 3 && static_eval + self.tune.razor * depth < alpha {
             let v = self.qsearch(pos, alpha, beta, ply);
             if v < alpha {
                 return v;
@@ -458,7 +558,7 @@ impl Searcher {
             let non_pawn = pos.by_type[KNIGHT] | pos.by_type[BISHOP] | pos.by_type[ROOK]
                 | pos.by_type[QUEEN];
             if non_pawn & pos.by_color[pos.side as usize] != 0 {
-                let r = 3 + depth / 6;
+                let r = self.tune.nmp_base + depth / self.tune.nmp_div;
                 let old_ep = pos.ep;
                 let old_key = pos.key;
                 let z = crate::board::zobrist_for_null();
@@ -502,6 +602,9 @@ impl Searcher {
 
         for i in 0..list.len {
             let mv = Self::pick_next(&mut list, &mut scores, i);
+            if mv == self.excl[ply] {
+                continue;
+            }
             let is_quiet = !is_capture_or_promo(mv);
             let gives_check;
             let moving_piece = pos.board[mv.from() as usize] as usize % 6;
@@ -526,15 +629,15 @@ impl Searcher {
             if !in_check && !pv_node && !gives_check {
                 if is_quiet {
                     // Futility: far below alpha and too little depth left to recover.
-                    if depth <= 2 && static_eval + 100 * depth <= alpha {
+                    if depth <= 2 && static_eval + self.tune.fut * depth <= alpha {
                         pos.unmake(u);
                         continue;
                     }
                     // Late move pruning: the nth quiet move is rarely the best one.
                     let limit = if improving {
-                        6 + depth * depth
+                        self.tune.lmp_imp + depth * depth
                     } else {
-                        4 + depth * depth / 2
+                        self.tune.lmp + depth * depth / 2
                     };
                     if depth <= 5 && moves_searched as i32 > limit {
                         pos.unmake(u);
@@ -568,7 +671,7 @@ impl Searcher {
                         // Moves with a good history score are searched deeper.
                         let hist = self.history[mover as usize][mv.from() as usize]
                             [mv.to() as usize];
-                        r -= (hist / 8_000).clamp(-2, 2);
+                        r -= (hist / self.tune.hist_div).clamp(-2, 2);
                     }
                     r = r.clamp(0, (depth - 1).max(0));
                 }
@@ -672,7 +775,9 @@ impl Searcher {
         } else {
             best
         };
-        self.tt.store(pos.key, best_move, store_score, depth, flag);
+        if !is_excluded {
+            self.tt.store(pos.key, best_move, store_score, depth, flag);
+        }
 
         best
     }
@@ -707,6 +812,7 @@ impl Searcher {
         Searcher {
             tt: self.tt.clone(),
             threads: 1,
+            tune: self.tune,
             sfnet_wanted: self.sfnet_wanted,
             sf_full: self.sf_full,
             sf_verify: self.sf_verify,
@@ -716,6 +822,7 @@ impl Searcher {
             prev_moves: [Move::NULL; MAX_PLY + 2],
             prev_pieces: [0; MAX_PLY + 2],
             cont_hist: Box::new([0; 6 * 64 * 6 * 64]),
+            excl: [Move::NULL; MAX_PLY + 2],
             static_stack: [0; MAX_PLY + 2],
             lmr: self.lmr,
             nnue_on: self.nnue_on,
@@ -746,6 +853,39 @@ impl Searcher {
 
     pub fn set_threads(&mut self, n: usize) {
         self.threads = n.clamp(1, 32);
+    }
+
+    /// Override the search margins from a `key=value,key=value` list, so a
+    /// sweep can test them without a rebuild. Unknown keys are ignored.
+    pub fn set_tune(&mut self, spec: &str) {
+        let mut t = self.tune;
+        for item in spec.split(',').filter(|s| !s.trim().is_empty()) {
+            let (k, v) = match item.split_once('=') {
+                Some(kv) => kv,
+                None => continue,
+            };
+            let k = k.trim().to_ascii_lowercase();
+            let iv = v.trim().parse::<i32>();
+            let fv = v.trim().parse::<f32>();
+            match (k.as_str(), iv, fv) {
+                ("rfp_imp", Ok(n), _) => t.rfp_imp = n,
+                ("rfp", Ok(n), _) => t.rfp = n,
+                ("razor", Ok(n), _) => t.razor = n,
+                ("fut", Ok(n), _) => t.fut = n,
+                ("lmp_imp", Ok(n), _) => t.lmp_imp = n,
+                ("lmp", Ok(n), _) => t.lmp = n,
+                ("nmp_base", Ok(n), _) => t.nmp_base = n,
+                ("nmp_div", Ok(n), _) => t.nmp_div = n.max(1),
+                ("hist_div", Ok(n), _) => t.hist_div = n.max(1),
+                ("iir", Ok(n), _) => t.iir = n != 0,
+                ("se", Ok(n), _) => t.se = n != 0,
+                ("lmr_num", _, Ok(x)) => t.lmr_num = x,
+                ("lmr_den", _, Ok(x)) => t.lmr_den = if x > 0.0 { x } else { t.lmr_den },
+                _ => {}
+            }
+        }
+        self.tune = t;
+        self.lmr = t.lmr_table();
     }
     /// Stop printing `info` lines (used by the data generator).
     pub fn set_silent(&mut self) {

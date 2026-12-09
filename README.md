@@ -23,7 +23,19 @@ printf 'uci\nposition startpos\ngo movetime 1000\nquit\n' | ./target/release/cat
 
 UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
 `EvalType` (`Hand` by default, `NNUE`, `Blend`, or `SFNet`), `SfNetFile`
-(default `nets/sf.nnue`) and `Clear Hash`.
+(default `nets/sf.nnue`), `Tune` and `Clear Hash`.
+
+`Tune` overrides the search margins for tuning runs without a rebuild, as a
+comma-separated `key=value` list: `rfp_imp`, `rfp`, `razor`, `fut`, `lmp_imp`,
+`lmp`, `lmr_num`, `lmr_den`, `nmp_base`, `nmp_div`, `hist_div`, `iir` and `se`.
+The defaults are the shipped constants; an empty value restores them. `iir`
+(internal iterative reduction) and `se` (singular extensions) are off by
+default: they measured 47.2% and 49.5% against the shipped search, so they are
+kept only as opt-in experiments.
+
+```
+setoption name Tune value rfp=120,rfp_imp=90
+```
 
 ### The ported Stockfish network (`EvalType=SFNet`)
 

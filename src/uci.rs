@@ -25,6 +25,7 @@ enum Cmd {
     SetBlend(bool),
     SetSfNet(bool),
     LoadSfNet(String),
+    SetTune(String),
     ClearHash,
     Quit,
 }
@@ -76,6 +77,7 @@ impl Uci {
                         }
                         searcher.reload_sfnet();
                     }
+                    Cmd::SetTune(s) => searcher.set_tune(&s),
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,
                 }
@@ -122,6 +124,7 @@ impl Uci {
                 println!("option name Threads type spin default 1 min 1 max 32");
                 println!("option name EvalType type combo default Hand var NNUE var Blend var SFNet var Hand");
                 println!("option name SfNetFile type string default nets/sf.nnue");
+                println!("option name Tune type string default ");
                 println!("option name Clear Hash type button");
                 println!("uciok");
             }
@@ -188,6 +191,10 @@ impl Uci {
                     } else if n.eq_ignore_ascii_case("SfNetFile") {
                         let path = value.clone().unwrap_or_default();
                         let _ = self.tx.send(Cmd::LoadSfNet(path));
+                    } else if n.eq_ignore_ascii_case("Tune") {
+                        let _ = self
+                            .tx
+                            .send(Cmd::SetTune(value.clone().unwrap_or_default()));
                     } else if n.eq_ignore_ascii_case("Clear Hash") {
                         let _ = self.tx.send(Cmd::ClearHash);
                     }
