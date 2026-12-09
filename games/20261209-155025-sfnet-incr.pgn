@@ -1,0 +1,520 @@
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 exd4 8. Nxd4 Qf6 9. Nf3 Qg6 10. Re1 f5 11. Nc3 Rb8 12. Ng5 Ne5 13. Ncxe4 fxe4 14. Rxe4 d6 15. Bf7+ Qxf7 16. Nxf7 Kxf7 17. c4 bxc4 18. b3 cxb3 19. axb3 Be7 20. Bf4 Kf8 21. Bxe5 dxe5 22. Rc4 Bd6 23. Qf3+ Ke7 24. Qg3 Kf7 25. Rac1 Bd7 26. Qe3 Kf8 27. R4c3 Bf5 28. Rxc7 h6 29. R7c6 Ke7 30. Qd2 Rhd8 31. Qe3 Rh8 32. Rxa6 Rhd8 33. h3 Rd7 34. h4 Rb5 35. Qf3 e4 36. Qc3 Be5 37. Qc4 Rbd5 38. Rf1 R5d6 39. Rxd6 Bxd6 40. Re1 Rc7 41. Qd4 Ke6 42. b4 Be5 43. Qd2 Rd7 44. Qe2 Kf6 45. g4 Bg6 46. Qa6+ Rd6 47. Qa8 h5 48. Qf8+ Ke6 49. Kg2 hxg4 50. Qc8+ Kf6 51. Qxg4 Bf5 52. Qg5+ Ke6 53. Qh5 Rd8 54. Qe2 Ke7 55. Qe3 Ke6 56. b5 Rd3 57. Qc5 Rc3 58. Qb4 Rc8 59. b6 Rb8 60. b7 g6 61. Rb1 Bd6 62. Qb3+ Ke7 63. Qe3 Ke8 64. f3 Be5 65. Rb5 Kf7 66. fxe4 Be6 67. Qb6 Kf6 68. Rxe5 Kxe5 69. Qc7+ Kxe4 70. Qxb8 Bd5 71. Kh2 Bc6 72. Qa7 Bxb7 73. Qxb7+ Ke5 74. Qe7+ Kd5 75. h5 gxh5 76. Qc7 Ke6 77. Qh7 h4 78. Qe4+ Kd6 79. Qa4 Kd5 80. Qb5+ Kd4 81. Kg1 Kc3 82. Qe5+ Kc4 83. Qb2 h3 84. Kh2 Kd5 85. Qh8 Ke4 86. Qg8 Kd4 87. Qg7+ Kd5 88. Qg4 Ke5 89. Qh5+ Kd4 90. Qa5 Ke4 91. Qb4+ Kd5 92. Kg1 Ke5 93. Qe7+ Kd5 94. Qe8 Kd4 95. Kf2 h2 96. Qd8+ Kc5 97. Qc7+ Kd5 98. Qf7+ Ke5 99. Qe7+ Kd5 100. Qf7+ Ke5 101. Qe7+ Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nge7 4. Nc3 a6 5. Bc4 Ng6 6. O-O Bc5 7. Bd5 O-O 8. d3 d6 9. Bxc6 bxc6 10. Na4 Ba7 11. d4 f5 12. Nc3 fxe4 13. Bg5 Qe8 14. Nxe4 Bg4 15. Qe2 exd4 16. Rfd1 Ne5 17. Kh1 Bh5 18. a3 Bxf3 19. gxf3 Qh5 20. Kg2 Rxf3 21. h4 Qg4+ 22. Kf1 Qh3+ 23. Ke1 Qf5 24. Ra2 Rf8 25. Kd2 Bb6 26. Kc1 c5 27. a4 Ba5 28. Kb1 Rb8 29. Rg1 c4 30. Bf6 g6 31. Bxe5 d3 32. cxd3 cxd3 33. Nf6+ Qxf6 34. Qxd3 dxe5 35. Qd5+ Kh8 36. Qxa5 Rxf2 37. Rc1 e4 38. Qc3 Qxc3 39. Rxc3 c5 40. a5 Kg7 41. b3 Rxa2 42. Kxa2 Re8 43. Rc2 e3 44. Re2 Kf6 45. Kb2 Kf5 46. Kc2 Re6 47. Kd3 Kf4 48. Re1 Rd6+ 49. Kc4 Kf3 50. Kxc5 Re6 51. Kd5 Re8 52. Kc6 Kf2 53. Rb1 Re5 54. Ra1 Rb5 55. Rh1 Rxa5 56. Rh2+ Ke1 57. Rh1+ Kd2 58. b4 Re5 59. Kd6 Re8 60. h5 e2 61. hxg6 hxg6 62. Kc5 g5 63. Rh2 Kd1 64. Rh1+ e1=Q 65. Rxe1+ Kxe1 66. Kd6 g4 67. b5 axb5 68. Kd7 g3 69. Kxe8 Kf1 70. Ke7 b4 71. Ke6 Ke2 72. Ke5 Ke1 73. Ke4 Kd2 74. Kf3 Kc3 75. Kxg3 Kd3 76. Kf4 b3 77. Ke5 b2 78. Kd5 Kc3 79. Ke5 Kc2 80. Kd4 Kb1 81. Ke3 Kc2 82. Kd4 Kb3 83. Ke5 Ka2 84. Kd4 Kb3 85. Ke5 Kc3 86. Kd5 Kd3 87. Ke5 Kd2 88. Kd5 Kd3 89. Ke5 Kd2 90. Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 Bd6 6. Nbd2 exd4 7. cxd4 Bb4 8. d5 Ne7 9. O-O O-O 10. Qc2 d6 11. a3 Bc5 12. b4 Bf5 13. bxc5 Bxe4 14. Nxe4 Nxe4 15. Bd3 Nxc5 16. Bxh7+ Kh8 17. Bf5 Nxd5 18. Kh1 Qf6 19. Bb2 Qh6 20. Rg1 Kg8 21. Rae1 Qf4 22. Rd1 c6 23. Rd4 Qh6 24. Rh4 Qxh4 25. Nxh4 a5 26. Bh7+ Kh8 27. Rf1 Nf4 28. h3 Rfe8 29. Bd4 Re2 30. Qf5 Nce6 31. Bc3 Nd5 32. Qxf7 Nxc3 33. Qh5 Nf4 34. Ng6+ Nxg6 35. Bxg6+ Kg8 36. h4 Ra7 37. Qh7+ Kf8 38. Qh8+ Ke7 39. Qe8+ Kf6 40. Qf7+ Ke5 41. Qxg7+ Ke6 42. Qf7+ Ke5 43. Qg7+ Ke6 44. h5 d5 45. Qf7+ Kd6 46. Qf6+ Re6 47. Qf8+ Kc7 48. Qg7+ Kd6 49. Bf5 Re4 50. f4 Ra8 51. h6 Re3 52. Kh2 Kc5 53. Rc1 d4 54. Bd7 Kd5 55. h7 Re4 56. Rg1 Re2 57. Bh3 Kc4 58. Qxb7 Rh8 59. Rc1 Kc5 60. Kh1 Re4 61. Qg7 Ree8 62. g4 Rd8 63. Kg2 Rde8 64. g5 Kc4 65. Kh1 Rd8 66. Qb7 Kc5 67. Qa7+ Kb5 68. Qb7+ Kc5 69. Qa7+ Kb5 70. Bg2 Rd6 71. Qg7 Rdd8 72. Qb7+ Kc4 73. Bf1+ Kd5 74. Re1 d3 75. Bxd3 Kd4 76. Bf5 Kc5 77. Qa7+ Kc4 78. Qa6+ Kb3 79. Qxa5 Nd5 80. Qc5 Rxh7+ 81. Bxh7 Nc3 82. Qb4+ Ka2 83. Qxc3 Rd1 84. Rxd1 c5 85. Rd2# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. Re1 Ng4 6. Rf1 Nf6 7. Nc3 d6 8. d3 Bg4 9. Bg5 Nd4 10. a3 c6 11. Rb1 Qd7 12. Ra1 Bxf3 13. Bxf7+ Qxf7 14. gxf3 Qg6 15. h4 Kd7 16. Na4 h6 17. Nxc5+ dxc5 18. c3 Nb5 19. Kh1 hxg5 20. c4 Nd4 21. Kg2 Rxh4 22. Rg1 Rh2+ 23. Kxh2 Rh8+ 24. Kg2 Rd8 25. Qd2 b6 26. Raf1 Ne6 27. Ra1 Qh5 28. Rh1 Qe8 29. a4 a5 30. Kg1 Nf4 31. Rd1 Ke7 32. Qc2 Kd7 33. Qd2 Kc7 34. Qe3 Nd7 35. Rb1 Nf6 36. Rd1 Kb7 37. Rd2 Rd7 38. Kf1 Qd8 39. Rd1 Qb8 40. Rg1 g6 41. Rxg5 Qe8 42. Rg3 Qh8 43. Ke1 Qg7 44. Rg5 Nh7 45. Rg1 Nf8 46. Kf1 N8e6 47. Rh1 g5 48. Rh2 Rf7 49. Rb1 Nd4 50. Rh1 Qg8 51. Rg1 Rd7 52. Rc1 Qh8 53. Ke1 Nde6 54. Rd1 Nd4 55. Rc1 Kc7 56. Kd2 Nde6 57. Rh1 Qd8 58. Rc3 Nd4 59. Rh6 Ng2 60. Rh3 Nxe3 61. fxe3 Ne6 62. Rb3 Qf6 63. Rg3 Qh8 64. Rg2 g4 65. fxg4 Qh3 66. Rf2 Qh4 67. Rg2 Qh3 68. Rf2 Qh4 69. Rg2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 Nf6 4. d5 Bd6 5. dxc6 dxc6 6. Nbd2 Qe7 7. Bd3 Be6 8. O-O O-O 9. Ng5 Bg4 10. Be2 Bxe2 11. Qxe2 Bc5 12. Kh1 Rad8 13. Ngf3 Ng4 14. h3 Nxf2+ 15. Rxf2 Bxf2 16. Qxf2 b6 17. Qe2 Qd6 18. Kh2 a5 19. Ne1 f5 20. c3 fxe4 21. Qe3 Qg6 22. b3 Rf4 23. Rb1 Qe6 24. c4 b5 25. Rb2 a4 26. Rc2 axb3 27. Nxb3 Rd3 28. Nxd3 exd3 29. Rb2 Qd6 30. c5 Qd5 31. Qg3 Rf7 32. Qe1 e4 33. Kg1 Qe5 34. Rb1 Rf8 35. h4 g5 36. Be3 Ra8 37. Ra1 g4 38. Nd2 Kh8 39. Nf1 Kg8 40. Qd1 Kh8 41. h5 Qxh5 42. Qc1 Qe5 43. Bf4 Qf6 44. Be3 Qe5 45. a3 g3 46. Qe1 Qg7 47. Ra2 Kg8 48. Nxg3 Qe5 49. Nf1 Rf8 50. Rf2 Qd6 51. cxd6 cxd6 52. Rxf8+ Kxf8 53. Bh6+ Kf7 54. Qxe4 d5 55. Qf5+ Ke7 56. Bg5+ Kd6 57. Qxh7 d4 58. Bf4+ Kc5 59. Nd2 b4 60. Qe7+ Kb6 61. Qc7+ Ka6 62. axb4 c5 63. bxc5 Kb5 64. Qb6+ Ka4 65. g3 Ka3 66. Qb3# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd2 d5 8. a3 Bxc3 9. Bxc3 Nxe4 10. Bxg7 Rg8 11. Qd4 Qg5 12. Be5 Rb8 13. h4 Qh6 14. Rd1 f6 15. Bxc7 Rb7 16. Ba5 Re7 17. Bb4 Re5 18. Be2 Rxg2 19. Bd2 Qg6 20. Rf1 Rxf2 21. Rxf2 Qg1+ 22. Bf1 Nxf2+ 23. Be3 Nxd1 24. Qxe5+ fxe5 25. Bxg1 Nxb2 26. Bxa7 Ke7 27. Kd2 Na4 28. h5 Kf6 29. h6 Kg6 30. Bb8 e4 31. Bf4 d4 32. Bg2 Bf5 33. Kd1 Nc3+ 34. Ke1 Nd5 35. Bc1 c5 36. Bd2 c4 37. Bc1 c3 38. Kd1 Bg4+ 39. Ke1 Kf5 40. Bf1 Bf3 41. Be2 Bxe2 42. Kxe2 Nb6 43. Kf1 e3 44. a4 Nxa4 45. Ke1 Nb2 46. Kf1 Ke5 47. Kg1 Ke4 48. Kg2 Kf4 49. Kf1 Kf3 50. Ke1 e2 51. Bd2 Nd3+ 52. cxd3 cxd2+ 53. Kxd2 Kf2 54. Kc2 e1=Q 55. Kb3 Qc3+ 56. Ka2 Qxd3 57. Kb2 Qb5+ 58. Ka2 d3 59. Ka3 Ke3 60. Ka2 Kf2 61. Ka3 Ke3 62. Ka2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Bb5+ Bd7 6. Bxd7+ Qxd7 7. Ne2 Qg4 8. Ng3 Qxd1+ 9. Kxd1 Nc6 10. Nc3 Nf6 11. f3 O-O-O 12. Bg5 Be7 13. Bxf6 Bxf6 14. Nh5 Be7 15. Nxg7 Nd4 16. Nd5 Kd7 17. c3 Bf8 18. Nh5 Ne6 19. Kc2 Be7 20. a4 h6 21. Rad1 Rc8 22. Ng3 Bg5 23. Nf5 h5 24. h4 Bd8 25. Nde3 Rc6 26. Kc1 Nf4 27. g3 Ng6 28. Rd3 Ne7 29. Rhd1 Nxf5 30. Nxf5 Bc7 31. Kc2 a5 32. b3 Ke6 33. R3d2 Rg8 34. Rd5 Rh8 35. g4 hxg4 36. fxg4 f6 37. R5d2 Rg8 38. Rg2 Rd8 39. c4 Rc5 40. Rgg1 Rc6 41. Rg3 Bb6 42. g5 Bf2 43. Rg2 fxg5 44. hxg5 Ba7 45. Rh1 Rf8 46. Rh6+ Kd7 47. Rh7+ Kd8 48. Rxb7 Rc7 49. Rb5 Kd7 50. g6 Bc5 51. Rxa5 Kc6 52. Kb2 Re8 53. Rb5 Rg8 54. b4 Kd7 55. bxc5 Rxc5 56. Ka3 Rxc4 57. Rb7+ Kc6 58. Rb3 Kd7 59. g7 Rxe4 60. Rg6 Rf4 61. Rxd6+ Kc7 62. Rf6 Rxf5 63. Rxf5 Rxg7 64. Rf1 e4 65. Rfb1 Rg5 66. Rc1+ Kd6 67. Rd1+ Ke6 68. Rh1 Re5 69. Rb5 Rxb5 70. axb5 e3 71. Re1 Kd5 72. Rxe3 Kc5 73. Re5+ Kd6 74. Rg5 Kc7 75. Kb3 Kd6 76. Kc4 Kc7 77. Rg7+ Kd6 78. Kb4 Ke6 79. Kc4 Kd6 80. Ra7 Ke5 81. b6 Kd6 82. Rc7 Ke5 83. Rh7 Kf5 84. Rf7+ Ke6 85. Rh7 Kf5 86. Rf7+ Ke6 87. Kb5 Kxf7 88. Kc6 Kf6 89. Kb5 Kf7 90. Kc6 Kf6 91. b7 Kf5 92. Kd5 Kf4 93. Kd6 Kf3 94. Kd5 Kf4 95. Kc6 Kf5 96. Kb6 Ke4 97. Ka6 Kd5 98. Kb6 Ke4 99. Kc7 Kd5 100. Kc8 Kd4 101. Kd8 Ke4 102. Kc7 Kd5 103. Kb8 Ke5 104. Kc8 Kd4 105. Kb8 Ke5 106. Ka8 Kf5 107. Ka7 Ke4 108. Ka6 Kd5 109. Kb5 Kd4 110. Kc6 Ke4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 e5 5. Nf3 Nf6 6. Nc3 Be7 7. Be3 Ng4 8. Bb5+ Nd7 9. Bd2 Nf6 10. O-O a6 11. Bg5 axb5 12. b4 Ra6 13. h3 h6 14. Qd4 exd4 15. Bxf6 Nxf6 16. Nxd4 d5 17. Ndxb5 O-O 18. exd5 Bxb4 19. Rab1 Be7 20. Rfe1 Bc5 21. Re3 h5 22. Rbe1 Bb4 23. Re6 fxe6 24. d6 Ra5 25. a3 Bc5 26. Re3 Bxe3 27. fxe3 Bd7 28. a4 e5 29. h4 Rxb5 30. Nxb5 Qb6 31. Kh1 Qxe3 32. Na7 Ng4 33. g3 Qe1+ 34. Kg2 Qf1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Qb6 5. Nb3 Nf6 6. Nc3 e5 7. a3 Bc5 8. Nxc5 Qxc5 9. Be3 Qe7 10. Qd2 d6 11. Rd1 Be6 12. f4 Ng4 13. f5 Nxe3 14. Qxe3 Rf8 15. fxe6 fxe6 16. Qg3 O-O-O 17. Rd2 Kb8 18. Kd1 Qc7 19. Bd3 Rf4 20. Re1 Rdf8 21. Kc1 Nd4 22. Red1 h6 23. Qe1 Rf1 24. Qg3 R1f4 25. Qe1 Rf1 26. Bxf1 Nc6 27. Be2 Ne7 28. Kb1 Qc5 29. h4 Qd4 30. Rxd4 exd4 31. Rxd4 Rd8 32. Qc1 e5 33. Rd3 Nc8 34. Bf3 a6 35. Qf1 Rf8 36. Qc1 Rd8 37. h5 Nb6 38. Qe1 Nc8 39. Be2 Rd7 40. Qf1 Rc7 41. g4 Rd7 42. Rd5 Ka7 43. g5 hxg5 44. Bg4 Rc7 45. Qc1 Nb6 46. Rd1 Nc4 47. Ka2 b5 48. Rf1 Rb7 49. b3 Nb6 50. Qxg5 Rc7 51. Qe3 b4 52. axb4 Kb7 53. Kb1 Re7 54. Qg5 Rc7 55. b5 Rxc3 56. Rf7+ Rc7 57. Rxc7+ Kxc7 58. Qe7+ Nd7 59. Qxd7+ Kb6 60. Qc6+ Ka5 61. bxa6 g5 62. hxg6 Kb4 63. c3+ Kxb3 64. Bd1+ Ka3 65. Qxd6# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e6 5. Nxc6 bxc6 6. Nc3 Qc7 7. Qf3 Bd6 8. Be3 Rb8 9. O-O-O Be5 10. Bd4 Bxd4 11. Rxd4 d5 12. exd5 exd5 13. b3 Nf6 14. Ra4 O-O 15. Kb1 Re8 16. Be2 c5 17. Qd3 d4 18. Nb5 Qe5 19. Ra3 Qxe2 20. Nd6 Qxd3 21. cxd3 Re7 22. Rc1 h5 23. Rxc5 Be6 24. Raa5 g6 25. Ra4 Ng4 26. f3 Ne3 27. Rxd4 Nf5 28. Nxf5 Bxf5 29. Rcc4 Re1+ 30. Kb2 a5 31. h4 Be6 32. Rc5 Re2+ 33. Rc2 Re5 34. Re4 Rd5 35. d4 Rbd8 36. Rc1 Rxd4 37. Rxd4 Rxd4 38. Rc5 Rxh4 39. Ka3 Kh8 40. Rxa5 Rh2 41. Rg5 h4 42. f4 Kg7 43. Kb4 h3 44. gxh3 Rxa2 45. Re5 Bxh3 46. Kc5 Rc2+ 47. Kd4 Rf2 48. Ke3 Rb2 49. Rb5 Be6 50. b4 Kf6 51. Kd4 Rb1 52. Kd3 Kg7 53. Rb8 Kf6 54. Rb5 Bf5+ 55. Kd4 Rd1+ 56. Kc5 Rf1 57. Ra5 Rc1+ 58. Kd4 Bh3 59. Rc5 Rb1 60. b5 Kg7 61. Rd5 Bf1 62. Rd6 Rd1+ 63. Kc5 Rxd6 64. Kxd6 Bxb5 65. Ke5 Ba6 66. Kd5 Bc8 67. Ke5 Ba6 68. Kd5 Bb7+ 69. Kd6 f6 70. Ke6 Be4 71. Kd6 g5 72. fxg5 fxg5 73. Ke5 Bb1 74. Kd4 Kh6 75. Kc3 g4 76. Kd2 Be4 77. Ke3 Kh5 78. Kxe4 Kh4 79. Kd3 Kh3 80. Ke3 Kh2 81. Kd4 Kg1 82. Kd5 g3 83. Kd4 Kf1 84. Ke4 Kf2 85. Ke5 Ke2 86. Kd5 Ke3 87. Kc4 Ke2 88. Kd5 Kd3 89. Kd6 Ke3 90. Ke5 g2 91. Kd5 Kf3 92. Ke5 Kg3 93. Kd5 Kf3 94. Ke5 Kf2 95. Ke4 Ke2 96. Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 Nf6 4. Bg2 e5 5. d3 d6 6. Nge2 Be7 7. h3 O-O 8. O-O Be6 9. Nd5 Re8 10. Nxe7+ Rxe7 11. Bg5 Qb6 12. Qd2 Qxb2 13. Rab1 Qxa2 14. Ra1 Qxa1 15. Rxa1 c4 16. Bxf6 gxf6 17. g4 cxd3 18. Qxd3 Rd7 19. Ng3 Kf8 20. Re1 a5 21. Rb1 a4 22. Ra1 Kg8 23. Qd2 Kg7 24. Nh5+ Kg6 25. f4 f5 26. exf5+ Bxf5 27. gxf5+ Kxh5 28. c3 e4 29. Kh1 a3 30. Qd1+ Kh6 31. f6 Rg8 32. Qe2 d5 33. Qf2 Kh5 34. c4 dxc4 35. Bxe4 Rdd8 36. Bf3+ Kg6 37. Qh4 Kf5 38. Bg4+ Rxg4 39. Qxg4+ Kxf6 40. Rxa3 Rd3 41. Ra2 c3 42. Qh5 Rd4 43. Rc2 Rc4 44. Qh6+ Ke7 45. Qxh7 b5 46. Rc1 Nd4 47. Qh4+ Kd7 48. Qh5 f5 49. Qf7+ Kc6 50. h4 c2 51. Qe8+ Kc5 52. Qf8+ Kd5 53. Qa8+ Kd6 54. Qa5 Kd5 55. h5 Ke4 56. Qd2 Rc7 57. h6 Rc6 58. Qh2 Nf3 59. Qxc2+ Rxc2 60. Rxc2 Kd3 61. h7 Kxc2 62. h8=Q Kd3 63. Qh5 Nd4 64. Qd1+ Kc4 65. Kg1 b4 66. Qc1+ Kd3 67. Kf2 b3 68. Qb2 Kc4 69. Ke1 Kd3 70. Kf2 Kc4 71. Ke3 Nb5 72. Kd2 Kb4 73. Kd3 Ka4 74. Qf6 Kb4 75. Qa1 Kc5 76. Qe5+ Kb4 77. Qa1 Kc5 78. Qe1 Nd6 79. Qc3+ Kd5 80. Qxb3+ Kc5 81. Qb8 Kd5 82. Qc7 Ke6 83. Qa5 Nf7 84. Qe1+ Kf6 85. Kd2 Kg7 86. Kd3 Kf6 87. Qe3 Kg7 88. Kd4 Kf6 89. Qg3 Nd6 90. Qh2 Ke7 91. Qh7+ Ke6 92. Qh8 Kd7 93. Qh3 Kc7 94. Qh7+ Kc6 95. Ke5 Nc4+ 96. Kxf5 Kd5 97. Qg8+ Kd4 98. Qxc4+ Kxc4 99. Kg5 Kd5 100. f5 Ke5 101. f6 Ke6 102. Kg6 Kd6 103. Kf7 Ke5 104. Ke7 Kd4 105. Ke8 Ke4 106. Kd7 Kf3 107. Ke6 Ke3 108. Kf5 Kd4 109. Kf4 Kc4 110. Kg4 Kc3 111. Kf3 Kd4 112. Kf4 Kc4 113. Ke4 Kb5 114. f7 Kc4 115. Kf4 Kd4 116. Kf5 Ke3 117. Kg4 Kd4 118. Kf4 Kd5 119. Kf5 Kd6 120. Kf6 Kd5 121. Kg6 Ke5 122. Kg7 Kd5 123. Kg8 Kc5 124. Kg7 Kd5 125. Kh6 Ke5 126. Kg5 Kd5 127. Kh6 Ke5 128. Kg5 Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c5 2. Nc3 Nc6 3. g3 g6 4. Nf3 Bg7 5. Bb5 h6 6. O-O e5 7. Kg2 Nge7 8. Re1 a6 9. d3 axb5 10. Nxb5 O-O 11. Nd6 b6 12. a4 Ba6 13. Be3 Nc8 14. Nb5 d6 15. Qd2 Kh7 16. Qc3 Qd7 17. Qc4 Nd8 18. Kg1 Nc6 19. Kg2 Bb7 20. Rh1 Nb8 21. b4 d5 22. Qc3 dxe4 23. dxe4 Qe7 24. bxc5 Bxe4 25. Bd2 bxc5 26. Rhd1 Ra6 27. a5 f5 28. Rdb1 f4 29. Ra4 Bc6 30. Kg1 Na7 31. Qd3 Nxb5 32. Rxb5 Ra7 33. a6 Bf6 34. gxf4 Bxb5 35. Qxb5 Bg7 36. Qc4 Nc6 37. Qe4 Qe8 38. Nxe5 Nxe5 39. fxe5 Rf5 40. f4 Qe6 41. Qg2 Qd7 42. Ra5 Rf8 43. c3 Qf5 44. Bc1 Rd8 45. Qe2 Qb1 46. Qe1 Qb3 47. Be3 Rd1 48. Bd2 Rxe1+ 49. Bxe1 Qd1 50. Kf1 g5 51. Ra2 Qd5 52. Ra3 Qf3+ 53. Bf2 Qxf4 54. Ra1 Bxe5 55. Re1 Rxa6 56. Rxe5 Qxe5 57. h3 Qh2 58. Ke2 Ra2+ 59. Kd3 Qd6+ 60. Kc4 Qa6+ 61. Kxc5 Qa3+ 62. Kc6 Rxf2 63. Kd5 Qa4 64. Ke5 Qa5+ 65. Ke6 Qf5+ 66. Ke7 Re2+ 67. Kd8 Qxh3 68. Kc7 Qxc3+ 69. Kd6 Qd4+ 70. Kc6 Re6+ 71. Kc7 g4 72. Kc8 g3 73. Kc7 g2 74. Kb7 Qc5 75. Kb8 Re7 76. Ka8 Qc8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ Qxf6 6. Nf3 Bd7 7. Bg5 Qf5 8. Bd3 h5 9. Bxf5 exf5 10. O-O Nc6 11. d5 Be7 12. Re1 f6 13. dxc6 Bxc6 14. Bf4 Be4 15. Bxc7 Rc8 16. Ba5 h4 17. Re3 h3 18. g4 Kf8 19. Ne1 Rh4 20. Kf1 b6 21. Bd2 Rxg4 22. Rxh3 Kf7 23. a4 Bh1 24. Rb1 Rd8 25. Qe2 Rxa4 26. Qh5+ Ke6 27. Re3+ Be4 28. Ng2 Rxd2 29. Qe8 Rad4 30. Nf4+ Kd6 31. Ke1 Rxc2 32. b4 Rc7 33. Ra1 Ke5 34. Ng6+ Ke6 35. Nxe7 Rxe7 36. Qc6+ Kf7 37. Qc3 Rd5 38. Kf1 Kf8 39. f3 Rde5 40. fxe4 Rxe4 41. Rxe4 fxe4 42. Qe1 e3 43. Qc1 e2+ 44. Ke1 Kf7 45. Qc4+ Kf8 46. Qg4 g5 47. Qc8+ Kf7 48. Qd8 a5 49. Qh8 axb4 50. Qh7+ Ke6 51. Qh3+ Kf7 52. Qh7+ Ke6 53. Qh3+ Kf7 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. Nf3 cxd4 6. Qxd4 Nc6 7. Bb5 Qa5 8. Bxc6+ bxc6 9. Bd2 Ne7 10. O-O-O Rb8 11. Bg5 c5 12. Ng1 cxd4 13. Nf3 dxc3 14. Kb1 Nc6 15. b3 Bc5 16. Rdf1 d4 17. h4 h6 18. Bc1 d3 19. cxd3 Ba6 20. Ka1 Bxd3 21. Rd1 Bc2 22. Rdf1 Bxb3 23. a3 Bxa3 24. Re1 Bb2+ 25. Kb1 Qa1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c6 2. d4 d5 3. e5 e6 4. Nf3 Nd7 5. Bd3 Qa5+ 6. c3 Ne7 7. b4 Qc7 8. O-O a5 9. b5 cxb5 10. Na3 Qxc3 11. Rb1 Qc6 12. Nxb5 Ng6 13. h4 Nb6 14. h5 Kd7 15. hxg6 hxg6 16. Bg5 Ke8 17. Qd2 Nc4 18. Bxc4 dxc4 19. Qf4 Ra6 20. a4 Rg8 21. d5 exd5 22. g3 Be6 23. Rfd1 Rh8 24. Nfd4 Qd7 25. Nxe6 fxe6 26. Kg2 Rh5 27. Qe3 Bb4 28. Bf4 Qc6 29. Qf3 Rb6 30. Ra1 c3 31. Nd4 Qc4 32. Rac1 Ba3 33. Rxc3 Be7 34. Rxc4 dxc4 35. Qg4 Kf7 36. Qe2 Rb4 37. Qg4 Rb6 38. Qf3 Ke8 39. Qe4 Kf7 40. g4 Rh8 41. Bd2 Bb4 42. Bxb4 Rxb4 43. Qf4+ Ke7 44. Qg5+ Kf7 45. Nxe6 Re8 46. Rd7+ Kxe6 47. Rd6+ Kf7 48. Qxg6+ Kf8 49. Rd7 Re7 50. Rd8+ Re8 51. Rxe8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 c6 2. d4 d5 3. e5 e6 4. Nc3 a6 5. Nf3 c5 6. Be3 cxd4 7. Qxd4 Bd7 8. Bd3 Ne7 9. O-O-O Nbc6 10. Qc5 Nc8 11. Bg5 Bxc5 12. Bxd8 Kxd8 13. Rhf1 Ke7 14. Na4 Ba7 15. Nc3 Rb8 16. Be2 Rd8 17. h3 Kf8 18. Rd4 Nxd4 19. Nxd4 Bxd4 20. f4 Bxc3 21. bxc3 Ke8 22. Bd3 g6 23. Kd2 Ne7 24. g4 Kf8 25. Rc1 Nc6 26. Rb1 Ra8 27. Rxb7 g5 28. Ke3 Kg8 29. a4 Kh8 30. Rb6 Ra7 31. Rxa6 Rxa6 32. Bxa6 gxf4+ 33. Kxf4 f6 34. exf6 e5+ 35. Kg3 Kg8 36. c4 Nb4 37. Bb5 d4 38. c5 Kf8 39. g5 e4 40. h4 Bxb5 41. axb5 e3 42. Kf3 Nxc2 43. g6 hxg6 44. c6 Re8 45. Ke2 d3+ 46. Kxd3 e2 47. Kc3 e1=Q+ 48. Kb2 Qb4+ 49. Kxc2 Qc4+ 50. Kb1 Qxb5+ 51. Kc2 Qxc6+ 52. Kd1 Qd6+ 53. Kc2 Rc8+ 54. Kb3 Qb6+ 55. Ka2 Ra8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 Nf6 5. Nf3 Qb6 6. a4 Nc6 7. d4 Bf5 8. O-O O-O-O 9. a5 Nxa5 10. Na4 Qb4 11. Bd2 Qd6 12. Bxa5 e6 13. b3 Be4 14. Bc3 Ng4 15. g3 Bc6 16. Qd3 Qd5 17. Nb2 Bc5 18. Qc4 Qf5 19. dxc5 Bxf3 20. Bxf3 Qxf3 21. c6 Qxc6 22. Qxc6 bxc6 23. Rxa7 Nf6 24. Be1 Ne4 25. Nc4 Kb8 26. Ra1 Rd5 27. f4 c5 28. Ra6 Kb7 29. Ra4 f5 30. Na5+ Kb8 31. Ra1 Re8 32. Rf3 h6 33. h3 g5 34. Nc6+ Kb7 35. Na5+ Kc8 36. Kf1 Red8 37. Nc4 Kb8 38. fxg5 hxg5 39. h4 gxh4 40. gxh4 Rg8 41. Rh3 Rgd8 42. Ne3 Rd4 43. Nc4 R4d5 44. h5 Ng5 45. Rh1 f4 46. Rh4 Nh7 47. h6 Rf8 48. Rh2 f3 49. Bd2 e5 50. Rh3 e4 51. Rh4 Re8 52. Be3 Re7 53. Rg4 Nf6 54. Rh4 Nh7 55. Bf4 Nf6 56. c3 Rf5 57. Kf2 Kb7 58. Na5+ Kb6 59. Nc4+ Kb7 60. Re1 Rh7 61. Na5+ Kb6 62. Nc4+ Kb7 63. Reh1 Rd5 64. Be5 Rxh6 65. Rxh6 Ng4+ 66. Kg3 Nxe5 67. Nxe5 Rxe5 68. Rf6 Re7 69. Re1 c6 70. Kg4 Kc7 71. Ra1 Kb6 72. Rf8 Kc7 73. Ra7+ Kd6 74. Rxe7 Kxe7 75. Rf4 Kd6 76. Kg3 Ke5 77. Rf8 Kd6 78. Rf6+ Ke5 79. Rxc6 Kd5 80. Rc7 Kd6 81. Rh7 Ke6 82. Ra7 Kd6 83. Rg7 Ke6 84. Rh7 Kd6 85. Rh2 Kc6 86. Rh5 Kd6 87. Kf2 Kc6 88. Re5 Kd6 89. Rxe4 Kd7 90. Kxf3 Kd6 91. Kf4 Kc6 92. c4 Kb6 93. Re5 Kc6 94. Rxc5+ Kxc5 95. Kf3 Kd4 96. Kf4 Kc5 97. Ke4 Kd6 98. Ke3 Ke5 99. Kd3 Kf4 100. Kd4 Kf5 101. b4 Ke6 102. Ke4 Kd6 103. c5+ Kc6 104. Ke5 Kd7 105. b5 Kc7 106. Ke4 Kd7 107. Kf5 Kc7 108. Ke4 Kd7 109. Ke5 Kc7 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe6+ 4. Be2 g6 5. Nf3 Nf6 6. d4 Qd6 7. Nb5 Qb6 8. Bf4 Nd5 9. Qd2 a6 10. O-O-O axb5 11. Be5 f6 12. Kb1 c6 13. Bg3 Qa6 14. a3 Nd7 15. Qd3 Qa7 16. Qb3 b4 17. Bc4 N7b6 18. Bxd5 Nxd5 19. Rd3 e6 20. Rg1 Be7 21. Ka2 Bf8 22. Kb1 Rg8 23. Nh4 Rg7 24. Qa2 f5 25. Rdd1 bxa3 26. f3 axb2 27. Qxb2 Nf6 28. Rd3 b6 29. f4 Qa6 30. Rb3 Rga7 31. Nf3 Nd7 32. Kc1 Qc4 33. Rc3 Qd5 34. Re1 h6 35. Rce3 Nf6 36. Kb1 Ra2 37. Bf2 Rxb2+ 38. Kxb2 Ng4 39. Rb3 Nxf2 40. h4 Bd7 41. Re5 Qd6 42. Kb1 Qe7 43. Ree3 Bc8 44. Kc1 Qd6 45. Re5 Ra4 46. Kb2 Rxd4 47. Nxd4 Qxd4+ 48. Kb1 Qd1+ 49. Kb2 Kf7 50. h5 gxh5 51. g3 Bg7 52. Ra3 Bf6 53. Ra8 c5 54. Rxc8 Nd3+ 55. cxd3 Bxe5+ 56. fxe5 Qd2+ 57. Ka1 Qe1+ 58. Kb2 Qxe5+ 59. Kc2 Qe2+ 60. Kc3 c4 61. Rc7+ Kf6 62. Rxc4 b5 63. Rh4 Kf7 64. Rb4 Qe1+ 65. Kb3 Qd1+ 66. Kc3 Qc1+ 67. Kb3 Qb1+ 68. Kc3 Qe1+ 69. Kb3 Qg1 70. Rxb5 Kf6 71. Kc4 h4 72. gxh4 h5 73. d4 Qc1+ 74. Kb4 Qe1+ 75. Kc4 Qxh4 76. Rb2 Qf4 77. Rb4 h4 78. Rb3 Qh2 79. Rc3 f4 80. Kb3 Qh1 81. Kb2 Qg1 82. Ka3 h3 83. Rxh3 Qc1+ 84. Kb4 Kg5 85. Rd3 Qc7 86. d5 Qb6+ 87. Kc4 Qa6+ 88. Kc3 Qa5+ 89. Kb2 Qb5+ 90. Kc3 Qxd3+ 91. Kxd3 exd5 92. Ke2 Kg4 93. Ke1 Kf5 94. Kd2 Ke4 95. Ke1 f3 96. Kf1 Ke3 97. Kg1 f2+ 98. Kf1 d4 99. Kg2 d3 100. Kh3 f1=R 101. Kg4 Rd1 102. Kf5 Kf3 103. Kg5 Rc1 104. Kf6 Rg1 105. Ke6 Re1+ 106. Kd5 Ra1 107. Ke6 Ra2 108. Kd5 Re2 109. Kc4 Ke3 110. Kc3 Ra2 111. Kb4 d2 112. Kb3 Kf3 113. Kxa2 Ke2 114. Kb3 Kd1 115. Kb4 Ke2 116. Kb3 Kd1 117. Kb4 Kc2 118. Kb5 Kb1 119. Kb6 Ka2 120. Kb5 Kb3 121. Kc6 Kc4 122. Kd6 Kb3 123. Kc6 Kb2 124. Kd5 Kc3 125. Ke4 Kc2 126. Kf5 Kd3 127. Kf6 Ke2 128. Kf5 Ke3 129. Ke6 Ke4 130. Kd6 Kd4 131. Ke6 Ke4 132. Kd6 Kd4 133. Ke6 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 e6 4. c4 Bd6 5. exd6 Nc6 6. Ne2 O-O 7. a3 Qf6 8. cxd5 Qe5 9. dxe5 exd5 10. dxc7 Re8 11. Rg1 Rxe5 12. g4 d4 13. Bf4 Re3 14. fxe3 a6 15. Qxd4 Nxd4 16. exd4 a5 17. g5 d5 18. Rg3 Ra6 19. Rc3 a4 20. Kf2 Kf8 21. Kg1 f6 22. Nc1 Rb6 23. Bd2 fxg5 24. Rf3+ Ke8 25. Nd3 Rc6 26. Re3+ Kd7 27. Rg3 Kxc7 28. Nc3 h6 29. Re1 Kb8 30. Ne5 Rf6 31. Nxa4 Be6 32. Nc5 Ka7 33. Nb3 Ka8 34. Rc3 Bf5 35. Bg2 Be4 36. Bxe4 dxe4 37. Rxe4 Rf8 38. Ree3 Rb8 39. Rf3 Re8 40. Rf5 g4 41. Nc4 Re6 42. Rf8+ Ka7 43. d5 Re4 44. Ne3 g3 45. hxg3 g6 46. Rcc8 Re6 47. dxe6 h5 48. e7 h4 49. gxh4 g5 50. hxg5 Ka6 51. e8=Q Ka7 52. Qa4+ Kb6 53. Qa5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 Bf5 5. Bd3 Bxd3 6. Qxd3 e6 7. O-O dxe5 8. Nxe5 Bd6 9. Qb5+ Nd7 10. Nxd7 Qxd7 11. Qxb7 O-O 12. Qb3 Rab8 13. Qd3 Rfe8 14. Nc3 Nxc3 15. Qxc3 e5 16. Be3 e4 17. a4 Re6 18. d5 Rg6 19. Bxa7 Qg4 20. g3 Re8 21. Be3 Qh3 22. Rfb1 f5 23. a5 f4 24. Qc6 Rf8 25. Bxf4 Bxf4 26. Qc4 Rh6 27. d6+ Kh8 28. Qxe4 Qxh2+ 29. Kf1 Bxg3 30. Ke2 Qxf2+ 31. Kd3 Bxd6 32. Re1 Rh3+ 33. Re3 Rxe3+ 34. Qxe3 Qf5+ 35. Kc3 Qf6+ 36. Kd3 Qxb2 37. Rd1 Qb5+ 38. c4 Qb3+ 39. Ke2 Qxc4+ 40. Rd3 Qg4+ 41. Kd2 Qb4+ 42. Ke2 Qb2+ 43. Qd2 Qb1 44. Rf3 Re8+ 45. Re3 Rf8 46. Rf3 Rb8 47. Rd3 h6 48. Rd4 Rb2 49. a6 Rxd2+ 50. Rxd2 Qb5+ 51. Kf2 Qxa6 52. Re2 Bc5+ 53. Ke1 Qa1+ 54. Kd2 Be3+ 55. Rxe3 Qa5+ 56. Kd3 Qd5+ 57. Ke2 Qc4+ 58. Kd2 Qb4+ 59. Kc2 Qc4+ 60. Kd2 Qd4+ 61. Rd3 Qf4+ 62. Ke2 Qe4+ 63. Re3 Qg4+ 64. Kf2 c6 65. Re8+ Kh7 66. Ke3 Qg5+ 67. Kd3 Qg6+ 68. Re4 c5 69. Ke3 h5 70. Kf3 Qf7+ 71. Ke2 g5 72. Re3 Qa2+ 73. Ke1 Qb1+ 74. Kf2 Qf5+ 75. Rf3 Qc2+ 76. Kg1 Kg7 77. Rh3 Qb1+ 78. Kh2 Qa1 79. Re3 Qb2+ 80. Kg1 Qc1+ 81. Kf2 Qd2+ 82. Re2 Qf4+ 83. Kg1 Qd4+ 84. Kf1 Qd5 85. Ke1 Qh1+ 86. Kd2 h4 87. Re7+ Kg6 88. Re6+ Kh5 89. Re1 Qd5+ 90. Kc1 Qc4+ 91. Kd2 Qb4+ 92. Kd1 h3 93. Re2 Qb1+ 94. Kd2 Qa1 95. Rf2 Qd4+ 96. Ke2 Qc4+ 97. Kd2 Qd4+ 98. Ke2 Qe4+ 99. Kd2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Bb4 4. a3 Bxc3+ 5. bxc3 Nf6 6. Nf3 O-O 7. Bg5 Qe7 8. e3 a5 9. Ne5 Nbd7 10. Bd3 a4 11. O-O Qd8 12. Re1 Ra5 13. c5 Nxe5 14. dxe5 Re8 15. Bh4 Ne4 16. Bxd8 Nxc3 17. Bxh7+ Kxh7 18. Qh5+ Kg8 19. Bf6 Ne4 20. Qg4 Nxf6 21. Qb4 Ra6 22. exf6 gxf6 23. e4 dxe4 24. g4 f5 25. Kg2 fxg4 26. Kh1 f5 27. Qb5 c6 28. Qb2 Rd8 29. f4 exf3 30. Qf2 Kf7 31. Rab1 Ra8 32. Kg1 Rd3 33. Qh4 Rb3 34. Kf1 Kg6 35. Qe7 Rxb1 36. Qe8+ Kg5 37. Rxb1 Kf6 38. Qh5 Kg7 39. Qg5+ Kf7 40. Rd1 b6 41. Qh5+ Kg7 42. cxb6 Rb8 43. Qg5+ Kf7 44. Qh5+ Kg7 45. Qg5+ Kf7 46. Qh6 c5 47. Qh7+ Kf6 48. Kg1 Rxb6 49. Qh8+ Kf7 50. Qh7+ Kf6 51. Qh8+ Kf7 52. Qxc8 Kg6 53. Qd8 Rb7 54. Qg8+ Kf6 55. Qc8 Rb3 56. Qf8+ Kg6 57. Qxc5 Rb2 58. Kh1 Re2 59. Qc4 Re4 60. Qc2 Kh5 61. Qa2 Kg5 62. Qb2 Kh5 63. Rf1 e5 64. Qc2 Kg5 65. Qa2 Rd4 66. Re1 Re4 67. Rf1 Rd4 68. Qe6 Re4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Be7 4. Nf3 Nf6 5. cxd5 exd5 6. Bf4 O-O 7. e3 Bd6 8. Bg5 Be6 9. Qb3 Nbd7 10. Bd3 h6 11. Qxd5 Bxd5 12. Nxd5 Re8 13. Bxf6 Nxf6 14. Nxf6+ gxf6 15. O-O f5 16. Bxf5 a5 17. Rfc1 a4 18. Rab1 Kf8 19. e4 Be7 20. e5 Kg7 21. Rc3 Kh8 22. Rbc1 Qd5 23. Rxc7 Rad8 24. a3 Qb5 25. R7c2 Bg5 26. Rd1 Qd5 27. Rc8 Rxc8 28. Nxg5 Rc7 29. Ne4 Qb3 30. Re1 Qxb2 31. Nd6 Qd2 32. Rf1 Rd8 33. Bg4 Rb8 34. Bd1 Qa5 35. Bh5 Rf8 36. Bf3 f5 37. Bxb7 Kg7 38. Bf3 Re7 39. h4 Kh8 40. h5 Qc7 41. Nb5 Qa5 42. Nd6 Qd8 43. Nb5 Qe8 44. Nc3 Rg7 45. Nd5 f4 46. Rc1 Rgf7 47. Nb6 Qb5 48. Rc6 Rb7 49. Rxh6+ Rh7 50. Rd6 Qb1+ 51. Kh2 Qf5 52. h6 Qg5 53. Kg1 Rc7 54. Kf1 Rc1+ 55. Ke2 Qf5 56. Rc6 Rxc6 57. Bxc6 Qc2+ 58. Ke1 Qxc6 59. Nxa4 Qxa4 60. g4 f3 61. e6 Qxa3 62. Kd2 Qb2+ 63. Kd3 Qe2+ 64. Kc3 Rc8+ 65. Kb4 Qb2+ 66. Ka5 Ra8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 c6 3. Nf3 dxc4 4. e4 b5 5. a4 Nf6 6. axb5 cxb5 7. Nc3 Qb6 8. e5 Ng4 9. Be2 Nd7 10. Ng5 Nc5 11. dxc5 Qxc5 12. Bxg4 Bxg4 13. Qxg4 Qxe5+ 14. Ne2 e6 15. Nf3 Qf5 16. Qxf5 exf5 17. O-O Bc5 18. Ng3 O-O 19. Nxf5 Rfe8 20. h4 b4 21. Kh2 c3 22. Ng3 c2 23. b3 Be3 24. fxe3 Rec8 25. Ra4 a5 26. Rh1 Rc5 27. Re1 Rd8 28. Nd4 Rdd5 29. Ngf5 Rxf5 30. Rh1 Rf2 31. Kg3 Rf6 32. Ra1 g5 33. Kh3 Rh6 34. g3 Rg6 35. h5 g4+ 36. Kg2 Rg7 37. Re1 f6 38. Ra2 Re7 39. Rh1 Rd7 40. Rh4 Rg7 41. Rh1 Rd7 42. Rh4 Rg7 43. Ra1 Kf7 44. Rh2 Rg8 45. Kg1 Ke8 46. Kf2 Kf7 47. Rh4 f5 48. h6 Kf6 49. Ke1 Ra8 50. Kd2 a4 51. Rh2 Ke7 52. Rh1 Kd7 53. bxa4 Rd8 54. Re1 Kc7 55. Bb2 Rd6 56. Rec1 Rd8 57. Re1 Rd6 58. Rh1 Kc8 59. Raf1 Kb8 60. Kc1 Kb7 61. Rf2 Kc8 62. Rf4 Kd7 63. Rxf5 Rxf5 64. Nxf5 Rc6 65. Nd4 Rc5 66. a5 Rc7 67. Rf1 Ke7 68. a6 Rc8 69. Re1 Kd7 70. e4 Rc5 71. a7 Ra5 72. Kxc2 Rxa7 73. Kb3 Ra6 74. Nf5 Rb6 75. Bc1 Kc6 76. Rd1 Rb7 77. Rd4 Ra7 78. Rc4+ Kd7 79. Rxb4 Kc6 80. Be3 Rf7 81. Rc4+ Kd7 82. Bf4 Kd8 83. Kc3 Ra7 84. Kc2 Ra2+ 85. Kb3 Ra7 86. Rb4 Kd7 87. Kb2 Ke8 88. e5 Kf7 89. Nd4 Kg6 90. Bd2 Rd7 91. Kc3 Rc7+ 92. Kd3 Rd7 93. Rb6+ Kh5 94. Rb8 Rd5 95. e6 Rg5 96. Ke4 Rg8 97. Rb5+ Kg6 98. Rg5+ Kf6 99. Rxg8 Ke7 100. Bf4 Kf6 101. Bg5# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 dxc4 5. e4 b5 6. Be2 e6 7. O-O a5 8. Qc2 a4 9. Bf4 Bb4 10. Bd3 cxd3 11. Qxd3 Be7 12. Ne5 O-O 13. Nd5 cxd5 14. Rfc1 dxe4 15. Qxb5 Qd5 16. Qc4 Qxc4 17. Rxc4 Nd5 18. Bg3 Bb7 19. h3 Re8 20. Re1 Bf6 21. Ng4 Bd8 22. Bxb8 h5 23. Be5 hxg4 24. hxg4 f5 25. gxf5 Re7 26. fxe6 Rxe6 27. Re2 Kh7 28. Rcc2 e3 29. fxe3 Re7 30. Rc5 Nf6 31. b4 a3 32. Rf2 Kg8 33. Bxf6 gxf6 34. Rxf6 Rg7 35. Rf2 Bg5 36. Rc3 Be4 37. b5 Be7 38. Rb3 Rc8 39. Kf1 Rc1+ 40. Ke2 Rc2+ 41. Kf1 Bxg2+ 42. Ke1 Bh4 43. Rc3 Bxf2+ 44. Kd1 Rxc3 45. Kd2 Rxe3 46. b6 Re8 47. Kc2 Bg3 48. Kb3 Rb8 49. Kc4 Rg5 50. b7 Kh7 51. Kc3 Rxb7 52. Kd3 Rb1 53. Kc4 Rb2 54. d5 Rxd5 55. Kc3 Be1+ 56. Kc4 Rb4# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 Qd6 4. e4 Qb4+ 5. Bd2 Qxb2 6. Bxc4 c5 7. Nc3 Qb4 8. Ne5 cxd4 9. Bxf7+ Kd8 10. Ne2 Qd6 11. f4 Nc6 12. O-O Bd7 13. Bd5 Be6 14. Bxe6 Qxe6 15. Rb1 Kc8 16. Qc1 d3 17. Nd4 Qd6 18. Nb5 Qe6 19. Nd4 Qd6 20. Nb5 Qe6 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 d5 2. c4 dxc4 3. Nf3 e6 4. Ne5 Nf6 5. Qa4+ Nbd7 6. Nc3 Be7 7. e4 O-O 8. Qxc4 Nxe5 9. dxe5 Nd7 10. Bf4 c6 11. Qd4 b5 12. Bc4 bxc4 13. Qxc4 Qb6 14. Qe2 Rd8 15. Qc2 Qa6 16. O-O-O Qa5 17. h4 Qc7 18. Nd5 exd5 19. Rxd5 Rf8 20. Rd6 Bxd6 21. exd6 Qb6 22. Be3 Qa6 23. a3 Qb7 24. h5 Re8 25. h6 Re6 26. hxg7 Rg6 27. Qd2 Qb3 28. Bh6 f6 29. f3 Rb8 30. Rh4 Ba6 31. Qc3 Qa2 32. Rh2 Qa1+ 33. Kc2 Bd3+ 34. Kxd3 Qd1+ 35. Ke3 Rb3 36. Kf2 Rxc3 37. bxc3 Qc2+ 38. Ke3 f5 39. exf5 Qxf5 40. Kf2 Qc2+ 41. Kg1 Qb1+ 42. Kf2 Ne5 43. g4 Qb6+ 44. Be3 Qb2+ 45. Kg3 Qxc3 46. d7 Nxd7 47. Re2 Qc4 48. Rb2 Qf7 49. Rb7 h5 50. g5 Rxg7 51. Rxa7 Qd5 52. f4 h4+ 53. Kf2 c5 54. Rc7 Qa2+ 55. Kf1 Qxa3 56. Rc8+ Kh7 57. Re8 Qd3+ 58. Kf2 c4 59. Ke1 Qg6 60. Rc8 h3 61. f5 Qxf5 62. Rxc4 Qb1+ 63. Kd2 Qb2+ 64. Ke1 Qa1+ 65. Kd2 Qb2+ 66. Ke1 Qb1+ 67. Kd2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 Nc6 4. a3 d5 5. e3 Be7 6. Qc2 a6 7. Nbd2 h6 8. b3 Bd6 9. Bd3 O-O 10. Bb2 Qe7 11. c5 Kh8 12. h3 Bd7 13. cxd6 Qxd6 14. O-O Kg8 15. Nh2 e5 16. dxe5 Nxe5 17. Be2 Bb5 18. Bxb5 axb5 19. Rfd1 Nfd7 20. Ndf1 Rfd8 21. f4 Nc6 22. Qc3 d4 23. Qc2 Qg6 24. f5 Nb6 25. fxg6 fxg6 26. Qxg6 Rd6 27. Qg3 Nd5 28. exd4 Nce7 29. Qe5 Nc6 30. Qe4 Nf6 31. Qf3 Re6 32. h4 Re4 33. Ng3 Rxh4 34. Re1 Re4 35. Nxe4 Nxe4 36. Qd3 Nf6 37. Qd1 Rd8 38. b4 Kh8 39. Re3 Nd5 40. Re6 Nf4 41. Re4 Nd5 42. Re6 Nf4 43. Rxh6+ gxh6 44. d5+ Kh7 45. Qf3 Rf8 46. a4 Ne7 47. g4 bxa4 48. Re1 Nexd5 49. Bd4 Kg8 50. Qg3 Kh7 51. Bb2 c6 52. Kh1 Rf7 53. b5 cxb5 54. Ba1 b4 55. g5 hxg5 56. Qxg5 Nb6 57. Re8 Rf6 58. Re7+ Rf7 59. Rxf7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Be7 5. Bg5 h6 6. Bf4 O-O 7. e3 c5 8. cxd5 Nxd5 9. Nxd5 Qxd5 10. Bb5 cxd4 11. Bd3 dxe3 12. Bxe3 Rd8 13. Ke2 Nc6 14. Qb3 Nb4 15. Bc4 Qh5 16. Rhd1 Nd5 17. Rac1 b6 18. a3 Bb7 19. Bd2 Bd6 20. Bg5 hxg5 21. h3 Nf4+ 22. Kf1 Bxf3 23. Qxf3 Qxf3 24. gxf3 Be7 25. Be2 Nxh3 26. b4 Nf4 27. Rxd8+ Rxd8 28. Rc7 Bf6 29. Ke1 Ng2+ 30. Kf1 Nf4 31. Ke1 Nd5 32. Rxa7 Bc3+ 33. Kf1 Be5 34. Bb5 Rc8 35. Ke1 Nf4 36. Ba6 Rd8 37. Be2 g4 38. fxg4 Rf8 39. b5 Rd8 40. a4 Ng2+ 41. Kf1 Nf4 42. Ke1 Bd4 43. Rc7 g6 44. Kf1 Kg7 45. Rc6 Rh8 46. Bf3 e5 47. Bg2 Nxg2 48. Kxg2 Ra8 49. Rc4 g5 50. Kf3 Rh8 51. Ke4 Bxf2 52. Kxe5 Rd8 53. Kf5 Rd5+ 54. Ke4 Rd1 55. Kf5 Bg3 56. Ke4 Bh2 57. Kf3 Bf4 58. Rc6 Ra1 59. Rxb6 Ra3+ 60. Ke4 Rxa4+ 61. Kd5 Be3 62. Rb8 Rxg4 63. Re8 Rb4 64. Rxe3 Rxb5+ 65. Kd6 Kg6 66. Re4 Rb1 67. Re8 Kf5 68. Re2 Kf6 69. Re4 Kg6 70. Re8 Ra1 71. Rg8+ Kf5 72. Rg7 f6 73. Rb7 Ra3 74. Rb5+ Kg6 75. Rb4 Rd3+ 76. Kc5 Kf5 77. Kc4 Rf3 78. Rb5+ Ke4 79. Rb4 g4 80. Kc5+ Kf5 81. Rb7 Ke5 82. Re7+ Kf4 83. Rh7 g3 84. Rg7 Ke3 85. Kc6 Kf2 86. Rd7 g2 87. Rd2+ Kg3 88. Rd8 Kf4 89. Rd4+ Ke3 90. Rg4 Kf2 91. Rg6 f5 92. Kd6 g1=Q 93. Re6 Rd3+ 94. Kc6 Qc1+ 95. Kb7 Rb3+ 96. Rb6 Rxb6+ 97. Kxb6 Kg2 98. Kb7 Qc7+ 99. Kxc7 Kg3 100. Kd6 f4 101. Kd5 Kg2 102. Kc4 Kf2 103. Kd4 Ke2 104. Ke4 f3 105. Kd4 Kd2 106. Ke4 Ke2 107. Kd4 Kf1 108. Kd3 f2 109. Kd4 Kg2 110. Ke4 Kh2 111. Kf3 Kg1 112. Kg4 Kf1 113. Kh3 Ke1 114. Kh2 Kf1 115. Kh3 Kg1 116. Kg4 Kg2 117. Kf4 Kh1 118. Ke4 Kg1 119. Kd4 Kh2 120. Kc4 Kg3 121. Kd4 Kf3 122. Kd5 Ke3 123. Ke5 Kf3 124. Kd5 Kf4 125. Kc4 Ke3 126. Kd5 Kd3 127. Kd6 Kc4 128. Ke5 Kd3 129. Kd6 Ke4 130. Kc6 Kd4 131. Kd6 Kc4 132. Ke5 Kb5 133. Ke4 f1=Q 134. Kd4 Ka4 135. Kd5 Qc1 136. Kd4 Qd1+ 137. Ke4 Qb1+ 138. Kd4 Kb3 139. Ke5 Kc3 140. Kf6 Qf1+ 141. Ke5 Kb2 142. Kd4 Qc1 143. Ke4 Kb1 144. Kf5 Kc2 145. Ke4 Qh1+ 146. Kd4 Qa1+ 147. Ke4 Qb1 148. Kd4 Qa1+ 149. Ke4 Qb1 150. Kd4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. h4 Nc6 6. h5 gxh5 7. e4 Nxc3 8. bxc3 Bg4 9. f3 e6 10. fxg4 Bd6 11. Qd3 hxg4 12. Rb1 Rb8 13. Rh5 Qf6 14. Rb2 h6 15. e5 Qf3 16. gxf3 g3 17. exd6 cxd6 18. Bh3 Rg8 19. Qh7 Ne7 20. Rxh6 b5 21. Rh4 Rc8 22. Qc2 a6 23. Rh5 Nf5 24. Qd3 Rc4 25. d5 Rf8 26. Qc2 Rg8 27. Rxf5 exf5 28. Qxf5 Rg6 29. Kd1 Kf8 30. Be3 Rxc3 31. Rb3 Rc4 32. Rb2 Rc3 33. Bf4 Rc4 34. Rc2 a5 35. Be3 a4 36. Rxc4 bxc4 37. Bd4 f6 38. Qxg6 f5 39. Qxf5+ Ke8 40. Bg7 Ke7 41. Qd7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. Nf3 O-O 5. e4 d6 6. Be2 e5 7. dxe5 dxe5 8. O-O Nc6 9. Be3 Bg4 10. a3 Bxf3 11. Bxf3 Nd4 12. Nd5 Nd7 13. Kh1 c6 14. Nb4 Nc5 15. g3 a5 16. Nc2 a4 17. Bg2 Qe7 18. Nxd4 exd4 19. Bxd4 Bxd4 20. Qxd4 Nb3 21. Qb6 Nxa1 22. Rxa1 Rfd8 23. Kg1 Rd2 24. Rb1 h5 25. Qe3 Rad8 26. b4 axb3 27. Qxb3 h4 28. Qxb7 Qe6 29. Qb3 R2d3 30. Qa4 Qd6 31. e5 Qxe5 32. gxh4 Kg7 33. Qxc6 Rd1+ 34. Rxd1 Rxd1+ 35. Bf1 Qf4 36. h3 Qxh4 37. Qf3 Rc1 38. Qg4 Qf6 39. Qe2 Qg5+ 40. Kh2 Kh7 41. Qe8 Qf4+ 42. Kg2 Qg5+ 43. Kh2 Qf5 44. Kg1 Qf4 45. Kg2 Rc2 46. Be2 Kg7 47. Qe7 Ra2 48. h4 Rc2 49. Kg1 Rb2 50. Kg2 Rc2 51. Kg1 Qf6 52. Qe3 Qxh4 53. c5 Qf6 54. Bf3 Rc3 55. Qe4 Rxf3 56. c6 Rc3 57. Kg2 Qg5+ 58. Kf1 Rc1+ 59. Ke2 Qh5+ 60. Ke3 Re1+ 61. Kd4 Rxe4+ 62. Kxe4 Qe2+ 63. Kd5 Qe6+ 64. Kc5 Qe5+ 65. Kb6 Qb2+ 66. Ka7 Qxa3+ 67. Kb8 Qb3+ 68. Ka7 Qa3+ 69. Kb8 Qb4+ 70. Kc7 g5 71. Kd7 Qc4 72. c7 Qd5+ 73. Kc8 Kf6 74. Kb8 Qb3+ 75. Ka7 Qa2+ 76. Kb7 Qb1+ 77. Ka7 Qf5 78. f4 gxf4 79. Kb7 Qe4+ 80. Kb8 Qe8+ 81. Kb7 f3 82. c8=Q Qxc8+ 83. Kxc8 Ke5 84. Kd7 Kd5 85. Kd8 f5 86. Ke8 Kd6 87. Kf7 f2 88. Kf6 f1=Q 89. Kg6 Qb1 90. Kf6 Qe4 91. Kf7 f4 92. Kf8 Qh7 93. Ke8 Qg8# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Bd6 4. exd6 O-O 5. Nh3 Ne4 6. Qc2 Nxd6 7. c5 Ne8 8. Nf4 d5 9. e3 g5 10. Ne2 Nf6 11. Ng3 Qe7 12. Be2 Na6 13. Bd2 Nxc5 14. f3 Bd7 15. Nc3 a6 16. Bc1 Qe5 17. O-O d4 18. exd4 Qxd4+ 19. Rf2 Ne6 20. Qd2 c5 21. a3 Rfd8 22. Bf1 Bc6 23. Qxd4 cxd4 24. Nce4 Nxe4 25. fxe4 d3 26. Bd2 b5 27. Rc1 Bb7 28. Nh5 Rac8 29. Nf6+ Kf8 30. Rd1 h6 31. Bb4+ Kg7 32. Nh5+ Kg6 33. g4 Bxe4 34. Rf6+ Kh7 35. Rxf7+ Kh8 36. Rf6 Rc6 37. Be7 Rd4 38. Bb4 Rd8 39. Ba5 Rf8 40. Rxf8+ Nxf8 41. Ng3 Bf3 42. Rxd3 Bxg4 43. Rd8 Kg7 44. Rd3 Kh8 45. Bb4 Nd7 46. Bc3+ Kg8 47. Bg2 Rg6 48. Rd2 Rb6 49. Bd5+ Kf8 50. Bb3 Rc6 51. Kf1 Ke7 52. Ba2 Nf6 53. a4 bxa4 54. Kg2 Be6 55. Re2 Kf7 56. Rxe6 Rxe6 57. Kf3 Nd7 58. Nf5 Nc5 59. Nxh6+ Ke7 60. Nf5+ Kd7 61. Bxe6+ Kxe6 62. Nh6 Kd5 63. Nf7 Ne4 64. Bg7 Ke6 65. Kxe4 Kxf7 66. Bd4 Kg6 67. Kd5 Kh5 68. Kc4 Kg4 69. Kb4 Kf3 70. Kxa4 Ke4 71. Bg1 Kf3 72. Bb6 Ke2 73. Bc7 Kd3 74. Bg3 Kc4 75. Be1 Kd3 76. h3 Ke2 77. Ba5 Kf2 78. Bd8 Kg2 79. Bxg5 Kxh3 80. Ka5 Kg4 81. Kxa6 Kxg5 82. b4 Kf6 83. b5 Ke5 84. b6 Kd4 85. Kb5 Ke4 86. Kb4 Kf4 87. Kb5 Ke4 88. Ka5 Kd4 89. Ka4 Ke5 90. Ka5 Kd4 91. Ka6 Kc5 92. Kb7 Kd6 93. Ka7 Kd5 94. Ka8 Kd4 95. b7 Kd5 96. Kb8 Ke4 97. Ka7 Kd5 98. Kb8 Ke4 99. Kc7 Kd5 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 Nf6 2. c4 e5 3. dxe5 Ng4 4. Qd4 d6 5. exd6 Nc6 6. Qe4+ Be6 7. Qd3 Bxd6 8. Nf3 Qe7 9. Bg5 f6 10. Bc1 O-O-O 11. Nbd2 Bc5 12. e3 Rxd3 13. Bxd3 Nb4 14. Bb1 Nc6 15. Bd3 Rd8 16. Be4 Nce5 17. O-O Kb8 18. Bxh7 g6 19. Nxe5 Nxe5 20. Bxg6 Nxg6 21. a3 Ne5 22. b3 Qe8 23. b4 Be7 24. c5 Bf7 25. h3 Nd3 26. Ne4 Bd5 27. Ng3 Bb3 28. Ne4 Qc6 29. Ng3 Nxf2 30. Rxf2 a5 31. Bb2 Bc4 32. Nf5 Bf8 33. h4 Re8 34. Rc1 Qe6 35. Rd1 a4 36. Kh2 Rc8 37. Bc3 Bd5 38. h5 b6 39. Bd4 Bc6 40. cxb6 Kb7 41. Kg1 Be4 42. Bc5 Bxf5 43. Bxf8 Bg4 44. Rc1 Rxf8 45. bxc7 Qxe3 46. Rc5 Kc8 47. h6 Qxh6 48. Rc6 Rh8 49. Ra6 Qh1# 0-1
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nh3 Nc6 5. c4 Bb4+ 6. Bd2 Qe7 7. O-O O-O 8. Bc1 e5 9. a3 e4 10. axb4 Qxb4 11. Ra4 Qd6 12. Be3 f4 13. Nxf4 Ne5 14. c5 Nf7 15. cxd6 cxd6 16. Nd2 g5 17. Nxe4 Nxe4 18. Nh5 d5 19. f3 b5 20. fxe4 bxa4 21. exd5 Nd6 22. Rxf8+ Kxf8 23. Bc1 a3 24. bxa3 Rb8 25. Bd2 Rb6 26. e4 h6 27. Ba5 Ra6 28. Bb4 Ke8 29. Bxd6 Rxd6 30. e5 Ra6 31. Qf3 Rg6 32. Qd3 Rg8 33. Nf6+ Kd8 34. Nxg8 a6 35. d6 Bb7 36. Qf5 Ke8 37. Qf6 Bxg2 38. Qe7# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 d5 5. Qd3 c5 6. O-O c4 7. Qd1 Nc6 8. Nc3 Bb4 9. Bf4 O-O 10. Ng5 h6 11. e3 Bxc3 12. bxc3 hxg5 13. Bxg5 Qa5 14. Bxf6 Rxf6 15. Qd2 Rf7 16. a4 Ne7 17. Rfb1 Qc7 18. Rb2 Bd7 19. Rab1 Bc6 20. Rb4 Raf8 21. Bf3 Nc8 22. Bh5 g6 23. Bxg6 Rf6 24. Bh5 Kh8 25. Qe1 Nd6 26. Bf3 a6 27. Bd1 Qh7 28. Bf3 Qc7 29. Bd1 Qh7 30. Bf3 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 e4 5. Ne5 Bb4 6. Nxc6 dxc6 7. Bf4 Bd6 8. Bg5 Bf5 9. c5 Kf8 10. cxd6 cxd6 11. e3 Kg8 12. d5 cxd5 13. Bxf6 Qxf6 14. Qd2 Be6 15. Rd1 Rc8 16. a4 Rc4 17. Bxc4 dxc4 18. Qxd6 h6 19. Qd8+ Qxd8 20. Rxd8+ Kh7 21. Rxh8+ Kxh8 22. a5 f5 23. O-O g5 24. Ra1 Kg7 25. f4 gxf4 26. exf4 Bd7 27. Rd1 Be6 28. Ra1 Bd7 29. g3 Bc6 30. Rb1 Kf7 31. Rd1 a6 32. Kf2 h5 33. Re1 Bd7 34. Ra1 Be6 35. Kg2 Kf6 36. h3 Bd7 37. Rd1 Be6 38. Rc1 Bf7 39. Rh1 Ke7 40. Kh2 Kd6 41. g4 hxg4 42. hxg4 fxg4 43. Kg3 e3 44. Kxg4 Kc5 45. Ra1 Kb4 46. Re1 Kxa5 47. Kg5 b5 48. Ne4 b4 49. Rxe3 Kb6 50. f5 Kc6 51. Rh3 Bd5 52. Kf4 c3 53. Rh6+ Kb5 54. bxc3 b3 55. Nd2 b2 56. Nb1 Kc5 57. Rh2 a5 58. Rxb2 Bf7 59. Na3 Kc6 60. Ke5 Be8 61. Rf2 Bf7 62. Kd4 a4 63. Rg2 Kd6 64. Re2 Kd7 65. Kc5 Kc8 66. Nb1 Kd8 67. Na3 Kc8 68. Re4 Kd7 69. Rxa4 Ke7 70. Rd4 Kf6 71. Rd1 Kxf5 72. Nc4 Be6 73. Nb6 Kg4 74. Nc4 Kf5 75. Nd6+ Kf6 76. Rd4 Ke7 77. Rh4 Bg8 78. Ra4 Bb3 79. Rh4 Bg8 80. Re4+ Kd7 81. Rg4 Bb3 82. Rh4 Ke6 83. Rh2 Bd1 84. Nb5 Ke5 85. Nd6 Ke6 86. c4 Bg4 87. Ne4 Ke5 88. Nd6 Ke6 89. Nb7 Ke5 90. Na5 Bf3 91. Rf2 Bh1 92. Kb5 Ke4 93. Rf1 Bg2 94. Re1+ Kf3 95. Ra1 Ke4 96. c5 Kd5 97. Nc6 Ke4 98. Rg1 Bh3 99. Nb4 Kd4 100. Rd1+ Ke5 101. Re1+ Kf6 102. Nd5+ Kg7 103. Ne3 Be6 104. Ka5 Bd7 105. Nd5 Bc6 106. Rd1 Kf7 107. Kb6 Ba4 108. Ra1 Bd7 109. Ra7 Ke6 110. Rxd7 Kxd7 111. c6+ Kd6 112. Nc3 Ke7 113. Ne2 Kd8 114. Kb7 Ke7 115. Ng1 Kd6 116. c7 Kd5 117. Ne2 Ke4 118. Kc6 Ke3 119. Kd6 Kxe2 120. Kc6 Kd3 121. Kd5 Ke3 122. Kd6 Ke2 123. Ke5 Ke3 124. Ke6 Kd3 125. Kd5 Ke3 126. Ke5 Ke2 127. Ke4 Kf2 128. Kf4 Ke2 129. Ke4 Kf2 130. Kd4 Kf3 131. Kd3 Kf4 132. Kd4 Kf3 133. Ke5 Ke2 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d4 exd4 5. Nxd4 Bb4 6. Nxc6 Bxc3+ 7. bxc3 bxc6 8. Qd4 d6 9. Bg5 c5 10. Bxf6 Qxf6 11. Qxf6 gxf6 12. e4 Rb8 13. Bd3 Rb2 14. O-O Ke7 15. Rfb1 Rb6 16. a4 Be6 17. a5 Rbb8 18. a6 Rb6 19. f4 Rhb8 20. Rxb6 Rxb6 21. Ra3 Rb2 22. Kf1 Bd7 23. Be2 Bc6 24. f5 Bxe4 25. g4 h6 26. Ke1 Kd7 27. h4 Kd8 28. Ra5 Kc8 29. Ra1 Kd7 30. Ra5 Bc6 31. Ra3 Be4 32. Ra5 Rb1+ 33. Kd2 Rh1 34. Ke3 Bc6 35. h5 Ke7 36. Ra3 Rb1 37. Bd3 Rg1 38. Be2 Rb1 39. Bd3 Rb2 40. Be4 Bxe4 41. Kxe4 Kd7 42. Ra1 Re2+ 43. Kf4 Rc2 44. Ra3 Rb2 45. Ke4 Rb1 46. Ra2 Rg1 47. Kf4 Rb1 48. Ke4 Kc6 49. Ke3 Re1+ 50. Kf4 Rc1 51. Ra3 Rf1+ 52. Ke4 Rb1 53. Ra2 Rc1 54. Ra3 Rb1 55. Ra2 Rh1 56. Ra5 Rh3 57. Ra3 Rg3 58. Kf4 Rg2 59. Ra1 Rb2 60. Ke4 Re2+ 61. Kf3 Rd2 62. Ke4 Re2+ 63. Kf3 Rd2 64. Ke4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 cxd4 4. Nxd4 e5 5. Nb5 Bb4+ 6. Bd2 Bc5 7. N1c3 O-O 8. Bg5 Nc6 9. e3 a6 10. Nd6 Bb4 11. h4 h6 12. a3 Bxc3+ 13. bxc3 Qa5 14. Bxf6 Qxc3+ 15. Ke2 gxf6 16. g4 b5 17. g5 hxg5 18. hxg5 fxg5 19. Bg2 bxc4 20. Be4 Qb2+ 21. Kf1 Na5 22. Rg1 f6 23. Bxa8 c3 24. Qd5+ Kg7 25. Kg2 Qb8 26. Rh1 Kg6 27. Rh3 Qc7 28. Rah1 Qxd6 29. Qxd6 Nc6 30. Qxf8 d5 31. Qe8+ Kf5 32. Qxc8+ Ke4 33. Qxc6 g4 34. Qxd5+ Kf5 35. Rh5+ Kg6 36. Qg8# 1-0
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 c5 2. Nf3 Nf6 3. d4 cxd4 4. Qxd4 Nc6 5. Qd3 e5 6. Nc3 Bb4 7. Bg5 d5 8. Kd1 e4 9. Bf4 exd3 10. exd3 dxc4 11. Kc2 cxd3+ 12. Bxd3 Rg8 13. Nb5 Nd5 14. Bg3 f6 15. Rac1 Be6 16. Rhd1 g6 17. Kb1 Qa5 18. a3 Bxa3 19. bxa3 Kf7 20. Kb2 Kg7 21. Nbd4 Qb6+ 22. Bb5 Kh8 23. a4 Nxd4 24. Nxd4 Bg4 25. f3 a6 26. fxg4 axb5 27. Nxb5 Rxa4 28. Rxd5 Rb4+ 29. Kc3 Rxb5 30. Rxb5 Qxb5 31. Re1 Rc8+ 32. Kd4 Qc5+ 33. Ke4 Qc2+ 34. Kf4 g5+ 35. Kf3 Rc3+ 36. Re3 Rxe3+ 37. Kxe3 Qc8 38. Kf3 Qc4 39. Bb8 b5 40. Bg3 Qf1+ 41. Bf2 Qd1+ 42. Ke3 Qc1+ 43. Ke2 Kg8 44. Be3 Qc4+ 45. Kf3 Qf1+ 46. Bf2 b4 47. h3 Qd3+ 48. Be3 Qf1+ 49. Bf2 h6 50. Ke3 Qc1+ 51. Kd3 h5 52. gxh5 Kf7 53. h4 g4 54. Be3 Qf1+ 55. Kd4 Qa1+ 56. Ke4 b3 57. Bd4 f5+ 58. Ke5 Qe1+ 59. Kxf5 Qf1+ 60. Ke5 Qe2+ 61. Kd6 Qa6+ 62. Ke5 Qe2+ 63. Kd6 Qxg2 64. h6 Kg6 65. h7 Kxh7 66. h5 Qf3 67. h6 Qf8+ 68. Kd5 Qxh6 69. Kc4 Qd6 70. Bc3 Qe6+ 71. Kd3 Qg6+ 72. Ke3 Qc2 73. Be5 Qg2 74. Kf4 Kg6 75. Bd4 Qf3+ 76. Ke5 Qf6+ 77. Kd5 Qxd4+ 78. Kxd4 Kf5 79. Kc3 Kg6 80. Kd4 Kf7 81. Kc3 g3 82. Kxb3 Kf6 83. Kc4 Kf5 84. Kc5 Kg4 85. Kd5 Kh4 86. Kd4 Kg4 87. Kd5 Kf3 88. Kd4 Kg2 89. Ke3 Kf1 90. Kd4 g2 91. Kc4 Ke2 92. Kd5 Kf2 93. Kd4 Kf1 94. Kc4 Kf2 95. Kd4 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "SF1600"]
+[Black "sfnet-incr"]
+[Result "1/2-1/2"]
+[Termination "adjudicated draw"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 Nc6 4. d4 Bb4 5. Bg5 e5 6. dxe5 Bxc3+ 7. bxc3 Nxe5 8. f4 Nc6 9. e5 Qe7 10. Be2 O-O 11. exf6 gxf6 12. Bh4 Qe4 13. Qd3 Qxg2 14. Qf3 Qg6 15. Nh3 Qh6 16. Rg1+ Kh8 17. Qh5 Qg6 18. Rxg6 fxg6 19. Bxf6+ Rxf6 20. Qh4 Kg7 21. O-O-O h6 22. Rg1 d6 23. Qg3 Bf5 24. Nf2 a6 25. Bd1 Na5 26. Bg4 Bxg4 27. Qxg4 Nxc4 28. Qd7+ Kh8 29. Qh3 h5 30. Qh4 Kg7 31. Re1 Raf8 32. Re4 d5 33. Re7+ R8f7 34. Rxf7+ Kxf7 35. Nd3 c6 36. Qg3 a5 37. Kd1 b5 38. Ne5+ Kg7 39. Nd3 Re6 40. Ne5 Rf6 41. Qg1 Kh6 42. Kc2 Na3+ 43. Kd2 Nc4+ 44. Kc2 Na3+ 45. Kb2 Nc4+ 1/2-1/2
+
+[Site "?"]
+[Round "?"]
+[White "sfnet-incr"]
+[Black "SF1600"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Date "2026.12.09"]
+[Event "Catfish arena"]
+[Match "20261209-155025-sfnet-incr"]
+[CatfishCommit "632256b"]
+
+1. c4 Nf6 2. Nc3 e6 3. e4 d5 4. e5 d4 5. exf6 dxc3 6. fxg7 cxd2+ 7. Qxd2 Qxd2+ 8. Bxd2 Bxg7 9. O-O-O Bd7 10. Nf3 Ba4 11. b3 Bc6 12. Bf4 Na6 13. Ne5 Be4 14. f3 Bg6 15. Nxg6 hxg6 16. Kb1 b6 17. c5 Nxc5 18. Bb5+ Ke7 19. Bxc7 Bc3 20. Kc2 Bb4 21. Rd4 a6 22. Bd6+ Kf6 23. Be2 Rhd8 24. Rf4+ Kg5 25. Rd1 Rac8 26. Kb1 Rxd6 27. Rg4+ Kh6 28. Rxd6 Ne4 29. Rxb6 Nd2+ 30. Kb2 Bc3+ 31. Ka3 Nb1+ 32. Ka4 Bd2 33. Bc4 Nc3+ 34. Ka3 Bc1+ 35. Kb4 Nxa2+ 36. Ka5 Be3 37. Rd6 Rb8 38. Re4 Bc5 39. Rc6 Be7 40. Bxe6 fxe6 41. Rexe6 Nb4 42. Rxg6+ Kh7 43. Rh6+ Kg7 44. Rcg6+ Kf7 45. Rg4 Nd5 46. Kxa6 Rxb3 47. Rh7+ Ke6 48. Re4+ Kd6 49. h4 Bf6 50. h5 Ra3+ 51. Kb7 Rb3+ 52. Ka8 Bd8 53. Rd4 Bf6 54. Rd1 Kc6 55. Rc1+ Bc3 56. Ka7 Rb5 57. h6 Ra5+ 58. Kb8 Rc5 59. f4 Be5+ 60. fxe5 Rxc1 61. Rb7 Rf1 62. g4 Rf8+ 63. Ka7 Nc7 64. Rb6+ Kc5 65. Kb7 Nd5 66. Rc6+ Kd4 67. e6 Rh8 68. g5 Rh7+ 69. Ka8 Ke5 70. Kb8 Ne7 71. Rc1 Kxe6 72. Kb7 Ng6+ 73. Rc7 Ne7 74. Rc5 Nd5+ 75. Ka6 Kd6 76. Rc8 Ke5 77. Ka5 Ne7 78. Rf8 Kd5 79. Rf2 Ng8 80. Ka6 Rxh6+ 81. gxh6 Nxh6 82. Kb5 Kd4 83. Rf8 Ke5 84. Re8+ Kf5 85. Kc5 Ng4 86. Kd4 Nf6 87. Re7 Nh5 88. Re5+ Kg6 89. Rb5 Nf6 90. Ke5 Nh7 91. Rb8 Ng5 92. Rg8+ Kh5 93. Kf5 Nf7 94. Rg7 Nh6+ 95. Kf4 Kh4 96. Rg5 Nf7 97. Rd5 Nh6 98. Rb5 Ng4 99. Rb1 Nf2 100. Kf3 Nd3 101. Rb5 Ne1+ 102. Kf2 Nc2 103. Rb2 Na1 104. Ke3 Kh5 105. Kd3 Kg5 106. Rb1 Kf4 107. Rf1+ Ke5 108. Rxa1 Kf4 109. Ra5 Kg4 110. Ke4 Kg3 111. Ra7 Kf2 112. Ra2+ Kf1 113. Ke3 Kg1 114. Kf3 Kh1 115. Kg3 Kg1 116. Ra1# 1-0
+

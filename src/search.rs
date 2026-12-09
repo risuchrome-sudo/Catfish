@@ -837,7 +837,7 @@ impl Searcher {
             if let Some(net) = crate::sfnet::net() {
                 let hd = crate::sfnet::HDL;
                 let base = ply * 2 * hd;
-                let full = std::env::var_os("CATFISH_SFNET_INCR").is_none();
+                let full = std::env::var_os("CATFISH_SFNET_FULL").is_some();
                 if !full && base + 2 * hd <= self.sf_acc.len() {
                     let stm = pos.side as usize;
                     let a0 = &self.sf_acc[base + stm * hd..base + (stm + 1) * hd];

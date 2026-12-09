@@ -362,8 +362,8 @@ impl SfNet {
 }
 
 pub const MAX_PSQ: usize = 40;
-pub const MAX_THR: usize = 128;
-pub const MAX_PP: usize = 24;
+pub const MAX_THR: usize = 192;
+pub const MAX_PP: usize = 96;
 
 /// One perspective's active features, sorted so two positions can be diffed.
 #[derive(Clone, Copy)]
@@ -424,17 +424,20 @@ impl SfNet {
         let mut f = Feats::default();
         let mut v = Vec::with_capacity(MAX_THR);
         Self::psq_features(pos, persp, &mut v);
-        f.n_psq = v.len().min(MAX_PSQ);
+        assert!(v.len() <= MAX_PSQ, "psq features {} exceed MAX_PSQ", v.len());
+        f.n_psq = v.len();
         f.psq[..f.n_psq].copy_from_slice(&v[..f.n_psq]);
 
         v.clear();
         Self::threat_features(pos, persp, pos.king_sq[persp as usize], &mut v);
-        f.n_thr = v.len().min(MAX_THR);
+        assert!(v.len() <= MAX_THR, "threat features {} exceed MAX_THR", v.len());
+        f.n_thr = v.len();
         f.thr[..f.n_thr].copy_from_slice(&v[..f.n_thr]);
 
         v.clear();
         Self::pair_features(pos, persp, pos.king_sq[persp as usize], &mut v);
-        f.n_pp = v.len().min(MAX_PP);
+        assert!(v.len() <= MAX_PP, "pair features {} exceed MAX_PP", v.len());
+        f.n_pp = v.len();
         f.pp[..f.n_pp].copy_from_slice(&v[..f.n_pp]);
 
         f.psq[..f.n_psq].sort_unstable();
