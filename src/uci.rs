@@ -74,7 +74,7 @@ impl Uci {
                         if !loaded {
                             println!("info string failed to load SF net {path}");
                         }
-                        searcher.set_sfnet(false);
+                        searcher.reload_sfnet();
                     }
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,

@@ -46,6 +46,11 @@ pub struct Searcher {
     blend: bool,
     /// Use the ported Stockfish network instead of our own evaluation.
     sfnet: bool,
+    /// What the last `EvalType` asked for, kept so a later net load can honour it.
+    sfnet_wanted: bool,
+    /// Diagnostics: recompute instead of using accumulators, and check them.
+    sf_full: bool,
+    sf_verify: bool,
     acc: Vec<i32>,
     /// Ported Stockfish network accumulators, two perspectives per ply.
     sf_acc: Vec<i16>,
@@ -101,6 +106,9 @@ impl Searcher {
             nnue_on: false,
             blend: false,
             sfnet: false,
+            sfnet_wanted: false,
+            sf_full: std::env::var_os("CATFISH_SFNET_FULL").is_some(),
+            sf_verify: std::env::var_os("CATFISH_SFNET_VERIFY").is_some(),
             acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
             sf_acc: vec![0i16; (MAX_PLY + 2) * 2 * crate::sfnet::HDL],
             sf_feat: vec![[crate::sfnet::Feats::default(); 2]; MAX_PLY + 2],
@@ -699,6 +707,9 @@ impl Searcher {
         Searcher {
             tt: self.tt.clone(),
             threads: 1,
+            sfnet_wanted: self.sfnet_wanted,
+            sf_full: self.sf_full,
+            sf_verify: self.sf_verify,
             killers: [[Move::NULL; 2]; MAX_PLY + 2],
             history: [[[0i32; 64]; 64]; 2],
             counter: [[Move::NULL; 64]; 64],
@@ -748,7 +759,13 @@ impl Searcher {
 
     /// Use the ported Stockfish network, when one was loaded.
     pub fn set_sfnet(&mut self, on: bool) {
+        self.sfnet_wanted = on;
         self.sfnet = on && crate::sfnet::net().is_some();
+    }
+
+    /// Re-apply the requested evaluation after a net file has been loaded.
+    pub fn reload_sfnet(&mut self) {
+        self.sfnet = self.sfnet_wanted && crate::sfnet::net().is_some();
     }
 
     /// Combine both evaluations instead of replacing the hand-written one.
@@ -837,13 +854,13 @@ impl Searcher {
             if let Some(net) = crate::sfnet::net() {
                 let hd = crate::sfnet::HDL;
                 let base = ply * 2 * hd;
-                let full = std::env::var_os("CATFISH_SFNET_FULL").is_some();
+                let full = self.sf_full;
                 if !full && base + 2 * hd <= self.sf_acc.len() {
                     let stm = pos.side as usize;
                     let a0 = &self.sf_acc[base + stm * hd..base + (stm + 1) * hd];
                     let a1 = &self.sf_acc[base + (1 - stm) * hd..base + (2 - stm) * hd];
                     // Stockfish's internal unit is about 1/3 of a centipawn.
-                    if std::env::var_os("CATFISH_SFNET_VERIFY").is_some() {
+                    if self.sf_verify {
                         let mut f0 = [0i16; crate::sfnet::HDL];
                         let mut f1 = [0i16; crate::sfnet::HDL];
                         net.refresh_acc(pos, 0, &mut f0);

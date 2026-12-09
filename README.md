@@ -45,8 +45,10 @@ Accumulators are carried from parent to child by diffing the sorted feature list
 so only the moves that actually changed are applied. The incremental path is proven
 equivalent to a full rebuild: same score and same node count at fixed depth on a set
 of positions, and `CATFISH_SFNET_VERIFY=1` recomputes every evaluation and aborts on
-any mismatch. It runs about 100k nps against 48k nps for full rebuilds.
-`CATFISH_SFNET_FULL=1` forces the slow path.
+any mismatch. It runs about 135k nps against 48k nps for full rebuilds. The
+transform, the 32x1024 first layer and the accumulator updates each have an AVX2
+path chosen when the CPU is detected, with the plain-Rust version kept as the
+fallback; both produce identical numbers. `CATFISH_SFNET_FULL=1` forces the slow path.
 
 The network file itself is not in this repository (it is 138 MB); fetch it from the
 Stockfish release you want to match. Because this evaluation is ported from

@@ -64,6 +64,8 @@ pub struct SfNet {
     psq_w: Box<[i8]>,
     heads: Vec<Head>,
     stack_index: [u16; 192],
+    #[cfg(target_arch = "x86_64")]
+    avx2: bool,
 }
 
 #[inline(always)]
@@ -187,7 +189,16 @@ impl SfNet {
             return Err(format!("parsed {p} bytes, file has {}", data.len()));
         }
 
-        Ok(SfNet { ft_bias: ft_bias.into_boxed_slice(), threat_w, pair_w, psq_w, heads, stack_index })
+        Ok(SfNet {
+            ft_bias: ft_bias.into_boxed_slice(),
+            threat_w,
+            pair_w,
+            psq_w,
+            heads,
+            stack_index,
+            #[cfg(target_arch = "x86_64")]
+            avx2: is_x86_feature_detected!("avx2"),
+        })
     }
 
     #[inline(always)]
@@ -392,6 +403,14 @@ impl Default for Feats {
 impl SfNet {
     #[inline(always)]
     fn add_signed(acc: &mut [i16], w: &[i8], idx: usize, sign: i16) {
+        #[cfg(target_arch = "x86_64")]
+        {
+            if is_x86_feature_detected!("avx2") {
+                // SAFETY: AVX2 was detected just above.
+                unsafe { add_row_avx2(acc, w, idx, sign) };
+                return;
+            }
+        }
         let row = unsafe { w.get_unchecked(idx * HDL..idx * HDL + HDL) };
         for j in 0..HDL {
             unsafe {
@@ -495,61 +514,32 @@ impl SfNet {
 
     #[inline]
     fn head(&self, pos: &Position, acc: [&[i16]; 2]) -> ([i32; L2], [i32; L2], i32, i32, i32) {
+        #[cfg(target_arch = "x86_64")]
+        {
+            // SAFETY: reachable only when the CPU reported AVX2 at load time.
+            if self.avx2 {
+                return unsafe { self.head_avx2(pos, acc) };
+            }
+        }
         let mut input = [0u8; HDL];
-        for persp in 0..2usize {
-            let off = persp * (HDL / 2);
-            let a = acc[persp];
-            for j in 0..HDL / 2 {
-                let x = a[j].clamp(0, 255) as u32;
-                let y = a[j + HDL / 2].clamp(0, 255) as u32;
-                input[off + j] = ((x * y) >> 9) as u8;
-            }
-        }
-
+        transform_scalar(&mut input, acc);
         let head = &self.heads[self.layer_stack(pos)];
-        let mut fc0 = [0i32; L2];
-        // Eight partial sums per row so the compiler can use packed multiply-add.
-        for o in 0..L2 {
-            let row = &head.fc0_w[o * HDL..(o + 1) * HDL];
-            let mut part = [0i32; 8];
-            for j in (0..HDL).step_by(8) {
-                for (k, slot) in part.iter_mut().enumerate() {
-                    *slot += row[j + k] as i32 * input[j + k] as i32;
-                }
-            }
-            fc0[o] = head.fc0_b[o] + part.iter().sum::<i32>();
-        }
+        let fc0 = fc0_scalar(head, &input);
+        head_tail(head, fc0)
+    }
 
-        let mut cat = [0u8; FC1_IN];
-        for o in 0..L2 {
-            cat[o] = (((fc0[o] as i64 * fc0[o] as i64) >> 21).min(127)) as u8;
-            cat[L2 + o] = (fc0[o].max(0) >> 7).min(127) as u8;
-        }
-
-        let mut fc1 = [0i32; L2];
-        for o in 0..L2 {
-            let row = &head.fc1_w[o * FC1_IN..(o + 1) * FC1_IN];
-            let mut s = head.fc1_b[o];
-            for j in 0..FC1_IN {
-                s += row[j] as i32 * cat[j] as i32;
-            }
-            fc1[o] = s;
-        }
-
-        let mut cat2 = [0u8; FC2_IN];
-        cat2[..FC1_IN].copy_from_slice(&cat);
-        for o in 0..L2 {
-            cat2[FC1_IN + o] = (((fc1[o] as i64 * fc1[o] as i64) >> 19).min(127)) as u8;
-            cat2[FC1_IN + L2 + o] = (fc1[o].max(0) >> 6).min(127) as u8;
-        }
-
-        let mut s = head.fc2_b;
-        for j in 0..FC2_IN {
-            s += head.fc2_w[j] as i32 * cat2[j] as i32;
-        }
-        let skip = fc0[L2 - 2] - fc0[L2 - 1];
-        let positional = ((s + skip) as i64 * 9600 / 16384) as i32;
-        (fc0, fc1, s, skip, positional / 16)
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2")]
+    unsafe fn head_avx2(
+        &self,
+        pos: &Position,
+        acc: [&[i16]; 2],
+    ) -> ([i32; L2], [i32; L2], i32, i32, i32) {
+        let mut input = [0u8; HDL];
+        transform_avx2(&mut input, acc);
+        let head = &self.heads[self.layer_stack(pos)];
+        let fc0 = fc0_avx2(head, &input);
+        head_tail(head, fc0)
     }
 
     fn layer_stack(&self, pos: &Position) -> usize {
@@ -628,5 +618,160 @@ impl SfNet {
         x += material * x / 90649;
         x -= x * pos.halfmove as i64 / 189;
         x.clamp(-19000, 19000) as i32
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Head kernels: plain Rust, plus an AVX2 path taken when the CPU has it.
+// ---------------------------------------------------------------------------
+
+#[inline]
+fn transform_scalar(input: &mut [u8; HDL], acc: [&[i16]; 2]) {
+    for persp in 0..2usize {
+        let off = persp * (HDL / 2);
+        let a = acc[persp];
+        for j in 0..HDL / 2 {
+            let x = a[j].clamp(0, 255) as u32;
+            let y = a[j + HDL / 2].clamp(0, 255) as u32;
+            input[off + j] = ((x * y) >> 9) as u8;
+        }
+    }
+}
+
+#[inline]
+fn fc0_scalar(head: &Head, input: &[u8; HDL]) -> [i32; L2] {
+    let mut fc0 = [0i32; L2];
+    // Eight partial sums per row so the compiler can use packed multiply-add.
+    for o in 0..L2 {
+        let row = &head.fc0_w[o * HDL..(o + 1) * HDL];
+        let mut part = [0i32; 8];
+        for j in (0..HDL).step_by(8) {
+            for (k, slot) in part.iter_mut().enumerate() {
+                *slot += row[j + k] as i32 * input[j + k] as i32;
+            }
+        }
+        fc0[o] = head.fc0_b[o] + part.iter().sum::<i32>();
+    }
+    fc0
+}
+
+#[inline]
+fn head_tail(head: &Head, fc0: [i32; L2]) -> ([i32; L2], [i32; L2], i32, i32, i32) {
+    let mut cat = [0u8; FC1_IN];
+    for o in 0..L2 {
+        cat[o] = (((fc0[o] as i64 * fc0[o] as i64) >> 21).min(127)) as u8;
+        cat[L2 + o] = (fc0[o].max(0) >> 7).min(127) as u8;
+    }
+
+    let mut fc1 = [0i32; L2];
+    for o in 0..L2 {
+        let row = &head.fc1_w[o * FC1_IN..(o + 1) * FC1_IN];
+        let mut s = head.fc1_b[o];
+        for j in 0..FC1_IN {
+            s += row[j] as i32 * cat[j] as i32;
+        }
+        fc1[o] = s;
+    }
+
+    let mut cat2 = [0u8; FC2_IN];
+    cat2[..FC1_IN].copy_from_slice(&cat);
+    for o in 0..L2 {
+        cat2[FC1_IN + o] = (((fc1[o] as i64 * fc1[o] as i64) >> 19).min(127)) as u8;
+        cat2[FC1_IN + L2 + o] = (fc1[o].max(0) >> 6).min(127) as u8;
+    }
+
+    let mut s = head.fc2_b;
+    for j in 0..FC2_IN {
+        s += head.fc2_w[j] as i32 * cat2[j] as i32;
+    }
+    let skip = fc0[L2 - 2] - fc0[L2 - 1];
+    let positional = ((s + skip) as i64 * 9600 / 16384) as i32;
+    (fc0, fc1, s, skip, positional / 16)
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn transform_avx2(input: &mut [u8; HDL], acc: [&[i16]; 2]) {
+    use std::arch::x86_64::*;
+    let zero = _mm256_setzero_si256();
+    let cap = _mm256_set1_epi16(255);
+    for persp in 0..2usize {
+        let a = acc[persp];
+        let lo = a.as_ptr();
+        let hi = a.as_ptr().add(HDL / 2);
+        let dst = input.as_mut_ptr().add(persp * (HDL / 2));
+        let mut j = 0usize;
+        while j < HDL / 2 {
+            let l = _mm256_loadu_si256(lo.add(j) as *const __m256i);
+            let h = _mm256_loadu_si256(hi.add(j) as *const __m256i);
+            let l = _mm256_min_epi16(_mm256_max_epi16(l, zero), cap);
+            let h = _mm256_min_epi16(_mm256_max_epi16(h, zero), cap);
+            // Each factor is at most 255, so the product fits and >>9 gives 0..=127.
+            let p = _mm256_srli_epi16(_mm256_mullo_epi16(l, h), 9);
+            let packed = _mm256_packus_epi16(p, p);
+            let bytes = _mm_unpacklo_epi64(
+                _mm256_castsi256_si128(packed),
+                _mm256_extracti128_si256(packed, 1),
+            );
+            _mm_storeu_si128(dst.add(j) as *mut __m128i, bytes);
+            j += 16;
+        }
+    }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn fc0_avx2(head: &Head, input: &[u8; HDL]) -> [i32; L2] {
+    use std::arch::x86_64::*;
+    // Inputs are at most 127 and weights at most 127, so the pairwise
+    // multiply-add never saturates its 16-bit intermediate.
+    let ones = _mm256_set1_epi16(1);
+    let mut fc0 = [0i32; L2];
+    let xp = input.as_ptr();
+    for o in 0..L2 {
+        let row = head.fc0_w.as_ptr().add(o * HDL);
+        let mut a0 = _mm256_setzero_si256();
+        let mut a1 = _mm256_setzero_si256();
+        let mut j = 0usize;
+        while j < HDL {
+            let x0 = _mm256_loadu_si256(xp.add(j) as *const __m256i);
+            let w0 = _mm256_loadu_si256(row.add(j) as *const __m256i);
+            let x1 = _mm256_loadu_si256(xp.add(j + 32) as *const __m256i);
+            let w1 = _mm256_loadu_si256(row.add(j + 32) as *const __m256i);
+            a0 = _mm256_add_epi32(a0, _mm256_madd_epi16(_mm256_maddubs_epi16(x0, w0), ones));
+            a1 = _mm256_add_epi32(a1, _mm256_madd_epi16(_mm256_maddubs_epi16(x1, w1), ones));
+            j += 64;
+        }
+        let total = _mm256_add_epi32(a0, a1);
+        let mut t = [0i32; 8];
+        _mm256_storeu_si256(t.as_mut_ptr() as *mut __m256i, total);
+        fc0[o] = head.fc0_b[o] + t.iter().sum::<i32>();
+    }
+    fc0
+}
+
+/// `acc[i] += sign * weight_row[i]` over one 1024-wide feature row.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn add_row_avx2(acc: &mut [i16], w: &[i8], idx: usize, sign: i16) {
+    use std::arch::x86_64::*;
+    let row = w.as_ptr().add(idx * HDL);
+    let ap = acc.as_mut_ptr();
+    let mut j = 0usize;
+    while j < HDL {
+        let wb = _mm256_loadu_si256(row.add(j) as *const __m256i);
+        let wl = _mm256_cvtepi8_epi16(_mm256_castsi256_si128(wb));
+        let wh = _mm256_cvtepi8_epi16(_mm256_extracti128_si256(wb, 1));
+        let al = _mm256_loadu_si256(ap.add(j) as *const __m256i);
+        let ah = _mm256_loadu_si256(ap.add(j + 16) as *const __m256i);
+        // 16-bit wraparound matches the scalar `wrapping_add` lane for lane.
+        let (nl, nh) = if sign > 0 {
+            (_mm256_add_epi16(al, wl), _mm256_add_epi16(ah, wh))
+        } else {
+            (_mm256_sub_epi16(al, wl), _mm256_sub_epi16(ah, wh))
+        };
+        _mm256_storeu_si256(ap.add(j) as *mut __m256i, nl);
+        _mm256_storeu_si256(ap.add(j + 16) as *mut __m256i, nh);
+        j += 32;
     }
 }
