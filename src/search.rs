@@ -44,7 +44,13 @@ pub struct Searcher {
     nnue_on: bool,
     /// Average the learned and hand-written evaluations instead of picking one.
     blend: bool,
+    /// Use the ported Stockfish network instead of our own evaluation.
+    sfnet: bool,
     acc: Vec<i32>,
+    /// Ported Stockfish network accumulators, two perspectives per ply.
+    sf_acc: Vec<i16>,
+    /// The feature lists those accumulators were built from.
+    sf_feat: Vec<[crate::sfnet::Feats; 2]>,
     snap: Vec<[u8; 64]>,
     pv_table: [[Move; MAX_PLY]; MAX_PLY],
     pv_len: [usize; MAX_PLY],
@@ -94,7 +100,10 @@ impl Searcher {
             // has been shown to beat the hand-written one in a match.
             nnue_on: false,
             blend: false,
+            sfnet: false,
             acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
+            sf_acc: vec![0i16; (MAX_PLY + 2) * 2 * crate::sfnet::HDL],
+            sf_feat: vec![[crate::sfnet::Feats::default(); 2]; MAX_PLY + 2],
             snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
             pv_len: [0; MAX_PLY],
@@ -309,6 +318,7 @@ impl Searcher {
             }
             tried += 1;
             self.acc_push(ply, pos);
+            self.sf_push(ply, pos);
             let score = if best == -INF {
                 -self.qsearch(pos, -beta, -alpha, ply + 1)
             } else {
@@ -450,6 +460,8 @@ impl Searcher {
                     pos.key ^= z.ep[old_ep as usize];
                 }
                 pos.ep = NO_SQ;
+                // A null move changes no features, but the child ply still needs a slot.
+                self.sf_push(ply, pos);
                 let score = -self.negamax(pos, depth - r, -beta, -beta + 1, ply + 1, true, false);
                 pos.side ^= 1;
                 pos.key = old_key;
@@ -495,6 +507,7 @@ impl Searcher {
             gives_check = pos.in_check();
             moves_searched += 1;
             self.acc_push(ply, pos);
+            self.sf_push(ply, pos);
             if ply + 1 < MAX_PLY {
                 self.prev_moves[ply + 1] = mv;
                 self.prev_pieces[ply + 1] = moving_piece as u8;
@@ -696,6 +709,9 @@ impl Searcher {
             lmr: self.lmr,
             nnue_on: self.nnue_on,
             blend: self.blend,
+            sfnet: self.sfnet,
+            sf_acc: self.sf_acc.clone(),
+            sf_feat: self.sf_feat.clone(),
             acc: vec![0i32; (MAX_PLY + 2) * 2 * crate::nnue::HIDDEN],
             snap: vec![[0u8; 64]; MAX_PLY + 2],
             pv_table: [[Move::NULL; MAX_PLY]; MAX_PLY],
@@ -730,6 +746,11 @@ impl Searcher {
         self.nnue_on = on && crate::nnue::net().is_some();
     }
 
+    /// Use the ported Stockfish network, when one was loaded.
+    pub fn set_sfnet(&mut self, on: bool) {
+        self.sfnet = on && crate::sfnet::net().is_some();
+    }
+
     /// Combine both evaluations instead of replacing the hand-written one.
     pub fn set_blend(&mut self, on: bool) {
         self.blend = on;
@@ -751,6 +772,45 @@ impl Searcher {
     }
 
     #[inline]
+    /// Rebuild the Stockfish-net accumulator for the root position.
+    fn sf_refresh(&mut self, pos: &Position) {
+        let net = match crate::sfnet::net() {
+            Some(n) if self.sfnet => n,
+            _ => return,
+        };
+        // Slots are colour-indexed: a child must line up with its parent.
+        for (slot, &p) in [0u8, 1].iter().enumerate() {
+            self.sf_feat[0][slot] = net.feats(pos, p);
+            let base = slot * crate::sfnet::HDL;
+            net.refresh_acc(pos, p, &mut self.sf_acc[base..base + crate::sfnet::HDL]);
+        }
+    }
+
+    /// Carry the accumulator one ply deeper, touching only changed features.
+    fn sf_push(&mut self, ply: usize, pos: &Position) {
+        let net = match crate::sfnet::net() {
+            Some(n) if self.sfnet => n,
+            _ => return,
+        };
+        if ply + 2 > MAX_PLY + 1 {
+            return;
+        }
+        let hd = crate::sfnet::HDL;
+        let mut cur = [crate::sfnet::Feats::default(); 2];
+        for (slot, &p) in [0u8, 1].iter().enumerate() {
+            cur[slot] = net.feats(pos, p);
+        }
+        let next = (ply + 1) * 2 * hd;
+        let (below, above) = self.sf_acc.split_at_mut(next);
+        let prev_base = ply * 2 * hd;
+        for slot in 0..2 {
+            let prev = &below[prev_base + slot * hd..prev_base + (slot + 1) * hd];
+            let out = &mut above[slot * hd..(slot + 1) * hd];
+            net.update_acc(&self.sf_feat[ply][slot], &cur[slot], prev, out);
+        }
+        self.sf_feat[ply + 1] = cur;
+    }
+
     fn acc_push(&mut self, ply: usize, pos: &Position) {
         if !self.nnue_on || ply + 2 >= MAX_PLY + 2 {
             return;
@@ -773,6 +833,40 @@ impl Searcher {
 
     #[inline]
     fn eval_pos(&self, pos: &Position, ply: usize) -> i32 {
+        if self.sfnet {
+            if let Some(net) = crate::sfnet::net() {
+                let hd = crate::sfnet::HDL;
+                let base = ply * 2 * hd;
+                let full = std::env::var_os("CATFISH_SFNET_INCR").is_none();
+                if !full && base + 2 * hd <= self.sf_acc.len() {
+                    let stm = pos.side as usize;
+                    let a0 = &self.sf_acc[base + stm * hd..base + (stm + 1) * hd];
+                    let a1 = &self.sf_acc[base + (1 - stm) * hd..base + (2 - stm) * hd];
+                    // Stockfish's internal unit is about 1/3 of a centipawn.
+                    if std::env::var_os("CATFISH_SFNET_VERIFY").is_some() {
+                        let mut f0 = [0i16; crate::sfnet::HDL];
+                        let mut f1 = [0i16; crate::sfnet::HDL];
+                        net.refresh_acc(pos, 0, &mut f0);
+                        net.refresh_acc(pos, 1, &mut f1);
+                        let c0 = &self.sf_acc[base..base + hd];
+                        let c1 = &self.sf_acc[base + hd..base + 2 * hd];
+                        if f0[..] != c0[..] || f1[..] != c1[..] {
+                            let i = f0.iter().zip(a0.iter()).position(|(x, y)| x != y);
+                            eprintln!(
+                                "SFNET STALE ply {ply} stm {} diff {:?} root_feat0 {:?} cur_feat0 {:?}",
+                                pos.side,
+                                i.map(|k| (k, a0[k], f0[k])),
+                                self.sf_feat[0][0].n_thr,
+                                net.feats(pos, 0).n_thr
+                            );
+                            std::process::exit(9);
+                        }
+                    }
+                    return net.forward(pos, [a0, a1]) * 100 / 300;
+                }
+                return net.eval(pos) * 100 / 300;
+            }
+        }
         if self.nnue_on {
             if let Some(net) = crate::nnue::net() {
                 let h = crate::nnue::HIDDEN;
@@ -860,6 +954,7 @@ impl Searcher {
             return (Move::NULL, 0, 0);
         }
         self.acc_refresh(pos);
+        self.sf_refresh(pos);
 
         for depth in 1..=self.max_depth {
             let asp = depth >= 4 && !self.stop.load(Ordering::Relaxed);
@@ -887,6 +982,7 @@ impl Searcher {
                         continue;
                     }
                     self.acc_push(0, pos);
+                    self.sf_push(0, pos);
                     let score = if !search_started {
                         search_started = true;
                         -self.negamax(pos, depth - 1, -beta, -alpha, 1, false, true)

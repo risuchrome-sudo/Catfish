@@ -23,6 +23,8 @@ enum Cmd {
     SetThreads(usize),
     SetEval(bool),
     SetBlend(bool),
+    SetSfNet(bool),
+    LoadSfNet(String),
     ClearHash,
     Quit,
 }
@@ -66,6 +68,14 @@ impl Uci {
                     Cmd::SetThreads(n) => searcher.set_threads(n),
                     Cmd::SetEval(on) => searcher.set_nnue(on),
                     Cmd::SetBlend(on) => searcher.set_blend(on),
+                    Cmd::SetSfNet(on) => searcher.set_sfnet(on),
+                    Cmd::LoadSfNet(path) => {
+                        let loaded = crate::sfnet::load_file(&path).is_ok();
+                        if !loaded {
+                            println!("info string failed to load SF net {path}");
+                        }
+                        searcher.set_sfnet(false);
+                    }
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,
                 }
@@ -110,7 +120,8 @@ impl Uci {
                 println!("id author {}", ENGINE_AUTHOR);
                 println!("option name Hash type spin default 64 min 1 max 4096");
                 println!("option name Threads type spin default 1 min 1 max 32");
-                println!("option name EvalType type combo default Hand var NNUE var Blend var Hand");
+                println!("option name EvalType type combo default Hand var NNUE var Blend var SFNet var Hand");
+                println!("option name SfNetFile type string default nets/sf.nnue");
                 println!("option name Clear Hash type button");
                 println!("uciok");
             }
@@ -167,11 +178,16 @@ impl Uci {
                         }
                     } else if n.eq_ignore_ascii_case("EvalType") {
                         let mode = value.clone().unwrap_or_default();
-                        let on = !mode.eq_ignore_ascii_case("Hand");
+                        let sfnet = mode.eq_ignore_ascii_case("SFNet");
+                        let on = !mode.eq_ignore_ascii_case("Hand") && !sfnet;
                         let _ = self.tx.send(Cmd::SetEval(on));
                         let _ = self
                             .tx
                             .send(Cmd::SetBlend(mode.eq_ignore_ascii_case("Blend")));
+                        let _ = self.tx.send(Cmd::SetSfNet(sfnet));
+                    } else if n.eq_ignore_ascii_case("SfNetFile") {
+                        let path = value.clone().unwrap_or_default();
+                        let _ = self.tx.send(Cmd::LoadSfNet(path));
                     } else if n.eq_ignore_ascii_case("Clear Hash") {
                         let _ = self.tx.send(Cmd::ClearHash);
                     }

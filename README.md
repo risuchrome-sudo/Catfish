@@ -22,8 +22,29 @@ printf 'uci\nposition startpos\ngo movetime 1000\nquit\n' | ./target/release/cat
 ```
 
 UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
-`EvalType` (`Hand` by default, or `NNUE` when `nets/catfish.nnue` is present) and
-`Clear Hash`.
+`EvalType` (`Hand` by default, `NNUE`, `Blend`, or `SFNet`), `SfNetFile`
+(default `nets/sf.nnue`) and `Clear Hash`.
+
+### The ported Stockfish network (`EvalType=SFNet`)
+
+`src/sfnet.rs` is a full Rust port of Stockfish's NNUE architecture: three feature
+sets (king-relative piece-square 67584, threats 59808, pawn pairs 4560) feeding a
+shared 1024-wide feature transformer, then 92 bucketed heads. It reads Stockfish's
+own `.nnue` file directly, so no conversion step is needed:
+
+```
+setoption name SfNetFile value nn-cffaa7088d7d.nnue
+setoption name EvalType value SFNet
+```
+
+The evaluation is verified against Stockfish itself: `tools/check_sfnet.py` runs
+Stockfish's `eval` command on a position set and requires the ported value to match
+exactly. On 286 positions the two agree on every one.
+
+The network file itself is not in this repository (it is 138 MB); fetch it from the
+Stockfish release you want to match. Because this evaluation is ported from
+Stockfish, Catfish is now distributed under the GNU GPL version 3 (see `LICENSE`),
+not the MIT licence it used before.
 
 The learned evaluation is opt-in on purpose: `nets/catfish.nnue` is a small net
 (16 king buckets x 768 piece-square features -> 128 -> 16 -> 1, quantised) and

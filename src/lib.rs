@@ -6,6 +6,8 @@ pub mod movegen;
 pub mod nnue;
 pub mod search;
 pub mod see;
+pub mod sfnet;
+pub mod sfnet_tables;
 pub mod tt;
 pub mod types;
 pub mod uci;
