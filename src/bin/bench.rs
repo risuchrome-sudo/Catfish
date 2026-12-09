@@ -4,7 +4,7 @@ use std::time::Instant;
 
 fn main() {
     catfish::bitboard::init();
-    let net = SfNet::load("/tmp/sf/src/nn-cffaa7088d7d.nnue").expect("net");
+    let net = SfNet::load(&std::env::args().nth(1).unwrap_or_else(|| "nets/sf.nnue".into())).expect("net");
     let pos = Position::from_fen("r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4").unwrap();
     let n = 20000;
 

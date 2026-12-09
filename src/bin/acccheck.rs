@@ -5,7 +5,7 @@ use catfish::sfnet::SfNet;
 
 fn main() {
     catfish::bitboard::init();
-    let net = SfNet::load("/tmp/sf/src/nn-cffaa7088d7d.nnue")
+    let net = SfNet::load(&std::env::args().nth(1).unwrap_or_else(|| "nets/sf.nnue".into()))
         .expect("net");
     let mut pos = Position::from_fen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1").unwrap();
     let mut list = MoveList::default();
