@@ -56,6 +56,8 @@ pub struct Tune {
     pub pos_margin: i32,
     pub aggro_enter: i32,
     pub aggro_exit: i32,
+    /// Hand-evaluation weights (`ev_*` keys), used by the active `EvalType`.
+    pub eval: crate::eval::EvalParams,
 }
 
 impl Default for Tune {
@@ -80,6 +82,7 @@ impl Default for Tune {
             pos_margin: 4,
             aggro_enter: 55,
             aggro_exit: 35,
+            eval: crate::eval::EvalParams::default(),
         }
     }
 }
@@ -930,6 +933,9 @@ impl Searcher {
                 ("aggro_exit", Ok(n), _) => t.aggro_exit = n,
                 ("lmr_num", _, Ok(x)) => t.lmr_num = x,
                 ("lmr_den", _, Ok(x)) => t.lmr_den = if x > 0.0 { x } else { t.lmr_den },
+                (k, Ok(n), _) if k.starts_with("ev_") => {
+                    t.eval.set_key(k, n);
+                }
                 _ => {}
             }
         }
@@ -964,7 +970,7 @@ impl Searcher {
 
     /// Use the learned evaluation when a network file was found.
     pub fn set_nnue(&mut self, on: bool) {
-        self.nnue_on = on && crate::nnue::net().is_some();
+        self.nnue_on = on;
     }
 
     /// Use the ported Stockfish network, when one was loaded.
@@ -1101,12 +1107,12 @@ impl Searcher {
                 // Two estimates with different blind spots: averaging them
                 // cancels part of each one's error.
                 if self.blend {
-                    return (learned + crate::eval::evaluate(pos)) / 2;
+                    return (learned + crate::eval::evaluate_with(pos, &self.tune.eval)) / 2;
                 }
                 return learned;
             }
         }
-        crate::eval::evaluate(pos)
+        crate::eval::evaluate_with(pos, &self.tune.eval)
     }
     pub fn set_hash(&mut self, mb: usize) {
         self.tt = Arc::new(TT::new(mb));

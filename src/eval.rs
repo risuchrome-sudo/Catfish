@@ -113,8 +113,115 @@ const KING_EG: [i32; 64] = flip([
 const PASSED_BONUS: [i32; 8] = [0, 10, 15, 25, 40, 60, 90, 0];
 const PASSED_BONUS_EG: [i32; 8] = [0, 15, 25, 45, 75, 120, 180, 0];
 
-const MOBILITY_MG: [i32; 6] = [0, 4, 4, 3, 1, 0];
-const MOBILITY_EG: [i32; 6] = [0, 4, 5, 4, 2, 0];
+/// Hand-evaluation weights, overridable at runtime through the `Tune` UCI
+/// option (`ev_*` keys) so the autonomous tuner can propose and test weight
+/// changes without a rebuild. Defaults reproduce the original constants.
+#[derive(Clone, Copy)]
+pub struct EvalParams {
+    pub tempo: i32,
+    pub mob_n_mg: i32,
+    pub mob_n_eg: i32,
+    pub mob_b_mg: i32,
+    pub mob_b_eg: i32,
+    pub mob_r_mg: i32,
+    pub mob_r_eg: i32,
+    pub mob_q_mg: i32,
+    pub mob_q_eg: i32,
+    pub passed_mg: i32,
+    pub passed_eg: i32,
+    pub rook_open_mg: i32,
+    pub rook_open_eg: i32,
+    pub rook_semi_mg: i32,
+    pub rook_semi_eg: i32,
+    pub bishop_pair_mg: i32,
+    pub bishop_pair_eg: i32,
+    pub doubled: i32,
+    pub isolated: i32,
+    pub shield: i32,
+    pub shield_zero: i32,
+    pub king_danger: i32,
+}
+
+impl Default for EvalParams {
+    fn default() -> EvalParams {
+        EvalParams {
+            tempo: 10,
+            mob_n_mg: 4,
+            mob_n_eg: 4,
+            mob_b_mg: 4,
+            mob_b_eg: 5,
+            mob_r_mg: 3,
+            mob_r_eg: 4,
+            mob_q_mg: 1,
+            mob_q_eg: 2,
+            passed_mg: 100,
+            passed_eg: 100,
+            rook_open_mg: 25,
+            rook_open_eg: 12,
+            rook_semi_mg: 12,
+            rook_semi_eg: 6,
+            bishop_pair_mg: 30,
+            bishop_pair_eg: 50,
+            doubled: 12,
+            isolated: 14,
+            shield: 8,
+            shield_zero: 20,
+            king_danger: 3,
+        }
+    }
+}
+
+impl EvalParams {
+    /// Apply one `ev_<name>=<value>` key; returns false for unknown keys.
+    pub fn set_key(&mut self, key: &str, val: i32) -> bool {
+        match key {
+            "ev_tempo" => self.tempo = val,
+            "ev_mob_n_mg" => self.mob_n_mg = val,
+            "ev_mob_n_eg" => self.mob_n_eg = val,
+            "ev_mob_b_mg" => self.mob_b_mg = val,
+            "ev_mob_b_eg" => self.mob_b_eg = val,
+            "ev_mob_r_mg" => self.mob_r_mg = val,
+            "ev_mob_r_eg" => self.mob_r_eg = val,
+            "ev_mob_q_mg" => self.mob_q_mg = val,
+            "ev_mob_q_eg" => self.mob_q_eg = val,
+            "ev_passed_mg" => self.passed_mg = val.max(0),
+            "ev_passed_eg" => self.passed_eg = val.max(0),
+            "ev_rook_open_mg" => self.rook_open_mg = val,
+            "ev_rook_open_eg" => self.rook_open_eg = val,
+            "ev_rook_semi_mg" => self.rook_semi_mg = val,
+            "ev_rook_semi_eg" => self.rook_semi_eg = val,
+            "ev_bishop_pair_mg" => self.bishop_pair_mg = val,
+            "ev_bishop_pair_eg" => self.bishop_pair_eg = val,
+            "ev_doubled" => self.doubled = val.max(0),
+            "ev_isolated" => self.isolated = val.max(0),
+            "ev_shield" => self.shield = val,
+            "ev_shield_zero" => self.shield_zero = val.max(0),
+            "ev_king_danger" => self.king_danger = val.max(0),
+            _ => return false,
+        }
+        true
+    }
+
+    fn mobility_mg(&self, ptype: usize) -> i32 {
+        match ptype {
+            KNIGHT => self.mob_n_mg,
+            BISHOP => self.mob_b_mg,
+            ROOK => self.mob_r_mg,
+            QUEEN => self.mob_q_mg,
+            _ => 0,
+        }
+    }
+
+    fn mobility_eg(&self, ptype: usize) -> i32 {
+        match ptype {
+            KNIGHT => self.mob_n_eg,
+            BISHOP => self.mob_b_eg,
+            ROOK => self.mob_r_eg,
+            QUEEN => self.mob_q_eg,
+            _ => 0,
+        }
+    }
+}
 
 pub struct EvalTables {
     /// Squares in front of a pawn (same and adjacent files), for passed-pawn tests.
@@ -198,6 +305,11 @@ fn psqt(ptype: usize, color: u8, sq: Square) -> (i32, i32) {
 
 /// Static evaluation in centipawns, from the side-to-move's point of view.
 pub fn evaluate(pos: &Position) -> i32 {
+    evaluate_with(pos, &EvalParams::default())
+}
+
+/// Static evaluation with explicit hand-evaluation weights.
+pub fn evaluate_with(pos: &Position, p: &EvalParams) -> i32 {
     let t = tables();
     let e = eval_tables();
     let mut mg: i32 = 0;
@@ -236,8 +348,8 @@ pub fn evaluate(pos: &Position) -> i32 {
                 if ptype != PAWN && ptype != KING {
                     let att = t.attacks_from(ptype, sq, occ) & !own;
                     let mob = popcount(att) as i32;
-                    mg += sign * mob * MOBILITY_MG[ptype];
-                    eg += sign * mob * MOBILITY_EG[ptype];
+                    mg += sign * mob * p.mobility_mg(ptype);
+                    eg += sign * mob * p.mobility_eg(ptype);
                 }
             }
         }
@@ -249,16 +361,10 @@ pub fn evaluate(pos: &Position) -> i32 {
             let front = e.passed[us][sq as usize];
             if front & both_pawns[us ^ 1] == 0 {
                 let r = if color == WHITE { rank(sq) } else { 7 - rank(sq) } as usize;
-                mg += if color == WHITE {
-                    PASSED_BONUS[r]
-                } else {
-                    -PASSED_BONUS[r]
-                };
-                eg += if color == WHITE {
-                    PASSED_BONUS_EG[r]
-                } else {
-                    -PASSED_BONUS_EG[r]
-                };
+                let pmg = PASSED_BONUS[r] * p.passed_mg / 100;
+                let peg = PASSED_BONUS_EG[r] * p.passed_eg / 100;
+                mg += if color == WHITE { pmg } else { -pmg };
+                eg += if color == WHITE { peg } else { -peg };
             }
         }
 
@@ -270,13 +376,17 @@ pub fn evaluate(pos: &Position) -> i32 {
             let sq = pop_lsb(&mut rooks);
             let fbb = file_bb(file(sq));
             if own_pawns & fbb == 0 {
-                let v = if enemy_pawns & fbb == 0 { 25 } else { 12 };
-                if color == WHITE {
-                    mg += v;
-                    eg += v / 2;
+                let (vm, ve) = if enemy_pawns & fbb == 0 {
+                    (p.rook_open_mg, p.rook_open_eg)
                 } else {
-                    mg -= v;
-                    eg -= v / 2;
+                    (p.rook_semi_mg, p.rook_semi_eg)
+                };
+                if color == WHITE {
+                    mg += vm;
+                    eg += ve;
+                } else {
+                    mg -= vm;
+                    eg -= ve;
                 }
             }
         }
@@ -284,11 +394,11 @@ pub fn evaluate(pos: &Position) -> i32 {
         // Bishop pair.
         if popcount(pos.by_type[BISHOP] & own) >= 2 {
             if color == WHITE {
-                mg += 30;
-                eg += 50;
+                mg += p.bishop_pair_mg;
+                eg += p.bishop_pair_eg;
             } else {
-                mg -= 30;
-                eg -= 50;
+                mg -= p.bishop_pair_mg;
+                eg -= p.bishop_pair_eg;
             }
         }
 
@@ -297,7 +407,7 @@ pub fn evaluate(pos: &Position) -> i32 {
         for f in 0..8 {
             let n = pawns_by_file[us][f];
             if n > 1 {
-                let v = 12 * (n as i32 - 1);
+                let v = p.doubled * (n as i32 - 1);
                 mg -= ksign * v;
                 eg -= ksign * v;
             }
@@ -305,7 +415,7 @@ pub fn evaluate(pos: &Position) -> i32 {
                 let left = if f > 0 { pawns_by_file[us][f - 1] } else { 0 };
                 let right = if f < 7 { pawns_by_file[us][f + 1] } else { 0 };
                 if left == 0 && right == 0 {
-                    let v = 14;
+                    let v = p.isolated;
                     mg -= ksign * v;
                     eg -= ksign * v;
                 }
@@ -329,7 +439,7 @@ pub fn evaluate(pos: &Position) -> i32 {
             }
         }
         let ks = if color == WHITE { 1 } else { -1 };
-        mg += ks * (shield * 8 - if shield == 0 { 20 } else { 0 });
+        mg += ks * (shield * p.shield - if shield == 0 { p.shield_zero } else { 0 });
 
         // Enemy attackers in our king zone.
         let zone = e.king_zone[ksq as usize];
@@ -343,12 +453,12 @@ pub fn evaluate(pos: &Position) -> i32 {
                 }
             }
         }
-        let danger = attackers * attackers * 3;
+        let danger = attackers * attackers * p.king_danger;
         mg -= ks * danger;
     }
 
     // Bishop on same colour as its own pawns is mildly bad; skip for speed.
-    let tempo = 10;
+    let tempo = p.tempo;
     let sign = if pos.side == WHITE { 1 } else { -1 };
     let score = (mg * phase + eg * (TOTAL_PHASE - phase)) / TOTAL_PHASE;
     score * sign + tempo

@@ -217,6 +217,17 @@ impl Nnue {
 
 static NET: OnceLock<Option<Nnue>> = OnceLock::new();
 
+/// Load an explicit net file (UCI `NnueFile`). Must run before the first
+/// evaluation, which is where the default lookup happens.
+pub fn load_file(path: &str) -> Result<(), String> {
+    if NET.get().is_some() {
+        return Ok(());
+    }
+    let net = Nnue::load(path).ok_or_else(|| format!("failed to load NNUE net {path}"))?;
+    let _ = NET.set(Some(net));
+    Ok(())
+}
+
 /// Load the network once. Missing or malformed file leaves the hand-written
 /// evaluation in charge.
 pub fn net() -> Option<&'static Nnue> {

@@ -7,3 +7,7 @@ __pycache__/
 !nets/test.nnue
 nets/*.bin
 nets/*.npz
+/training/games/
+/training/tests/
+/training/data/
+/training/candidates/

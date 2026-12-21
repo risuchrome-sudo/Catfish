@@ -26,6 +26,7 @@ enum Cmd {
     SetBlend(bool),
     SetSfNet(bool),
     LoadSfNet(String),
+    LoadNnue(String),
     SetTune(String),
     SetBook(bool),
     SetPersonality(bool),
@@ -111,6 +112,11 @@ impl Uci {
                         }
                         searcher.reload_sfnet();
                     }
+                    Cmd::LoadNnue(path) => {
+                        if let Err(e) = crate::nnue::load_file(&path) {
+                            println!("info string {e}");
+                        }
+                    }
                     Cmd::SetTune(s) => searcher.set_tune(&s),
                     Cmd::SetBook(on) => book_on = on,
                     Cmd::SetPersonality(on) => searcher.set_personality(on),
@@ -164,6 +170,7 @@ impl Uci {
                 println!("option name Threads type spin default 1 min 1 max 32");
                 println!("option name EvalType type combo default Hand var NNUE var Blend var SFNet var Hand");
                 println!("option name SfNetFile type string default nets/sf.nnue");
+                println!("option name NnueFile type string default ");
                 println!("option name Book type check default true");
                 println!("option name BookFile type string default ");
                 println!("option name Personality type check default true");
@@ -235,6 +242,11 @@ impl Uci {
                     } else if n.eq_ignore_ascii_case("SfNetFile") {
                         let path = value.clone().unwrap_or_default();
                         let _ = self.tx.send(Cmd::LoadSfNet(path));
+                    } else if n.eq_ignore_ascii_case("NnueFile") {
+                        let path = value.clone().unwrap_or_default();
+                        if !path.is_empty() {
+                            let _ = self.tx.send(Cmd::LoadNnue(path));
+                        }
                     } else if n.eq_ignore_ascii_case("Book") {
                         let on = !value
                             .as_ref()

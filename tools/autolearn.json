@@ -1,0 +1,109 @@
+{
+  "engine": "./target/release/catfish",
+  "stockfish": "/tmp/sf/src/stockfish",
+  "work_dir": "training",
+  "daily": {
+    "games": 200,
+    "stockfish_nodes": 1600,
+    "catfish_movetime": 0.2,
+    "concurrency": 2,
+    "seed_base": 20260000,
+    "max_plies": 300
+  },
+  "analysis": {
+    "stockfish_nodes": 8000,
+    "threads": 2,
+    "engine_label": "Catfish"
+  },
+  "eval": {
+    "params": {
+      "tempo": 10,
+      "mob_n_mg": 4,
+      "mob_n_eg": 4,
+      "mob_b_mg": 4,
+      "mob_b_eg": 5,
+      "mob_r_mg": 3,
+      "mob_r_eg": 4,
+      "mob_q_mg": 1,
+      "mob_q_eg": 2,
+      "passed_mg": 100,
+      "passed_eg": 100,
+      "rook_open_mg": 25,
+      "rook_open_eg": 12,
+      "rook_semi_mg": 12,
+      "rook_semi_eg": 6,
+      "bishop_pair_mg": 30,
+      "bishop_pair_eg": 50,
+      "doubled": 12,
+      "isolated": 14,
+      "shield": 8,
+      "shield_zero": 20,
+      "king_danger": 3
+    },
+    "ranges": {
+      "tempo": [0, 25],
+      "mob_n_mg": [0, 12],
+      "mob_n_eg": [0, 12],
+      "mob_b_mg": [0, 12],
+      "mob_b_eg": [0, 14],
+      "mob_r_mg": [0, 10],
+      "mob_r_eg": [0, 12],
+      "mob_q_mg": [0, 6],
+      "mob_q_eg": [0, 8],
+      "passed_mg": [50, 180],
+      "passed_eg": [50, 180],
+      "rook_open_mg": [0, 50],
+      "rook_open_eg": [0, 30],
+      "rook_semi_mg": [0, 30],
+      "rook_semi_eg": [0, 20],
+      "bishop_pair_mg": [0, 60],
+      "bishop_pair_eg": [0, 90],
+      "doubled": [0, 30],
+      "isolated": [0, 35],
+      "shield": [2, 16],
+      "shield_zero": [5, 45],
+      "king_danger": [1, 9]
+    },
+    "groups": {
+      "king_safety": ["shield", "shield_zero", "king_danger"],
+      "mobility": ["mob_n_mg", "mob_n_eg", "mob_b_mg", "mob_b_eg", "mob_r_mg", "mob_r_eg", "mob_q_mg", "mob_q_eg"],
+      "pawns": ["passed_mg", "passed_eg", "doubled", "isolated"],
+      "pieces": ["rook_open_mg", "rook_open_eg", "rook_semi_mg", "rook_semi_eg", "bishop_pair_mg", "bishop_pair_eg", "tempo"]
+    },
+    "motif_groups": {
+      "left a piece hanging": ["king_safety", "pieces"],
+      "missed mate": ["king_safety", "pieces"],
+      "endgame technique": ["pawns", "mobility", "pieces"],
+      "opening knowledge": ["pieces", "mobility", "king_safety"],
+      "tactical oversight": ["king_safety", "mobility", "pieces"],
+      "positional slip": ["mobility", "pawns", "pieces", "king_safety"]
+    },
+    "step_fraction": 0.2,
+    "max_changes": 2,
+    "proposals_per_cycle": 2,
+    "min_blunders_for_motif": 3
+  },
+  "test": {
+    "games": 100,
+    "confirm_games": 200,
+    "stage1_min_score": 0.5,
+    "stage1_min_los": 0.8,
+    "min_score": 0.5,
+    "min_los": 0.95,
+    "seed_base": 910000
+  },
+  "nnue": {
+    "enabled": true,
+    "install_path": "nets/catfish.nnue",
+    "min_positions": 20000,
+    "label_nodes": 8000,
+    "max_per_game": 40,
+    "workers": 1,
+    "limit": 200000,
+    "epochs": 12,
+    "lr": 0.001,
+    "batch": 4096,
+    "test_games": 100,
+    "confirm_games": 200
+  }
+}
