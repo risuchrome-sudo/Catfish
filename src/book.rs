@@ -113,10 +113,11 @@ fn decode_legal(pos: &Position, word: u16) -> Option<Move> {
     None
 }
 
-/// Pick a book move for `pos`, weighted by the book's weights.
-pub fn probe_with_roll(pos: &Position, book: &[u8], roll: u64) -> Option<Move> {
+/// All legal book moves for `pos` with their weights.
+pub fn candidates(pos: &Position, book: &[u8]) -> Vec<(Move, u32)> {
+    let mut out: Vec<(Move, u32)> = Vec::new();
     if book.len() < ENTRY_LEN {
-        return None;
+        return out;
     }
     let key = polyglot_key(pos);
     let n = book.len() / ENTRY_LEN;
@@ -131,21 +132,28 @@ pub fn probe_with_roll(pos: &Position, book: &[u8], roll: u64) -> Option<Move> {
             hi = mid;
         }
     }
-    let mut candidates: Vec<(Move, u32)> = Vec::new();
-    let mut total = 0u32;
     let mut i = lo;
     while i < n && read_u64(book, i * ENTRY_LEN) == key {
         let word = read_u16(book, i * ENTRY_LEN + 8);
         let weight = read_u16(book, i * ENTRY_LEN + 10) as u32;
         if weight > 0 {
             if let Some(mv) = decode_legal(pos, word) {
-                if !candidates.iter().any(|(m, _)| *m == mv) {
-                    candidates.push((mv, weight));
-                    total += weight;
+                if !out.iter().any(|(m, _)| *m == mv) {
+                    out.push((mv, weight));
                 }
             }
         }
         i += 1;
+    }
+    out
+}
+
+/// Pick a book move for `pos`, weighted by the book's weights.
+pub fn probe_with_roll(pos: &Position, book: &[u8], roll: u64) -> Option<Move> {
+    let candidates = candidates(pos, book);
+    let mut total = 0u32;
+    for &(_, w) in &candidates {
+        total += w;
     }
     if candidates.is_empty() {
         return None;
@@ -179,4 +187,48 @@ pub fn load(path: &str) -> Vec<u8> {
         }
     }
     EMBEDDED_BOOK.to_vec()
+}
+
+/// Pick a book move that fits positional play: among the moves with a weight
+/// comparable to the most popular one, prefer development, castling and
+/// central pawn moves, breaking ties with the same weighted roll as `probe`.
+pub fn probe_positional(pos: &Position, book: &[u8], roll: u64) -> Option<Move> {
+    use crate::personality::{move_prior, Mode};
+    let candidates = candidates(pos, book);
+    if candidates.is_empty() {
+        return None;
+    }
+    let max_w = candidates.iter().map(|(_, w)| *w).max().unwrap_or(0);
+    let mut pool: Vec<(Move, u32)> = candidates
+        .into_iter()
+        .filter(|(_, w)| *w * 2 >= max_w)
+        .collect();
+    let best_prior = pool
+        .iter()
+        .map(|(m, _)| move_prior(pos, *m, Mode::Positional))
+        .max()
+        .unwrap_or(0);
+    pool.retain(|(m, _)| move_prior(pos, *m, Mode::Positional) == best_prior);
+    let mut total = 0u32;
+    for &(_, w) in &pool {
+        total += w;
+    }
+    let mut pick = (roll % total as u64) as u32;
+    for (mv, w) in pool {
+        if pick < w {
+            return Some(mv);
+        }
+        pick -= w;
+    }
+    None
+}
+
+/// Positional book pick with a time-based roll.
+pub fn probe_positional_rand(pos: &Position, book: &[u8]) -> Option<Move> {
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos() as u64)
+        .unwrap_or(0);
+    let roll = nanos ^ polyglot_key(pos).rotate_left(17);
+    probe_positional(pos, book, roll)
 }

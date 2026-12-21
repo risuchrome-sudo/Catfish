@@ -18,6 +18,7 @@ enum Cmd {
         pos: Position,
         keys: Vec<u64>,
         limits: Limits,
+        ponder: bool,
     },
     SetHash(usize),
     SetThreads(usize),
@@ -27,6 +28,8 @@ enum Cmd {
     LoadSfNet(String),
     SetTune(String),
     SetBook(bool),
+    SetPersonality(bool),
+    SetPonder,
     LoadBook(String),
     ClearHash,
     Quit,
@@ -37,6 +40,8 @@ pub struct Uci {
     history: Vec<u64>,
     hash_mb: usize,
     stop: Arc<AtomicBool>,
+    ponder_release: Arc<AtomicBool>,
+    ponder_on: Arc<AtomicBool>,
     tx: Sender<Cmd>,
     worker: Option<thread::JoinHandle<()>>,
 }
@@ -45,8 +50,10 @@ impl Uci {
     pub fn new() -> Uci {
         init();
         let stop = Arc::new(AtomicBool::new(false));
+        let ponder_release = Arc::new(AtomicBool::new(true));
         let (tx, rx) = channel::<Cmd>();
         let stop_flag = stop.clone();
+        let release_flag = ponder_release.clone();
         let worker = thread::spawn(move || {
             let mut searcher = Searcher::new(64);
             searcher.stop = stop_flag;
@@ -58,12 +65,18 @@ impl Uci {
                         mut pos,
                         keys,
                         limits,
+                        ponder,
                     } => {
                         let timed = limits.depth.is_none()
                             && limits.nodes.is_none()
                             && !limits.infinite;
-                        if book_on && timed {
-                            if let Some(mv) = crate::book::probe(&pos, &book) {
+                        if book_on && timed && !ponder {
+                            let pick = if searcher.personality_enabled() {
+                                crate::book::probe_positional_rand(&pos, &book)
+                            } else {
+                                crate::book::probe(&pos, &book)
+                            };
+                            if let Some(mv) = pick {
                                 println!("info string book move {}", mv.uci());
                                 println!("bestmove {}", mv.uci());
                                 io::stdout().flush().ok();
@@ -73,6 +86,12 @@ impl Uci {
                         searcher.set_history(keys);
                         searcher.max_depth = MAX_PLY as i32 - 2;
                         let (mv, _score, _depth) = searcher.think(&mut pos, &limits);
+                        // While pondering, hold the move until ponderhit or stop.
+                        if ponder {
+                            while !release_flag.load(Ordering::Relaxed) {
+                                thread::sleep(std::time::Duration::from_micros(200));
+                            }
+                        }
                         if mv == Move::NULL {
                             println!("bestmove 0000");
                         } else {
@@ -94,6 +113,8 @@ impl Uci {
                     }
                     Cmd::SetTune(s) => searcher.set_tune(&s),
                     Cmd::SetBook(on) => book_on = on,
+                    Cmd::SetPersonality(on) => searcher.set_personality(on),
+                    Cmd::SetPonder => {}
                     Cmd::LoadBook(path) => book = crate::book::load(&path),
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,
@@ -105,6 +126,8 @@ impl Uci {
             history: Vec::new(),
             hash_mb: 64,
             stop,
+            ponder_release,
+            ponder_on: Arc::new(AtomicBool::new(false)),
             tx,
             worker: Some(worker),
         }
@@ -143,6 +166,8 @@ impl Uci {
                 println!("option name SfNetFile type string default nets/sf.nnue");
                 println!("option name Book type check default true");
                 println!("option name BookFile type string default ");
+                println!("option name Personality type check default true");
+                println!("option name Ponder type check default false");
                 println!("option name Tune type string default ");
                 println!("option name Clear Hash type button");
                 println!("uciok");
@@ -219,6 +244,19 @@ impl Uci {
                     } else if n.eq_ignore_ascii_case("BookFile") {
                         let path = value.clone().unwrap_or_default();
                         let _ = self.tx.send(Cmd::LoadBook(path));
+                    } else if n.eq_ignore_ascii_case("Personality") {
+                        let on = !value
+                            .as_ref()
+                            .map(|v| v.eq_ignore_ascii_case("false") || v == "0")
+                            .unwrap_or(false);
+                        let _ = self.tx.send(Cmd::SetPersonality(on));
+                    } else if n.eq_ignore_ascii_case("Ponder") {
+                        let on = value
+                            .as_ref()
+                            .map(|v| v.eq_ignore_ascii_case("true") || v == "1")
+                            .unwrap_or(false);
+                        self.ponder_on.store(on, Ordering::Relaxed);
+                        let _ = self.tx.send(Cmd::SetPonder);
                     } else if n.eq_ignore_ascii_case("Tune") {
                         let _ = self
                             .tx
@@ -232,6 +270,10 @@ impl Uci {
             "go" => self.cmd_go(&parts),
             "stop" => {
                 self.stop.store(true, Ordering::Relaxed);
+                self.ponder_release.store(true, Ordering::Relaxed);
+            }
+            "ponderhit" => {
+                self.ponder_release.store(true, Ordering::Relaxed);
             }
             "quit" => return false,
             "d" => {
@@ -327,6 +369,7 @@ impl Uci {
 
     fn cmd_go(&mut self, parts: &[&str]) {
         let mut limits = Limits::default();
+        let mut ponder = false;
         let mut i = 1;
         while i < parts.len() {
             match parts[i] {
@@ -363,16 +406,22 @@ impl Uci {
                     limits.movestogo = parts.get(i).and_then(|s| s.parse().ok());
                 }
                 "infinite" => limits.infinite = true,
+                "ponder" => {
+                    // Only honour `go ponder` when the Ponder option is on.
+                    ponder = self.ponder_on.load(Ordering::Relaxed);
+                }
                 _ => {}
             }
             i += 1;
         }
 
         self.stop.store(false, Ordering::Relaxed);
+        self.ponder_release.store(!ponder, Ordering::Relaxed);
         let _ = self.tx.send(Cmd::Go {
             pos: self.pos.clone(),
             keys: self.history.clone(),
             limits,
+            ponder,
         });
     }
 }

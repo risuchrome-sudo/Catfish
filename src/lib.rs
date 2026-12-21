@@ -5,6 +5,7 @@ pub mod book_tables;
 pub mod datagen;
 pub mod eval;
 pub mod movegen;
+pub mod personality;
 pub mod nnue;
 pub mod search;
 pub mod see;

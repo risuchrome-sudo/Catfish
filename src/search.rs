@@ -1,5 +1,6 @@
 use crate::board::*;
 use crate::movegen::*;
+use crate::personality::{self, Personality};
 use crate::tt::*;
 use crate::types::*;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -49,6 +50,12 @@ pub struct Tune {
     /// Draws score as -contempt for the side to move, so the search prefers
     /// lines with more winning chances over dead-equal ones. 0 = off.
     pub contempt: i32,
+    /// Adaptive playing personality (positional vs aggressive mode).
+    pub personality: bool,
+    pub aggro_margin: i32,
+    pub pos_margin: i32,
+    pub aggro_enter: i32,
+    pub aggro_exit: i32,
 }
 
 impl Default for Tune {
@@ -68,6 +75,11 @@ impl Default for Tune {
             iir: false,
             se: false,
             contempt: 0,
+            personality: true,
+            aggro_margin: 12,
+            pos_margin: 4,
+            aggro_enter: 55,
+            aggro_exit: 35,
         }
     }
 }
@@ -83,6 +95,17 @@ impl Tune {
         }
         lmr
     }
+}
+
+/// A position further down the last search's principal variation: the move
+/// expected there and its score. Used only to order the next search when the
+/// opponent plays into the line; every move is still searched on the real board.
+#[derive(Clone, Copy)]
+struct Anticipated {
+    key: u64,
+    mv: Move,
+    score: i32,
+    depth: i32,
 }
 
 pub struct Searcher {
@@ -136,6 +159,9 @@ pub struct Searcher {
     pub best_score: i32,
     pub completed_depth: i32,
     pub verbose: bool,
+    personality: Personality,
+    anticipate: Vec<Anticipated>,
+    ant_matched: bool,
 }
 
 #[inline(always)]
@@ -189,6 +215,9 @@ impl Searcher {
             best_score: 0,
             completed_depth: 0,
             verbose: true,
+            personality: Personality::default(),
+            anticipate: Vec::new(),
+            ant_matched: false,
         }
     }
 
@@ -859,6 +888,9 @@ impl Searcher {
             best_score: 0,
             completed_depth: 0,
             verbose: false,
+            personality: Personality::default(),
+            anticipate: Vec::new(),
+            ant_matched: false,
         }
     }
 
@@ -891,6 +923,11 @@ impl Searcher {
                 ("iir", Ok(n), _) => t.iir = n != 0,
                 ("se", Ok(n), _) => t.se = n != 0,
                 ("contempt", Ok(n), _) => t.contempt = n,
+                ("personality", Ok(n), _) => t.personality = n != 0,
+                ("aggro_margin", Ok(n), _) => t.aggro_margin = n.max(0),
+                ("pos_margin", Ok(n), _) => t.pos_margin = n.max(0),
+                ("aggro_enter", Ok(n), _) => t.aggro_enter = n,
+                ("aggro_exit", Ok(n), _) => t.aggro_exit = n,
                 ("lmr_num", _, Ok(x)) => t.lmr_num = x,
                 ("lmr_den", _, Ok(x)) => t.lmr_den = if x > 0.0 { x } else { t.lmr_den },
                 _ => {}
@@ -898,7 +935,28 @@ impl Searcher {
         }
         self.tune = t;
         self.lmr = t.lmr_table();
+        self.sync_personality();
     }
+
+    fn sync_personality(&mut self) {
+        let t = self.tune;
+        self.personality.enabled = t.personality;
+        self.personality.aggro_margin = t.aggro_margin;
+        self.personality.positional_margin = t.pos_margin;
+        self.personality.enter = t.aggro_enter;
+        self.personality.exit = t.aggro_exit;
+    }
+
+    /// Turn the adaptive personality on or off (UCI `Personality` option).
+    pub fn set_personality(&mut self, on: bool) {
+        self.tune.personality = on;
+        self.sync_personality();
+    }
+
+    pub fn personality_enabled(&self) -> bool {
+        self.tune.personality
+    }
+
     /// Stop printing `info` lines (used by the data generator).
     pub fn set_silent(&mut self) {
         self.verbose = false;
@@ -1133,6 +1191,51 @@ impl Searcher {
         self.acc_refresh(pos);
         self.sf_refresh(pos);
 
+        // Adaptive personality: re-evaluated once per search with hysteresis.
+        self.personality.update(pos);
+        // Anticipation: did the opponent play into the line we expected?
+        self.ant_matched = false;
+        let mut ant_move: Option<Move> = None;
+        if let Some(a) = self.anticipate.iter().find(|a| a.key == pos.key) {
+            self.ant_matched = true;
+            ant_move = Some(a.mv);
+            if self.verbose {
+                println!(
+                    "info string anticipated move {} score {} depth {}",
+                    a.mv.uci(),
+                    a.score,
+                    a.depth
+                );
+            }
+        }
+        let line_factor = if self.ant_matched {
+            0.85
+        } else if !self.anticipate.is_empty() {
+            1.15
+        } else {
+            1.0
+        };
+        let complexity = position_complexity(pos, &root_moves);
+        // Ordering prior from the personality for each root move.
+        let mode = self.personality.mode;
+        let mut priors: Vec<i32> = root_moves
+            .iter()
+            .map(|(m, _)| {
+                if self.personality.enabled {
+                    personality::move_prior(pos, *m, mode)
+                } else {
+                    0
+                }
+            })
+            .collect();
+        // Seed the root order from the expected continuation when it matches.
+        if let Some(mv) = ant_move {
+            if let Some(i) = root_moves.iter().position(|(m, _)| *m == mv) {
+                root_moves.swap(0, i);
+                priors.swap(0, i);
+            }
+        }
+
         let mut prev_iter_best = Move::NULL;
         let mut stable_iters: u32 = 0;
 
@@ -1157,7 +1260,11 @@ impl Searcher {
                     // for the rest of this depth and not searched again.
                     if idx > 0 && search_started && depth >= 8 && alpha > -INF {
                         let gap = alpha - root_moves[idx].1;
-                        if gap > 500 {
+                        // Keep forcing moves in the candidate list, and while
+                        // search time remains keep every candidate alive.
+                        let spare_time = self.deadline.is_some()
+                            && self.soft_deadline.map_or(true, |s| Instant::now() < s);
+                        if gap > 500 && !spare_time && priors[idx] < 30 {
                             root_moves[idx].1 = alpha - 600;
                             continue;
                         }
@@ -1263,8 +1370,23 @@ impl Searcher {
                 );
             }
 
-            // Sort root moves by score for the next iteration.
-            root_moves.sort_by(|a, b| b.1.cmp(&a.1));
+            // Sort root moves by score plus the personality ordering prior.
+            {
+                let mut zipped: Vec<(Move, i32, i32)> = root_moves
+                    .iter()
+                    .zip(priors.iter())
+                    .map(|(&(m, sc), &p)| (m, sc, p))
+                    .collect();
+                zipped.sort_by(|a, b| {
+                    (b.1 + b.2)
+                        .cmp(&(a.1 + a.2))
+                        .then(b.1.cmp(&a.1))
+                });
+                for (k, (m, sc, p)) in zipped.into_iter().enumerate() {
+                    root_moves[k] = (m, sc);
+                    priors[k] = p;
+                }
+            }
 
             if iter_best == prev_iter_best {
                 stable_iters += 1;
@@ -1292,12 +1414,17 @@ impl Searcher {
                     0.45
                 } else if stable_iters >= 3 {
                     0.7
-                } else if stable_iters == 0 {
-                    1.1
-                } else {
+                } else if stable_iters == 2 {
                     0.9
+                } else if stable_iters == 1 {
+                    1.15
+                } else if gap2 < 25 {
+                    // Unsettled, close call: spend up to the hard limit.
+                    1.7
+                } else {
+                    1.4
                 };
-                let scaled = (sbm as f64 * scale) as u64;
+                let scaled = (sbm as f64 * scale * complexity * line_factor) as u64;
                 let soft = scaled.clamp(5, h);
                 self.soft_deadline = Some(self.start + std::time::Duration::from_millis(soft));
             }
@@ -1312,6 +1439,10 @@ impl Searcher {
                 break;
             }
         }
+
+        // Among near-equal root moves, favour initiative (aggressive mode) or
+        // development and safety (positional mode); verified by an exact search.
+        self.apply_personality_choice(pos, &mut root_moves, &priors);
 
         // Score the runner-up moves so their win percentages are real
         // search scores, not just bounds from the PVS null-window searches.
@@ -1336,9 +1467,14 @@ impl Searcher {
             );
             let mut shown = 1usize;
             self.stop.store(false, Ordering::Relaxed);
-            // Bound the runner-up pass to a small slice of the time already
-            // spent, so the candidate list never delays the move.
-            let extra_ms = (self.start.elapsed().as_millis() as u64 / 3).clamp(20, 250);
+            // Bound the runner-up pass to a slice of the time already spent
+            // and of the time left, so the candidate list never delays the move.
+            let spent = self.start.elapsed().as_millis() as u64;
+            let left = match self.deadline {
+                Some(dl) => dl.saturating_duration_since(Instant::now()).as_millis() as u64,
+                None => 400,
+            };
+            let extra_ms = (spent / 3).min(left / 2).clamp(20, 400);
             self.soft_deadline =
                 Some(Instant::now() + std::time::Duration::from_millis(extra_ms));
             for k in 1..root_moves.len() {
@@ -1379,8 +1515,158 @@ impl Searcher {
             println!("{}", line);
         }
 
+        self.build_anticipation(pos);
         (self.best_move, self.best_score, self.completed_depth)
     }
+
+    /// Remember the expected continuation (the PV from every other ply, where
+    /// it is our turn again) so the next search can start from it if the
+    /// opponent follows the line.
+    fn build_anticipation(&mut self, pos: &Position) {
+        self.anticipate.clear();
+        if self.completed_depth < 4 || self.root_pv_len < 3 {
+            return;
+        }
+        let mut p = pos.clone();
+        let plies = self.root_pv_len.min(MAX_PLY - 2);
+        for k in 0..plies {
+            let mv = self.root_pv[k];
+            if mv == Move::NULL {
+                break;
+            }
+            let us = p.side;
+            let u = p.make(mv);
+            if p.mover_in_check(us) {
+                p.unmake(u);
+                break;
+            }
+            // Ply k+1 is the position after that move; when k is odd the side
+            // to move there is us again and our expected move is pv[k+1].
+            if k % 2 == 1 && k + 1 < self.root_pv_len {
+                let next = self.root_pv[k + 1];
+                if next != Move::NULL {
+                    self.anticipate.push(Anticipated {
+                        key: p.key,
+                        mv: next,
+                        score: self.best_score,
+                        depth: (self.completed_depth - (k as i32 + 1)).max(0),
+                    });
+                }
+            }
+        }
+    }
+
+    /// Near-equal root tie-break by the personality, verified with an exact search.
+    fn apply_personality_choice(
+        &mut self,
+        pos: &mut Position,
+        root_moves: &mut Vec<(Move, i32)>,
+        priors: &[i32],
+    ) {
+        if !self.personality.enabled
+            || root_moves.len() < 2
+            || self.completed_depth < 2
+            || self.best_score.abs() > MATE_THRESHOLD
+        {
+            return;
+        }
+        let margin = self.personality.margin();
+        if margin <= 0 {
+            return;
+        }
+        let best_sc = self.best_score;
+        let best_prior = root_moves
+            .iter()
+            .position(|(m, _)| *m == self.best_move)
+            .map(|i| priors[i])
+            .unwrap_or(0);
+        let mut cand: Option<(usize, i32)> = None;
+        for k in 0..root_moves.len() {
+            let (mv, sc) = root_moves[k];
+            if mv == self.best_move || sc < best_sc - margin || sc.abs() > MATE_THRESHOLD {
+                continue;
+            }
+            let pr = priors[k];
+            if pr <= best_prior || pr <= 0 {
+                continue;
+            }
+            if cand.map_or(true, |(_, cp)| pr > cp) {
+                cand = Some((k, pr));
+            }
+        }
+        let (k, _) = match cand {
+            Some(c) => c,
+            None => return,
+        };
+        if let Some(dl) = self.deadline {
+            if Instant::now() + std::time::Duration::from_millis(10) >= dl {
+                return;
+            }
+        }
+        let mv = root_moves[k].0;
+        let depth = self.completed_depth;
+        let root_piece = pos.board[mv.from() as usize] as usize % 6;
+        let u = pos.make(mv);
+        self.prev_moves[1] = mv;
+        self.prev_pieces[1] = root_piece as u8;
+        self.acc_push(0, pos);
+        self.sf_push(0, pos);
+        let s = -self.negamax(pos, depth - 1, -INF, INF, 1, false, true);
+        if self.stop.load(Ordering::Relaxed) {
+            pos.unmake(u);
+            return;
+        }
+        let child = self.pv_len[1];
+        pos.unmake(u);
+        if s >= best_sc - margin {
+            self.best_move = mv;
+            if s > best_sc {
+                self.best_score = s;
+            }
+            self.root_pv[0] = mv;
+            for j in 0..child.min(MAX_PLY - 2) {
+                self.root_pv[j + 1] = self.pv_table[1][j];
+            }
+            self.root_pv_len = (child + 1).min(MAX_PLY);
+        }
+    }
+}
+
+/// Position complexity factor for time allocation: tactical tension and checks
+/// get more time, a sparse endgame gets less.
+fn position_complexity(pos: &Position, root_moves: &[(Move, i32)]) -> f64 {
+    let mut caps = 0;
+    let mut checks = 0;
+    let mut tmp = pos.clone();
+    for &(mv, _) in root_moves {
+        if mv.is_capture() {
+            caps += 1;
+        }
+        let us = tmp.side;
+        let u = tmp.make(mv);
+        if !tmp.mover_in_check(us) && tmp.in_check() {
+            checks += 1;
+        }
+        tmp.unmake(u);
+    }
+    let n = non_pawn_pieces(pos);
+    let mut f: f64 = 1.0;
+    if pos.in_check() {
+        f += 0.2;
+    }
+    if checks >= 1 {
+        f += 0.1;
+    }
+    if caps >= 3 {
+        f += 0.1;
+    }
+    if pos.by_type[QUEEN] == 0 {
+        f -= 0.1;
+    }
+    if n <= 6 {
+        f -= 0.15;
+    }
+    f.clamp(0.75, 1.3)
 }
 
 /// Win probability (percent, 0..100) for the side to move from a centipawn
