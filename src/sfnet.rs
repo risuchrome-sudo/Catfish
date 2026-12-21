@@ -211,7 +211,7 @@ impl SfNet {
         }
     }
 
-    fn pair_features(pos: &Position, persp: u8, ksq: Square, out: &mut Vec<u32>) {
+    fn pair_features(pos: &Position, persp: u8, ksq: Square, out: &mut impl Push) {
         let orient = ORIENT_TBL[ksq as usize] ^ (56 * persp);
         let pawns = pos.by_type[PAWN];
         let mut by_color = [0u64; 2];
@@ -236,7 +236,7 @@ impl SfNet {
         }
     }
 
-    fn threat_features(pos: &Position, persp: u8, ksq: Square, out: &mut Vec<u32>) {
+    fn threat_features(pos: &Position, persp: u8, ksq: Square, out: &mut impl Push) {
         let orient = ORIENT_TBL[ksq as usize] ^ (56 * persp);
         let swap = 8 * persp;
         let pawns = pos.by_type[PAWN];
@@ -302,7 +302,7 @@ impl SfNet {
     }
 
     /// King-relative piece-on-square features, plus the per-perspective king block.
-    fn psq_features(pos: &Position, persp: u8, out: &mut Vec<u32>) {
+    fn psq_features(pos: &Position, persp: u8, out: &mut impl Push) {
         let ksq = pos.king_sq[persp as usize];
         let flip = 56 * persp;
         let orient = ORIENT_TBL[ksq as usize] ^ flip;
@@ -372,6 +372,27 @@ impl SfNet {
     }
 }
 
+pub trait Push {
+    fn push(&mut self, v: u32);
+}
+impl Push for Vec<u32> {
+    #[inline(always)]
+    fn push(&mut self, v: u32) {
+        Vec::push(self, v);
+    }
+}
+pub struct Fixed<'a> {
+    pub buf: &'a mut [u32],
+    pub n: usize,
+}
+impl Push for Fixed<'_> {
+    #[inline(always)]
+    fn push(&mut self, v: u32) {
+        self.buf[self.n] = v;
+        self.n += 1;
+    }
+}
+
 pub const MAX_PSQ: usize = 40;
 pub const MAX_THR: usize = 192;
 pub const MAX_PP: usize = 96;
@@ -438,30 +459,33 @@ impl SfNet {
         }
     }
 
-    /// Sorted feature lists for one perspective.
-    pub fn feats(&self, pos: &Position, persp: u8) -> Feats {
-        let mut f = Feats::default();
-        let mut v = Vec::with_capacity(MAX_THR);
-        Self::psq_features(pos, persp, &mut v);
-        assert!(v.len() <= MAX_PSQ, "psq features {} exceed MAX_PSQ", v.len());
-        f.n_psq = v.len();
-        f.psq[..f.n_psq].copy_from_slice(&v[..f.n_psq]);
-
-        v.clear();
-        Self::threat_features(pos, persp, pos.king_sq[persp as usize], &mut v);
-        assert!(v.len() <= MAX_THR, "threat features {} exceed MAX_THR", v.len());
-        f.n_thr = v.len();
-        f.thr[..f.n_thr].copy_from_slice(&v[..f.n_thr]);
-
-        v.clear();
-        Self::pair_features(pos, persp, pos.king_sq[persp as usize], &mut v);
-        assert!(v.len() <= MAX_PP, "pair features {} exceed MAX_PP", v.len());
-        f.n_pp = v.len();
-        f.pp[..f.n_pp].copy_from_slice(&v[..f.n_pp]);
-
+    /// Sorted feature lists for one perspective, written into `f`.
+    pub fn feats_into(&self, pos: &Position, persp: u8, f: &mut Feats) {
+        let ksq = pos.king_sq[persp as usize];
+        {
+            let mut w = Fixed { buf: &mut f.psq, n: 0 };
+            Self::psq_features(pos, persp, &mut w);
+            f.n_psq = w.n;
+        }
+        {
+            let mut w = Fixed { buf: &mut f.thr, n: 0 };
+            Self::threat_features(pos, persp, ksq, &mut w);
+            f.n_thr = w.n;
+        }
+        {
+            let mut w = Fixed { buf: &mut f.pp, n: 0 };
+            Self::pair_features(pos, persp, ksq, &mut w);
+            f.n_pp = w.n;
+        }
         f.psq[..f.n_psq].sort_unstable();
         f.thr[..f.n_thr].sort_unstable();
         f.pp[..f.n_pp].sort_unstable();
+    }
+
+    /// Sorted feature lists for one perspective.
+    pub fn feats(&self, pos: &Position, persp: u8) -> Feats {
+        let mut f = Feats::default();
+        self.feats_into(pos, persp, &mut f);
         f
     }
 

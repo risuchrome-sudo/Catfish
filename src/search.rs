@@ -624,8 +624,6 @@ impl Searcher {
             }
             gives_check = pos.in_check();
             moves_searched += 1;
-            self.acc_push(ply, pos);
-            self.sf_push(ply, pos);
             if ply + 1 < MAX_PLY {
                 self.prev_moves[ply + 1] = mv;
                 self.prev_pieces[ply + 1] = moving_piece as u8;
@@ -657,6 +655,8 @@ impl Searcher {
                 }
             }
 
+            self.acc_push(ply, pos);
+            self.sf_push(ply, pos);
             if moves_searched == 1 {
                 score = -self.negamax(pos, depth - 1, -beta, -alpha, ply + 1, false, pv_node);
             } else {
@@ -960,19 +960,18 @@ impl Searcher {
             return;
         }
         let hd = crate::sfnet::HDL;
-        let mut cur = [crate::sfnet::Feats::default(); 2];
-        for (slot, &p) in [0u8, 1].iter().enumerate() {
-            cur[slot] = net.feats(pos, p);
+        for slot in 0..2 {
+            net.feats_into(pos, slot as u8, &mut self.sf_feat[ply + 1][slot]);
         }
         let next = (ply + 1) * 2 * hd;
         let (below, above) = self.sf_acc.split_at_mut(next);
         let prev_base = ply * 2 * hd;
+        let feats = &self.sf_feat;
         for slot in 0..2 {
             let prev = &below[prev_base + slot * hd..prev_base + (slot + 1) * hd];
             let out = &mut above[slot * hd..(slot + 1) * hd];
-            net.update_acc(&self.sf_feat[ply][slot], &cur[slot], prev, out);
+            net.update_acc(&feats[ply][slot], &feats[ply + 1][slot], prev, out);
         }
-        self.sf_feat[ply + 1] = cur;
     }
 
     fn acc_push(&mut self, ply: usize, pos: &Position) {
