@@ -46,6 +46,9 @@ pub struct Tune {
     /// respectively, so they stay off unless a sweep switches them on.
     pub iir: bool,
     pub se: bool,
+    /// Draws score as -contempt for the side to move, so the search prefers
+    /// lines with more winning chances over dead-equal ones. 0 = off.
+    pub contempt: i32,
 }
 
 impl Default for Tune {
@@ -64,6 +67,7 @@ impl Default for Tune {
             hist_div: 8_000,
             iir: false,
             se: false,
+            contempt: 0,
         }
     }
 }
@@ -451,10 +455,10 @@ impl Searcher {
 
         if !root {
             if pos.halfmove >= 100 || pos.is_draw_by_material() {
-                return 0;
+                return -self.tune.contempt;
             }
             if !after_null && pos.halfmove > 0 && self.is_repetition(pos.key, pos.halfmove) {
-                return 0;
+                return -self.tune.contempt;
             }
             // Mate distance pruning.
             let a = alpha.max(-MATE + ply as i32);
@@ -886,6 +890,7 @@ impl Searcher {
                 ("hist_div", Ok(n), _) => t.hist_div = n.max(1),
                 ("iir", Ok(n), _) => t.iir = n != 0,
                 ("se", Ok(n), _) => t.se = n != 0,
+                ("contempt", Ok(n), _) => t.contempt = n,
                 ("lmr_num", _, Ok(x)) => t.lmr_num = x,
                 ("lmr_den", _, Ok(x)) => t.lmr_den = if x > 0.0 { x } else { t.lmr_den },
                 _ => {}
