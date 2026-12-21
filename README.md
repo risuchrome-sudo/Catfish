@@ -43,6 +43,28 @@ default for the same reason; pass `--a-opt Book=true` to test with it.
 python3 tools/make_book.py --out books/catfish.bin --cache /tmp/catfish-book-cache
 ```
 
+### Thinking time and candidates
+
+- Time spent per move is scaled after each completed depth by how settled the
+  best move is: the soft limit becomes 0.45x when the best move is at least
+  150 cp ahead and unchanged for 3 iterations (or in a decided endgame with
+  |score| >= 600 cp and at most 6 non-pawn pieces), 0.7x when unchanged for
+  3 iterations, 0.9x after it changed once, and 1.1x when it just changed.
+  The iteration in progress is aborted at the soft limit; `go movetime` aims
+  for 55% of its budget when the move is settled, never exceeding it.
+- Root moves that fall more than 500 cp behind the best at depth >= 8 are
+  dropped from the candidate list for that depth.
+- When verbose, the search ends with one line listing up to 5 candidate moves
+  and their win probability for the side to move (logistic map of the score:
+  `100 / (1 + exp(-0.00368208 * cp))`, 100% / 0% for mate). The best move's
+  percentage comes from the main search; runner-up moves are re-searched in
+  a small capped pass at the same depth, and values more than 100 cp behind
+  the best are shown as bounds (`<=`).
+
+```
+info string candidates c3d5 56.4% d3d4 <=47.2% c4b3 55.6%
+```
+
 `Tune` overrides the search margins for tuning runs without a rebuild, as a
 comma-separated `key=value` list: `rfp_imp`, `rfp`, `razor`, `fut`, `lmp_imp`,
 `lmp`, `lmr_num`, `lmr_den`, `nmp_base`, `nmp_div`, `hist_div`, `iir` and `se`.

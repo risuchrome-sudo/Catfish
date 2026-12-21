@@ -204,8 +204,15 @@ impl Searcher {
             }
         }
         if self.nodes & 1023 == 0 {
+            let now = Instant::now();
+            if let Some(sdl) = self.soft_deadline {
+                if now >= sdl {
+                    self.stop.store(true, Ordering::Relaxed);
+                    return true;
+                }
+            }
             if let Some(dl) = self.deadline {
-                if Instant::now() >= dl {
+                if now >= dl {
                     self.stop.store(true, Ordering::Relaxed);
                     return true;
                 }
@@ -1052,15 +1059,19 @@ impl Searcher {
         self.max_nodes = limits.nodes;
         self.max_depth = limits.depth.unwrap_or(MAX_PLY as i32 - 2).min(MAX_PLY as i32 - 2);
 
-        // Time allocation.
+        // Time allocation. soft_base is the target for this move; the
+        // effective soft deadline is scaled after each iteration by how
+        // settled the best move is (see below), and never exceeds hard_ms.
         self.deadline = None;
         self.soft_deadline = None;
+        let mut soft_base_ms: Option<u64> = None;
+        let mut hard_ms: Option<u64> = None;
         if let Some(mt) = limits.movetime {
-            // Fixed time per move: search until the hard deadline so no time is wasted.
-            // (A completed iteration is still the result we report.)
+            // Fixed time per move: aim to finish around half the budget when
+            // the move is already clear, but never exceed the budget.
             let d = mt.saturating_sub(30).max(5);
-            self.deadline = Some(self.start + std::time::Duration::from_millis(d));
-            self.soft_deadline = None;
+            soft_base_ms = Some(d * 55 / 100);
+            hard_ms = Some(d);
         } else {
             let (time, inc) = if pos.side == WHITE {
                 (limits.wtime, limits.winc)
@@ -1074,14 +1085,19 @@ impl Searcher {
                 let mtg = limits.movestogo.unwrap_or(30).max(1) as u64;
                 let soft = (safe / mtg + inc * 3 / 4).max(5);
                 let hard = (soft * 3).min(safe).max(5);
-                self.soft_deadline =
-                    Some(self.start + std::time::Duration::from_millis(soft));
-                self.deadline = Some(self.start + std::time::Duration::from_millis(hard));
+                soft_base_ms = Some(soft);
+                hard_ms = Some(hard);
             }
         }
         if limits.infinite {
-            self.deadline = None;
-            self.soft_deadline = None;
+            soft_base_ms = None;
+            hard_ms = None;
+        }
+        if let Some(sbm) = soft_base_ms {
+            self.soft_deadline = Some(self.start + std::time::Duration::from_millis(sbm));
+        }
+        if let Some(h) = hard_ms {
+            self.deadline = Some(self.start + std::time::Duration::from_millis(h));
         }
 
         if self.verbose {
@@ -1113,6 +1129,9 @@ impl Searcher {
         self.acc_refresh(pos);
         self.sf_refresh(pos);
 
+        let mut prev_iter_best = Move::NULL;
+        let mut stable_iters: u32 = 0;
+
         for depth in 1..=self.max_depth {
             let asp = depth >= 4 && !self.stop.load(Ordering::Relaxed);
             let mut wa = if asp { prev_score - 20 } else { -INF };
@@ -1129,6 +1148,16 @@ impl Searcher {
 
                 for idx in 0..root_moves.len() {
                     let mv = root_moves[idx].0;
+                    // Root candidate pruning: once the gap to the current best
+                    // is decisive, a move is dropped from the candidate list
+                    // for the rest of this depth and not searched again.
+                    if idx > 0 && search_started && depth >= 8 && alpha > -INF {
+                        let gap = alpha - root_moves[idx].1;
+                        if gap > 500 {
+                            root_moves[idx].1 = alpha - 600;
+                            continue;
+                        }
+                    }
                     let us = pos.side;
                     let root_piece = pos.board[mv.from() as usize] as usize % 6;
                     let u = pos.make(mv);
@@ -1233,6 +1262,42 @@ impl Searcher {
             // Sort root moves by score for the next iteration.
             root_moves.sort_by(|a, b| b.1.cmp(&a.1));
 
+            if iter_best == prev_iter_best {
+                stable_iters += 1;
+            } else {
+                stable_iters = 0;
+            }
+            prev_iter_best = iter_best;
+
+            let gap2 = if root_moves.len() > 1 {
+                iter_best_score - root_moves[1].1
+            } else {
+                10_000
+            };
+            let easy = stable_iters >= 3
+                && depth >= 8
+                && gap2 >= 150
+                && iter_best_score.abs() <= MATE_THRESHOLD;
+            let decided_endgame = iter_best_score.abs() >= 600 && non_pawn_pieces(pos) <= 6;
+
+            // Spend less time when the move is settled: the best move has not
+            // changed for several iterations (or is clearly better), or the
+            // position is a decided endgame.
+            if let (Some(sbm), Some(h)) = (soft_base_ms, hard_ms) {
+                let scale = if easy || decided_endgame {
+                    0.45
+                } else if stable_iters >= 3 {
+                    0.7
+                } else if stable_iters == 0 {
+                    1.1
+                } else {
+                    0.9
+                };
+                let scaled = (sbm as f64 * scale) as u64;
+                let soft = scaled.clamp(5, h);
+                self.soft_deadline = Some(self.start + std::time::Duration::from_millis(soft));
+            }
+
             if self.stop.load(Ordering::Relaxed) {
                 break;
             }
@@ -1244,8 +1309,95 @@ impl Searcher {
             }
         }
 
+        // Score the runner-up moves so their win percentages are real
+        // search scores, not just bounds from the PVS null-window searches.
+        let cand_budget = match self.deadline {
+            Some(dl) => {
+                Instant::now() + std::time::Duration::from_millis(25) < dl
+            }
+            None => !limits.infinite,
+        };
+        if self.verbose
+            && cand_budget
+            && limits.nodes.is_none()
+            && root_moves.len() > 1
+            && self.completed_depth >= 2
+        {
+            let depth = self.completed_depth;
+            let best_sc = self.best_score;
+            let mut line = format!(
+                "info string candidates {} {:.1}%",
+                self.best_move.uci(),
+                win_pct(best_sc)
+            );
+            let mut shown = 1usize;
+            self.stop.store(false, Ordering::Relaxed);
+            // Bound the runner-up pass to a small slice of the time already
+            // spent, so the candidate list never delays the move.
+            let extra_ms = (self.start.elapsed().as_millis() as u64 / 3).clamp(20, 250);
+            self.soft_deadline =
+                Some(Instant::now() + std::time::Duration::from_millis(extra_ms));
+            for k in 1..root_moves.len() {
+                if shown >= 5 || self.stop.load(Ordering::Relaxed) {
+                    break;
+                }
+                let mv = root_moves[k].0;
+                if mv == self.best_move {
+                    continue;
+                }
+                let us = pos.side;
+                let root_piece = pos.board[mv.from() as usize] as usize % 6;
+                let u = pos.make(mv);
+                self.prev_moves[1] = mv;
+                self.prev_pieces[1] = root_piece as u8;
+                if pos.mover_in_check(us) {
+                    pos.unmake(u);
+                    continue;
+                }
+                self.acc_push(0, pos);
+                self.sf_push(0, pos);
+                let mut s =
+                    -self.negamax(pos, depth - 1, -best_sc - 1, -best_sc + 100, 1, false, false);
+                if s > best_sc && !self.stop.load(Ordering::Relaxed) {
+                    s = -self.negamax(pos, depth - 1, -INF, -best_sc, 1, false, true);
+                }
+                pos.unmake(u);
+                if self.stop.load(Ordering::Relaxed) {
+                    break;
+                }
+                if s <= best_sc - 100 {
+                    line.push_str(&format!(" {} <={:.1}%", mv.uci(), win_pct(s)));
+                } else {
+                    line.push_str(&format!(" {} {:.1}%", mv.uci(), win_pct(s)));
+                }
+                shown += 1;
+            }
+            println!("{}", line);
+        }
+
         (self.best_move, self.best_score, self.completed_depth)
     }
+}
+
+/// Win probability (percent, 0..100) for the side to move from a centipawn
+/// score, using the standard logistic mapping. Mate scores map to 0 or 100.
+fn win_pct(score: i32) -> f64 {
+    if score > MATE_THRESHOLD {
+        100.0
+    } else if score < -MATE_THRESHOLD {
+        0.0
+    } else {
+        100.0 / (1.0 + (-0.00368208 * score as f64).exp())
+    }
+}
+
+/// Number of non-pawn pieces (knights, bishops, rooks, queens) on the board.
+fn non_pawn_pieces(pos: &Position) -> u32 {
+    let mut n = 0;
+    for t in 1..5 {
+        n += pos.by_type[t].count_ones();
+    }
+    n
 }
 
 fn score_string(score: i32) -> String {
@@ -1257,5 +1409,25 @@ fn score_string(score: i32) -> String {
         format!("mate -{}", (plies + 1) / 2)
     } else {
         format!("cp {}", score)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn win_pct_is_monotonic_and_bounded() {
+        assert!((win_pct(0) - 50.0).abs() < 1e-9);
+        assert!(win_pct(100) > 58.0 && win_pct(100) < 60.0);
+        assert!(win_pct(-100) > 40.0 && win_pct(-100) < 42.0);
+        assert_eq!(win_pct(MATE + 10), 100.0);
+        assert_eq!(win_pct(-MATE - 10), 0.0);
+    }
+
+    #[test]
+    fn non_pawn_pieces_counts_startpos() {
+        let pos = Position::startpos();
+        assert_eq!(non_pawn_pieces(&pos), 14);
     }
 }
