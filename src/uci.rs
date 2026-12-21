@@ -26,6 +26,8 @@ enum Cmd {
     SetSfNet(bool),
     LoadSfNet(String),
     SetTune(String),
+    SetBook(bool),
+    LoadBook(String),
     ClearHash,
     Quit,
 }
@@ -48,6 +50,8 @@ impl Uci {
         let worker = thread::spawn(move || {
             let mut searcher = Searcher::new(64);
             searcher.stop = stop_flag;
+            let mut book = crate::book::EMBEDDED_BOOK.to_vec();
+            let mut book_on = true;
             while let Ok(cmd) = rx.recv() {
                 match cmd {
                     Cmd::Go {
@@ -55,6 +59,17 @@ impl Uci {
                         keys,
                         limits,
                     } => {
+                        let timed = limits.depth.is_none()
+                            && limits.nodes.is_none()
+                            && !limits.infinite;
+                        if book_on && timed {
+                            if let Some(mv) = crate::book::probe(&pos, &book) {
+                                println!("info string book move {}", mv.uci());
+                                println!("bestmove {}", mv.uci());
+                                io::stdout().flush().ok();
+                                continue;
+                            }
+                        }
                         searcher.set_history(keys);
                         searcher.max_depth = MAX_PLY as i32 - 2;
                         let (mv, _score, _depth) = searcher.think(&mut pos, &limits);
@@ -78,6 +93,8 @@ impl Uci {
                         searcher.reload_sfnet();
                     }
                     Cmd::SetTune(s) => searcher.set_tune(&s),
+                    Cmd::SetBook(on) => book_on = on,
+                    Cmd::LoadBook(path) => book = crate::book::load(&path),
                     Cmd::ClearHash => searcher.tt.clear(),
                     Cmd::Quit => break,
                 }
@@ -124,6 +141,8 @@ impl Uci {
                 println!("option name Threads type spin default 1 min 1 max 32");
                 println!("option name EvalType type combo default Hand var NNUE var Blend var SFNet var Hand");
                 println!("option name SfNetFile type string default nets/sf.nnue");
+                println!("option name Book type check default true");
+                println!("option name BookFile type string default ");
                 println!("option name Tune type string default ");
                 println!("option name Clear Hash type button");
                 println!("uciok");
@@ -191,6 +210,15 @@ impl Uci {
                     } else if n.eq_ignore_ascii_case("SfNetFile") {
                         let path = value.clone().unwrap_or_default();
                         let _ = self.tx.send(Cmd::LoadSfNet(path));
+                    } else if n.eq_ignore_ascii_case("Book") {
+                        let on = !value
+                            .as_ref()
+                            .map(|v| v.eq_ignore_ascii_case("false") || v == "0")
+                            .unwrap_or(false);
+                        let _ = self.tx.send(Cmd::SetBook(on));
+                    } else if n.eq_ignore_ascii_case("BookFile") {
+                        let path = value.clone().unwrap_or_default();
+                        let _ = self.tx.send(Cmd::LoadBook(path));
                     } else if n.eq_ignore_ascii_case("Tune") {
                         let _ = self
                             .tx

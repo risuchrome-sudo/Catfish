@@ -23,7 +23,25 @@ printf 'uci\nposition startpos\ngo movetime 1000\nquit\n' | ./target/release/cat
 
 UCI options: `Hash` (MB, default 64), `Threads` (default 1, up to 32, Lazy SMP),
 `EvalType` (`Hand` by default, `NNUE`, `Blend`, or `SFNet`), `SfNetFile`
-(default `nets/sf.nnue`), `Tune` and `Clear Hash`.
+(default `nets/sf.nnue`), `Book` (default on), `BookFile` (default empty:
+the embedded book), `Tune` and `Clear Hash`.
+
+### Opening book
+
+Games with a clock (or `go movetime`) play book theory immediately, without
+searching, so opening moves cost no thinking time. The book is a Polyglot
+`.bin` built from the Lichess masters database (2,411 moves over 1,490
+positions, 12 plies deep, moves weighted by master-game share) and embedded
+in the binary (`books/catfish.bin`), so it works from the first move of the
+first game. `BookFile` loads an external Polyglot book instead. Analysis
+commands with `go depth`, `go nodes` or `go infinite` ignore the book so
+fixed-depth results stay reproducible. `tools/arena.py` turns `Book` off by
+default for the same reason; pass `--a-opt Book=true` to test with it.
+
+```
+# rebuild the book from the Lichess masters explorer (incremental cache)
+python3 tools/make_book.py --out books/catfish.bin --cache /tmp/catfish-book-cache
+```
 
 `Tune` overrides the search margins for tuning runs without a rebuild, as a
 comma-separated `key=value` list: `rfp_imp`, `rfp`, `razor`, `fut`, `lmp_imp`,
@@ -164,6 +182,8 @@ python3 tools/analyze.py --games-dir games --engine catfish --nodes 120000
 - `src/search.rs` — iterative deepening PVS, TT, quiescence, null move, LMR, Lazy SMP
 - `src/tt.rs` — transposition table, shared between search threads with atomic entries
 - `src/uci.rs` — UCI protocol and the search worker thread
+- `src/book.rs`, `src/book_tables.rs`, `books/catfish.bin` — Polyglot opening book, embedded in the binary
+- `tools/make_book.py` — rebuilds the Polyglot book from the Lichess masters explorer
 - `tools/arena.py` — match harness, archives every match to `games/` and `results/`
 - `tools/analyze.py` — post-tournament analysis with Stockfish, writes `reports/`
 - `tools/train.py`, `tools/check_nnue.py` — NNUE trainer and Rust/Python cross-check

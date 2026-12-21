@@ -1,5 +1,7 @@
 pub mod bitboard;
 pub mod board;
+pub mod book;
+pub mod book_tables;
 pub mod datagen;
 pub mod eval;
 pub mod movegen;

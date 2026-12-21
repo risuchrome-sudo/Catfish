@@ -73,6 +73,9 @@ class EngineSpec:
         # well over the default 10 s to answer `uciok`; that is a harness
         # timeout, not an engine crash.
         engine = chess.engine.SimpleEngine.popen_uci(self.path, timeout=60.0)
+        # Match strength must come from search/eval, not stored theory.
+        if "Book" not in self.options and "Book" in engine.options:
+            engine.options["Book"] = False
         for k, v in self.options.items():
             try:
                 opt = engine.options[k]
