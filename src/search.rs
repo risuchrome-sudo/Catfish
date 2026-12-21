@@ -100,15 +100,146 @@ impl Tune {
     }
 }
 
-/// A position further down the last search's principal variation: the move
-/// expected there and its score. Used only to order the next search when the
-/// opponent plays into the line; every move is still searched on the real board.
-#[derive(Clone, Copy)]
-struct Anticipated {
+/// Exact identity of a position: the zobrist key plus the full board, side to
+/// move, castling rights and en passant square. Stored continuations are only
+/// reused when every field matches the actual board.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+struct PosSig {
     key: u64,
-    mv: Move,
+    board: [u8; 64],
+    side: u8,
+    castling: u8,
+    ep: u8,
+}
+
+impl PosSig {
+    fn of(pos: &Position) -> PosSig {
+        PosSig {
+            key: pos.key,
+            board: pos.board,
+            side: pos.side,
+            castling: pos.castling,
+            ep: pos.ep,
+        }
+    }
+}
+
+/// One anticipated continuation: at a position where it is our turn, the
+/// expected moves (ours first, then the reply, ...), with its score and depth.
+/// Several may be kept (along the principal variation, at different depths, and
+/// as alternatives at the same position).
+#[derive(Clone)]
+struct Anticipated {
+    sig: PosSig,
+    moves: Vec<Move>,
     score: i32,
     depth: i32,
+    /// Zobrist keys of our-turn positions on the path from the search root.
+    ancestors: Vec<u64>,
+    stamp: u64,
+}
+
+/// Cap on retained continuations; the oldest are dropped first.
+const MAX_CONTINUATIONS: usize = 64;
+/// A new continuation at an existing position replaces the old one only when it
+/// is deeper, or equal depth and at least this many centipawns better.
+const REPLACE_MARGIN: i32 = 8;
+/// Alternative continuations kept at one position must not trail the best by more.
+const ALT_MARGIN: i32 = 40;
+const MAX_PER_POSITION: usize = 3;
+
+/// Merge the continuations produced by one search into the store. Returns the
+/// replaced (old move, new move, old score, new score) entries for logging.
+fn merge_continuations(
+    store: &mut Vec<Anticipated>,
+    chain: Vec<Anticipated>,
+    stamp: u64,
+) -> Vec<(PosSig, Move, Move, i32, i32)> {
+    if chain.is_empty() {
+        return Vec::new();
+    }
+    let new_keys: Vec<u64> = chain.iter().map(|c| c.sig.key).collect();
+    let mut replaced_keys: Vec<u64> = Vec::new();
+    let mut log: Vec<(PosSig, Move, Move, i32, i32)> = Vec::new();
+
+    for mut nc in chain {
+        nc.stamp = stamp;
+        if let Some(existing) = store
+            .iter_mut()
+            .find(|a| a.sig == nc.sig && a.moves.first() == nc.moves.first())
+        {
+            if nc.depth >= existing.depth {
+                existing.moves = nc.moves;
+                existing.score = nc.score;
+                existing.depth = nc.depth;
+                existing.ancestors = nc.ancestors;
+                existing.stamp = stamp;
+            }
+            continue;
+        }
+        // Any other move stored at this position?
+        let existing_best = store
+            .iter()
+            .filter(|a| a.sig == nc.sig)
+            .max_by_key(|a| (a.score, a.depth))
+            .map(|a| (a.moves.first().copied().unwrap_or(Move::NULL), a.score, a.depth));
+        match existing_best {
+            None => store.push(nc),
+            Some((old_mv, old_score, old_depth)) => {
+                // Replace only when the alternative is at least as deep and
+                // sufficiently better in Catfish's own evaluation.
+                let better =
+                    nc.depth >= old_depth && nc.score >= old_score + REPLACE_MARGIN;
+                if better {
+                    replaced_keys.push(nc.sig.key);
+                    log.push((nc.sig, old_mv, nc.moves[0], old_score, nc.score));
+                    // Invalidate branches that started with the old move.
+                    store.retain(|a| {
+                        !(a.sig == nc.sig && a.moves.first() != nc.moves.first())
+                    });
+                    store.push(nc);
+                } else if nc.score >= old_score - ALT_MARGIN {
+                    let count = store.iter().filter(|a| a.sig == nc.sig).count();
+                    if count >= MAX_PER_POSITION {
+                        if let Some(wi) = store
+                            .iter()
+                            .enumerate()
+                            .filter(|(_, a)| a.sig == nc.sig)
+                            .min_by_key(|(_, a)| (a.score, a.depth, a.stamp))
+                            .map(|(i, _)| i)
+                        {
+                            store.remove(wi);
+                        }
+                    }
+                    store.push(nc);
+                }
+            }
+        }
+    }
+
+    // Keep only continuations that lie on the new expected path or branch off
+    // it, and drop descendants of any parent whose move was replaced.
+    store.retain(|a| {
+        let on_chain = new_keys.contains(&a.sig.key);
+        let anchored = !a.ancestors.is_empty()
+            && a.ancestors.iter().all(|k| new_keys.contains(k))
+            && !a.ancestors.iter().any(|k| replaced_keys.contains(k));
+        on_chain || anchored
+    });
+    // Cap the store: drop the oldest entries, never the ones just built.
+    while store.len() > MAX_CONTINUATIONS {
+        if let Some(wi) = store
+            .iter()
+            .enumerate()
+            .min_by_key(|(_, a)| (a.stamp, -a.depth))
+            .map(|(i, _)| i)
+        {
+            store.remove(wi);
+        } else {
+            break;
+        }
+    }
+    log
 }
 
 pub struct Searcher {
@@ -165,6 +296,7 @@ pub struct Searcher {
     personality: Personality,
     anticipate: Vec<Anticipated>,
     ant_matched: bool,
+    ant_stamp: u64,
 }
 
 #[inline(always)]
@@ -221,6 +353,7 @@ impl Searcher {
             personality: Personality::default(),
             anticipate: Vec::new(),
             ant_matched: false,
+            ant_stamp: 0,
         }
     }
 
@@ -894,6 +1027,7 @@ impl Searcher {
             personality: Personality::default(),
             anticipate: Vec::new(),
             ant_matched: false,
+            ant_stamp: 0,
         }
     }
 
@@ -1199,23 +1333,48 @@ impl Searcher {
 
         // Adaptive personality: re-evaluated once per search with hysteresis.
         self.personality.update(pos);
-        // Anticipation: did the opponent play into the line we expected?
+        // Anticipation: did the opponent play into one of the lines we hold?
+        // Every stored continuation is verified against the exact board; a
+        // move that is no longer legal invalidates that entry.
+        let cur_sig = PosSig::of(pos);
+        let legal_root: Vec<Move> = root_moves.iter().map(|(m, _)| *m).collect();
+        self.anticipate.retain(|a| {
+            a.sig != cur_sig
+                || a.moves
+                    .first()
+                    .map_or(false, |m| legal_root.contains(m))
+        });
         self.ant_matched = false;
         let mut ant_move: Option<Move> = None;
-        if let Some(a) = self.anticipate.iter().find(|a| a.key == pos.key) {
+        if let Some(a) = self
+            .anticipate
+            .iter()
+            .filter(|a| a.sig == cur_sig)
+            .max_by_key(|a| (a.score, a.depth))
+        {
             self.ant_matched = true;
-            ant_move = Some(a.mv);
+            ant_move = a.moves.first().copied();
             if self.verbose {
+                let mut line = String::new();
+                for m in &a.moves {
+                    line.push(' ');
+                    line.push_str(&m.uci());
+                }
                 println!(
-                    "info string anticipated move {} score {} depth {}",
-                    a.mv.uci(),
+                    "info string continuation match score {} depth {} alternatives {} moves{}",
                     a.score,
-                    a.depth
+                    a.depth,
+                    self.anticipate.iter().filter(|b| b.sig == cur_sig).count(),
+                    line
                 );
             }
         }
+        // When the game follows an anticipated line the saved time is not spent
+        // less: it is redirected into re-searching alternatives to the expected
+        // move at full strength. Only positions off every expected line give
+        // the wider budget.
         let line_factor = if self.ant_matched {
-            0.85
+            1.0
         } else if !self.anticipate.is_empty() {
             1.15
         } else {
@@ -1525,41 +1684,82 @@ impl Searcher {
         (self.best_move, self.best_score, self.completed_depth)
     }
 
-    /// Remember the expected continuation (the PV from every other ply, where
-    /// it is our turn again) so the next search can start from it if the
-    /// opponent follows the line.
+    /// Record (and merge) the expected continuations from this search's PV at
+    /// every our-turn position, so the next search can reuse them when the game
+    /// follows the line, while checking the actual position for better moves.
     fn build_anticipation(&mut self, pos: &Position) {
-        self.anticipate.clear();
         if self.completed_depth < 4 || self.root_pv_len < 3 {
             return;
         }
-        let mut p = pos.clone();
         let plies = self.root_pv_len.min(MAX_PLY - 2);
-        for k in 0..plies {
-            let mv = self.root_pv[k];
+        let mut p = pos.clone();
+        let mut ancestors: Vec<u64> = Vec::new();
+        let mut chain: Vec<Anticipated> = Vec::new();
+        for i in 0..plies {
+            if i % 2 == 0 && self.root_pv[i] != Move::NULL {
+                let mut tail: Vec<Move> = Vec::new();
+                for k in i..plies {
+                    if self.root_pv[k] == Move::NULL {
+                        break;
+                    }
+                    tail.push(self.root_pv[k]);
+                }
+                if !tail.is_empty() {
+                    let (score, depth) = if i == 0 {
+                        (self.best_score, self.completed_depth)
+                    } else if let Some(t) = self.tt.probe(p.key) {
+                        let need = (self.completed_depth - i as i32).max(0);
+                        if t.flag == crate::tt::TT_EXACT && t.depth >= need {
+                            (t.score, t.depth)
+                        } else {
+                            (self.best_score, need)
+                        }
+                    } else {
+                        (self.best_score, (self.completed_depth - i as i32).max(0))
+                    };
+                    let sig = PosSig::of(&p);
+                    chain.push(Anticipated {
+                        sig,
+                        moves: tail,
+                        score,
+                        depth,
+                        ancestors: ancestors.clone(),
+                        stamp: 0,
+                    });
+                    ancestors.push(sig.key);
+                }
+            }
+            let mv = self.root_pv[i];
             if mv == Move::NULL {
                 break;
             }
             let us = p.side;
             let u = p.make(mv);
             if p.mover_in_check(us) {
-                p.unmake(u);
                 break;
             }
-            // Ply k+1 is the position after that move; when k is odd the side
-            // to move there is us again and our expected move is pv[k+1].
-            if k % 2 == 1 && k + 1 < self.root_pv_len {
-                let next = self.root_pv[k + 1];
-                if next != Move::NULL {
-                    self.anticipate.push(Anticipated {
-                        key: p.key,
-                        mv: next,
-                        score: self.best_score,
-                        depth: (self.completed_depth - (k as i32 + 1)).max(0),
-                    });
-                }
+            let _ = u;
+        }
+        self.ant_stamp += 1;
+        let log = merge_continuations(&mut self.anticipate, chain, self.ant_stamp);
+        if self.verbose {
+            for (sig, old_mv, new_mv, old_score, new_score) in log {
+                println!(
+                    "info string continuation replaced key {:016x} {} score {} -> {} score {}",
+                    sig.key,
+                    old_mv.uci(),
+                    old_score,
+                    new_mv.uci(),
+                    new_score
+                );
             }
         }
+    }
+
+    /// Drop all stored continuations (new game / hash clear).
+    pub fn clear_continuations(&mut self) {
+        self.anticipate.clear();
+        self.ant_matched = false;
     }
 
     /// Near-equal root tie-break by the personality, verified with an exact search.
@@ -1725,5 +1925,78 @@ mod tests {
     fn non_pawn_pieces_counts_startpos() {
         let pos = Position::startpos();
         assert_eq!(non_pawn_pieces(&pos), 14);
+    }
+
+    fn legal_moves(pos: &Position) -> Vec<Move> {
+        let mut l = crate::movegen::MoveList::default();
+        crate::movegen::generate(pos, &mut l);
+        l.as_slice().to_vec()
+    }
+
+    #[test]
+    fn continuation_sig_tracks_board_side_and_rights() {
+        let pos = Position::startpos();
+        let sig = PosSig::of(&pos);
+        assert_eq!(sig, PosSig::of(&pos));
+        let mut p2 = pos.clone();
+        let mv = legal_moves(&pos)[0];
+        p2.make(mv);
+        assert_ne!(sig, PosSig::of(&p2));
+        // Same pieces and side but a different en passant square is different.
+        let mut p3 = pos.clone();
+        p3.ep = 0;
+        assert_ne!(sig, PosSig::of(&p3));
+        p3 = pos.clone();
+        p3.castling ^= 1;
+        assert_ne!(sig, PosSig::of(&p3));
+        p3 = pos.clone();
+        p3.side ^= 1;
+        assert_ne!(sig, PosSig::of(&p3));
+    }
+
+    #[test]
+    fn continuation_merge_keeps_alternatives_and_invalidates_descendants() {
+        let pos = Position::startpos();
+        let sig = PosSig::of(&pos);
+        let ms = legal_moves(&pos);
+        let mut p2 = pos.clone();
+        p2.make(ms[0]);
+        let sig2 = PosSig::of(&p2);
+        let mut store = Vec::new();
+        let mk = |sig: PosSig, mv: Move, score: i32, depth: i32, anc: Vec<u64>| Anticipated {
+            sig,
+            moves: vec![mv],
+            score,
+            depth,
+            ancestors: anc,
+            stamp: 0,
+        };
+        let chain = vec![
+            mk(sig, ms[0], 20, 10, vec![]),
+            mk(sig2, ms[1], -5, 8, vec![sig.key]),
+        ];
+        let log = merge_continuations(&mut store, chain, 1);
+        assert!(log.is_empty());
+        assert_eq!(store.len(), 2);
+
+        // Same position, clearly better alternative at equal depth: replaces the
+        // old move and drops its descendant branch.
+        let chain = vec![mk(sig, ms[2], 80, 10, vec![])];
+        let log = merge_continuations(&mut store, chain, 2);
+        assert_eq!(log.len(), 1);
+        assert!(store.iter().all(|a| a.sig == sig && a.moves[0] == ms[2]));
+
+        // Deeper but worse in evaluation does not replace the old continuation.
+        let chain = vec![mk(sig, ms[4], 30, 14, vec![])];
+        let log = merge_continuations(&mut store, chain, 3);
+        assert!(log.is_empty());
+        assert!(store.iter().any(|a| a.moves[0] == ms[2] && a.score == 80));
+
+        // Marginally better alternative is kept alongside, not over the best.
+        let chain = vec![mk(sig, ms[3], 85, 10, vec![])];
+        let log = merge_continuations(&mut store, chain, 3);
+        assert!(log.is_empty());
+        assert_eq!(store.iter().filter(|a| a.sig == sig).count(), 2);
+        assert!(store.iter().any(|a| a.moves[0] == ms[2] && a.score == 80));
     }
 }

@@ -122,7 +122,10 @@ impl Uci {
                     Cmd::SetPersonality(on) => searcher.set_personality(on),
                     Cmd::SetPonder => {}
                     Cmd::LoadBook(path) => book = crate::book::load(&path),
-                    Cmd::ClearHash => searcher.tt.clear(),
+                    Cmd::ClearHash => {
+                        searcher.tt.clear();
+                        searcher.clear_continuations();
+                    }
                     Cmd::Quit => break,
                 }
             }
